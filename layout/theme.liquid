@@ -1,0 +1,484 @@
+<!doctype html>
+
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+  {% render 'data-layer' %}
+
+  {% render 'gtm-customer-events-storefront' %}
+
+      <!-- Google Tag Manager -->
+      <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-TT2XGPV');</script>
+      <!-- End Google Tag Manager -->
+    
+<meta name="p:domain_verify" content="9f2b2a2e7e1bf252dd6216d6ed474cd1"/>
+      
+    <meta charset="utf-8"> 
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, maximum-scale=2.0">
+    <meta name="theme-color" content="{{ settings.accent_color }}">
+    {%- comment -%} SEO: noindex collection pages past the last page (no products rendered) {%- endcomment -%}
+     {%- if template.name == 'collection' and current_page > 1 -%}{%- unless content_for_layout contains '/products/' -%}<meta name="robots" content="noindex">{%- endunless -%}{%- endif -%}
+
+    {%- comment -%}
+    CUSTOM: page title/description default to page_title/page_description, then get overridden in
+    order of increasing precedence: collection seo_title/seo_description metafields (namespace: custom),
+    then - for store location metaobject pages - the metaobject's own seo_title/seo_description fields.
+    A location's seo_title renders exactly as entered, skipping the tag/page/shop-name suffixes below.
+    {%- endcomment -%}
+    {%- liquid
+      assign meta_title = page_title
+      assign meta_description = page_description
+      assign meta_title_is_exact = false
+
+      if collection.metafields.custom.seo_title.value != blank
+        assign meta_title = collection.metafields.custom.seo_title.value
+      endif
+      if collection.metafields.custom.seo_description.value != blank
+        assign meta_description = collection.metafields.custom.seo_description.value
+      endif
+
+      if metaobject.system.type == 'store_location'
+        if metaobject.seo_title.value != blank
+          assign meta_title = metaobject.seo_title.value
+          assign meta_title_is_exact = true
+        endif
+        if metaobject.seo_description.value != blank
+          assign meta_description = metaobject.seo_description.value
+        endif
+      endif
+    -%}
+
+    <title>
+      {%- if meta_title_is_exact -%}
+        {{ meta_title }}
+      {%- else -%}
+        {{ meta_title }}{% if current_tags %}{% assign meta_tags = current_tags | join: ', ' %} &ndash; {{ 'general.meta.tags' | t: tags: meta_tags }}{% endif %}{% if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif %}{% unless meta_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}
+      {%- endif -%}
+    </title>
+
+    {%- if meta_description != blank -%}
+      <meta name="description" content="{{ meta_description | escape }}">
+    {%- endif -%}
+
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- if settings.favicon -%}
+      <link rel="shortcut icon" href="{{ settings.favicon | img_url: '96x' }}" type="image/png">
+    {%- endif -%}
+
+    {% comment %}
+    CUSTOM: For Pixels that need to be added at the beginning of the header file.
+      <script src="{{ 'GTM_FNN.js' | asset_url }}" async></script>
+        {% render 'social-meta-tags' %}
+hm061026
+    {% endcomment %}
+    {% render 'pixels_header.pre' %}
+
+    {% render 'css-variables' %}
+
+ 
+
+    {% comment %}
+    --------------------------------------------------------------------------------------------------------------------
+    CUSTOM: Boost add-on code...
+    --------------------------------------------------------------------------------------------------------------------
+    {% endcomment %}
+
+    
+    {{ content_for_header }}
+
+    <link rel="stylesheet" href="{{ 'theme.min.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'style.css' | asset_url }}">
+
+    <script>
+      {%- if request.page_type == 'policy' -%}
+        document.addEventListener('DOMContentLoaded', function() {
+          document.querySelector('.shopify-policy__title').classList.add('PageHeader', 'Heading', 'u-h1');
+          document.querySelector('.shopify-policy__body').classList.add('Rte');
+        });
+      {%- endif -%}
+
+      // This allows to expose several variables to the global scope, to be used in scripts
+      window.theme = {
+        pageType: {{ request.page_type | json }},
+        moneyFormat: {{ shop.money_format | json }},
+        moneyWithCurrencyFormat: {{ shop.money_with_currency_format | json }},
+        currencyCodeEnabled: {{ settings.currency_code_enabled | json }},
+        productImageSize: {{ settings.product_image_size | json }},
+        searchMode: {{ settings.search_mode | json }},
+        showPageTransition: {{ settings.show_page_transition | json }},
+        showElementStaggering: {{ settings.show_element_staggering | json }},
+        showImageZooming: {{ settings.show_image_zooming | json }}
+      };
+
+      window.routes = {
+        rootUrl: {{ routes.root_url | json }},
+        rootUrlWithoutSlash: {% if routes.root_url == '/' %}''{% else %}{{ routes.root_url | json }}{% endif %},
+        cartUrl: {{ routes.cart_url | json }},
+        cartAddUrl: {{ routes.cart_add_url | json }},
+        cartChangeUrl: {{ routes.cart_change_url | json }},
+        searchUrl: {{ routes.search_url | json }},
+        productRecommendationsUrl: {{ routes.product_recommendations_url | json }}
+      };
+
+      window.languages = {
+        cartAddNote: {{ 'cart.general.add_note' | t | json }},
+        cartEditNote: {{ 'cart.general.edit_note' | t | json }},
+        productImageLoadingError: {{ 'product.slideshow.image_loading_error' | t | json }},
+        productFormAddToCart: {% if product.template_suffix == 'pre-order' %}{{ 'product.form.pre_order' | t | json }}{% else %}{{ 'product.form.add_to_cart' | t | json }}{% endif %},
+        productFormUnavailable: {{ 'product.form.unavailable' | t | json }},
+        productFormSoldOut: {{ 'product.form.sold_out' | t | json }},
+        shippingEstimatorOneResult: {{ 'cart.shipping_estimator.one_result_title' | t | json }},
+        shippingEstimatorMoreResults: {{ 'cart.shipping_estimator.more_results_title' | t | json }},
+        shippingEstimatorNoResults: {{ 'cart.shipping_estimator.no_results_title' | t | json }}
+      };
+
+      window.lazySizesConfig = {
+        loadHidden: false,
+        hFac: 0.5,
+        expFactor: 2,
+        ricTimeout: 150,
+        lazyClass: 'Image--lazyLoad',
+        loadingClass: 'Image--lazyLoading',
+        loadedClass: 'Image--lazyLoaded'
+      };
+
+      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+      document.documentElement.style.setProperty('--window-height', window.innerHeight + 'px');
+
+      // We do a quick detection of some features (we could use Modernizr but for so little...)
+      (function() {
+        document.documentElement.className += ((window.CSS && window.CSS.supports('(position: sticky) or (position: -webkit-sticky)')) ? ' supports-sticky' : ' no-supports-sticky');
+        document.documentElement.className += (window.matchMedia('(-moz-touch-enabled: 1), (hover: none)')).matches ? ' no-supports-hover' : ' supports-hover';
+      }());
+
+      {% if request.page_type == 'captcha' %}
+        setTimeout(function() {
+          window.scrollTo(0,0);
+        }, 250)
+      {% endif %}
+    </script>
+
+    <script src="{{ 'lazysizes.min.js' | asset_url }}" async></script>
+
+    {%- if template == 'customers/addresses' -%}
+      <script src="{{ 'shopify_common.js' | shopify_asset_url }}" defer></script>
+      <script src="{{ 'customer_area.js' | shopify_asset_url }}" defer></script>
+    {%- endif -%}
+
+    {%  if template == 'index' %}
+      <style>
+      .PageContainer{
+          margin: 0 auto;
+          width: 80%;
+      }
+          @media (max-width: 800px) {
+      .PageContainer{
+          width: 100%;
+          overflow:hidden;
+      }
+          }
+      </style>
+    {% endif %}
+
+    <script src="{{ 'libs.min.js' | asset_url }}" defer></script>
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+    <script src="{{ 'cgexpert.js' | asset_url }}" defer></script>
+
+<style>
+  shopify-chat {
+    --cgx-inbox-margin-bottom: 40x;
+    --cgx-inbox-z-index: 99;
+  }
+
+  shopify-chat:not([data-cgx-ready="true"]) {
+    opacity: 0 !important;
+    animation: cgxInboxFallback 0s linear 0.3s forwards;
+  }
+
+  @keyframes cgxInboxFallback {
+    to {
+      opacity: 1;
+    }
+  }
+</style>
+
+    <script>
+      (function () {
+        window.onpageshow = function() {
+          if (window.theme.showPageTransition) {
+            var pageTransition = document.querySelector('.PageTransition');
+
+            if (pageTransition) {
+              pageTransition.style.visibility = 'visible';
+              pageTransition.style.opacity = '0';
+            }
+          }
+
+          // When the page is loaded from the cache, we have to reload the cart content
+          document.documentElement.dispatchEvent(new CustomEvent('cart:refresh', {
+            bubbles: true
+          }));
+        };
+      })();
+    </script>
+
+    {% comment %}
+    --------------------------------------------------------------------------------------------------------------------
+    CUSTOM: Functions added for compatibility.
+    --------------------------------------------------------------------------------------------------------------------
+    {% endcomment %}
+    {% render 'cgx-compatibility-scripts.liquid', with_custom_jquery: true %}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" async></script>
+    {% render 'microdata-schema' %}
+
+      {% comment %} <script src="https://libraries.unbxdapi.com/prod_coastguardexchange24681707939923_autosuggest.js?v={{ 'now' | date: '%Y%m%d%H%M%S' }}" defer></script>
+      <link rel="stylesheet" href="https://libraries.unbxdapi.com/prod_coastguardexchange24681707939923_autosuggest.css?v={{ 'now' | date: '%Y%m%d%H%M%S' }}" rel="preload" as="style">
+
+      <script src="https://libraries.unbxdapi.com/prod_coastguardexchange24681707939923_search.js?v={{ 'now' | date: '%Y%m%d%H%M%S' }}" defer></script>
+      <link rel="stylesheet" href="https://libraries.unbxdapi.com/prod_coastguardexchange24681707939923_search.css?v={{ 'now' | date: '%Y%m%d%H%M%S' }}" rel="preload" as="style">
+
+      <script src="https://libraries.unbxdapi.com/sdk-clients/ss-unbxd-gcp-usprod-cge24681707940064/ua/ua.js?v={{ 'now' | date: '%Y%m%d%H%M%S' }}" defer></script> {% endcomment %}
+
+
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "ocjpixeadq");
+</script>    
+
+{% if template == 'page.veterans-benefits' %}
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  {{ 'accordion.js' | asset_url | script_tag }}
+{% endif %}
+
+    
+  </head>
+
+  {%- capture classes -%}features--heading-{{ settings.heading_size }}{%- endcapture -%}
+
+  {%- if settings.uppercase_heading -%}
+    {%- assign classes = classes | append: ' features--heading-uppercase' -%}
+  {%- endif -%}
+
+  {%- if settings.product_show_price_on_hover -%}
+    {%- assign classes = classes | append: ' features--show-price-on-hover' -%}
+  {%- endif -%}
+
+  {%- if settings.show_page_transition -%}
+    {%- assign classes = classes | append: ' features--show-page-transition' -%}
+  {%- endif -%}
+
+  {%- if settings.show_button_transition -%}
+    {%- assign classes = classes | append: ' features--show-button-transition' -%}
+  {%- endif -%}
+
+  {%- if settings.show_image_zooming -%}
+    {%- assign classes = classes | append: ' features--show-image-zooming' -%}
+  {%- endif -%}
+
+  {%- if settings.show_element_staggering -%}
+    {%- assign classes = classes | append: ' features--show-element-staggering' -%}
+  {%- endif -%}
+
+  <body class="prestige--v4 {{ classes }} {% if template.directory %}template-{{ template.directory | handle }}{% endif %} template-{{ template.name | handle }}">
+    {%- comment -%}Common SVG definitions that we are re-using in several places{%- endcomment -%}
+    <!-- Privacy policy at http://tag.brandcdn.com/privacy -->
+    <script type="text/javascript" src="//tag.brandcdn.com/autoscript/uscgcommunityservicecommand_vfzstmvfmxfxvda9/video.js" defer></script>
+    
+
+    
+    <svg class="u-visually-hidden">
+      <linearGradient id="rating-star-gradient-half">
+        <stop offset="50%" stop-color="var(--product-star-rating)" />
+        <stop offset="50%" stop-color="var(--text-color-light)" />
+      </linearGradient>
+    </svg>
+
+    <a class="PageSkipLink u-visually-hidden" href="#main">{{ 'header.navigation.skip_to_content' | t }}</a>
+    <span class="LoadingBar"></span>
+    <div class="PageOverlay"></div>
+
+    {%- if settings.show_page_transition -%}
+      <div class="PageTransition"></div>
+    {%- endif -%}
+
+    {% section 'popup' %}
+    {% section 'sidebar-menu' %}
+
+    {%- if template != 'cart' -%}
+      {% render 'cart-drawer' %}
+    {%- endif -%}
+      {% section 'announcement' %}
+      {% sections 'header-group' %}
+    <div class="PageContainer">
+
+      
+
+      {% comment %}
+      --------------------------------------------------------------------------------------------------------------------
+      CUSTOM: Make sure we calculate the permissions that should be appended to the user's search terms if they
+      decide to use predictive search (or regular search). JavaScript will use this...
+      --------------------------------------------------------------------------------------------------------------------
+      {% endcomment %}
+      {% render "patron-validation-permission-search-terms" %}
+      
+      <main id="main" role="main">
+        {% comment %}
+        --------------------------------------------------------------------------------------------------------------------
+        CUSTOM: Data inclusions that depend on what data is available to us...
+        --------------------------------------------------------------------------------------------------------------------
+        {% endcomment %}
+        {% if collection %}
+          {% render 'collection-navigation-data' %}
+        {% endif %}
+        
+        {% comment %}
+        --------------------------------------------------------------------------------------------------------------------
+        CUSTOM: Only show page content if patron is valid... Otherwise, do not render content, and add JavaScript
+        to redirect user to validation page...
+        --------------------------------------------------------------------------------------------------------------------
+        {% endcomment %}
+        {% render "patron-validation-content-for-layout", 
+          content_for_layout: content_for_layout,
+          show_debug_data: false %}
+        
+        {% comment %}
+        --------------------------------------------------------------------------------------------------------------------
+        CUSTOM: Shopify requires the 'content_for_layout' variable to be directly used in this file, so we use
+        it, but never render it... It's only potentially rendered in the 'patron-validation-content-for-layout' snippet.
+        --------------------------------------------------------------------------------------------------------------------
+        {% endcomment %}
+        {% if false %}
+          {{ content_for_layout }}
+        {% endif %}
+      </main>
+
+
+    </div>
+          {% section 'footer' %}
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Function to get a cookie by name
+  function getCookie(name) {
+    const value = `; ${document.cookie}`;
+    const parts = value.split(`; ${name}=`);
+    if (parts.length === 2) return parts.pop().split(';').shift();
+    return null;
+  }
+
+  // Function to set a cookie with a name, value, and expiration days
+  function setCookie(name, value, days) {
+    const d = new Date();
+    d.setTime(d.getTime() + (days * 24 * 60 * 60 * 1000)); // expires in 'days' days
+    const expires = `expires=${d.toUTCString()}`;
+    document.cookie = `${name}=${value}; ${expires}; path=/`; // Set the cookie
+  }
+
+  // Check if the 'q' parameter exists in the URL
+  const urlParams = new URLSearchParams(window.location.search);
+  const searchQuery = urlParams.get('q'); // Get the value of the 'q' parameter
+
+  if (searchQuery) {
+    // If the user is on a search page (search query exists)
+    console.log('Search query detected:', searchQuery);
+
+    // Get the current value of the "search-tracker" cookie
+    let searchTracker = getCookie('search-tracker');
+
+    if (searchTracker) {
+      // If the cookie exists, increment its value by 1
+      searchTracker = parseInt(searchTracker, 10) + 1;
+      console.log('Incremented search-tracker value:', searchTracker);
+      setCookie('search-tracker', searchTracker, 7); // Update the cookie with the new value (valid for 7 days)
+    } else {
+      // If the cookie does not exist, create it with a value of 1
+      console.log('No search-tracker cookie found. Creating new cookie with value 1.');
+      setCookie('search-tracker', 1, 7); // Set the cookie with a value of 1 (valid for 7 days)
+    }
+  } else {
+    console.log('No search query detected.');
+  }
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+  // Function to get a cookie by name
+  function getCookie(name) {
+    const value = `; ${document.cookie}`;
+    const parts = value.split(`; ${name}=`);
+    if (parts.length === 2) return parts.pop().split(';').shift();
+    return null;
+  }
+
+  // Function to prevent Shopify search requests if search-tracker > 50
+  function preventShopifySearchRequest() {
+    // Store the original fetch function
+    const originalFetch = window.fetch;
+
+    // Override the fetch function
+    window.fetch = function(url, options) {
+      // Check if the request is a Shopify search request (modify the URL as needed)
+      if ((url.includes('/search') || url.includes('/search/suggest.json')) && options && options.method === 'GET') {
+        // Get the value of the 'search-tracker' cookie
+        let searchTracker = getCookie('search-tracker');
+
+        // If the cookie exists and the value is greater than 50, prevent the request
+        if (searchTracker && parseInt(searchTracker, 10) > 50) {
+          console.log('Search tracker cookie value is greater than 50. Preventing search request.');
+          return Promise.reject(new Error('Search request blocked due to cookie value.'));
+        }
+      }
+
+      // For other requests, call the original fetch function
+      return originalFetch(url, options);
+    };
+  }
+
+  // Read the 'search-tracker' cookie and prevent Shopify search request if needed
+  let searchTracker = getCookie('search-tracker');
+  if (searchTracker && parseInt(searchTracker, 10) > 50) {
+    console.log('Search tracker cookie value is greater than 50. Intercepting and blocking Shopify search requests.');
+    preventShopifySearchRequest();
+
+    // Disable the search link with id 'headerSearch'
+    const searchLink = document.getElementById('headerSearch');
+    if (searchLink) {
+      console.log('Disabling search link due to cookie value being greater than 50.');
+      // Option 1: Disable the link by removing the href
+      searchLink.href = '#'; // Removes the actual destination
+      searchLink.style.pointerEvents = 'none'; // Disables clicking on the link
+      searchLink.style.opacity = '0.5'; // Optional: Make it look visually disabled
+
+      // Option 2: Or, you can add an event listener to prevent the default action
+      // searchLink.addEventListener('click', function(event) {
+      //   event.preventDefault();
+      //   console.log('Search link is disabled due to cookie value being greater than 50.');
+      // });
+    }
+  }
+
+  // Optionally, disable predictive search by overriding the behavior
+  // Find the search input field and disable it or stop its functionality
+  const searchInput = document.querySelector('input[name="q"], input[type="search"]');
+  if (searchInput) {
+    searchInput.addEventListener('input', function(event) {
+      // Check if the value of 'search-tracker' is greater than 50
+      let searchTracker = getCookie('search-tracker');
+      if (searchTracker && parseInt(searchTracker, 10) > 50) {
+        console.log('Search tracker cookie value is greater than 50. Disabling predictive search input.');
+        event.preventDefault(); // Prevent the predictive search from triggering
+      }
+    });
+  }
+});
+</script>
+</body>
+</html>  
