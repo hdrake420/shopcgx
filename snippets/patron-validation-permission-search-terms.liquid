@@ -1,0 +1,38 @@
+{% assign search_terms_to_append = "" %}
+{% assign permission_tags_csv = "" %}
+{% assign permissions = "" | slice: "" %}
+{% if customer %}
+  {% assign permissions_csv = customer.metafields.patron_validation.effective_permissions %}
+  {% if permissions_csv %}
+    {% assign permissions = permissions_csv | split: "," %}
+    {% for permission in permissions %}
+      {% if forloop.first == false %}
+        {% assign search_terms_to_append = search_terms_to_append | append: " OR " %}
+        {% assign permission_tags_csv = permission_tags_csv | append: "," %}
+      {% endif %}
+      
+      {% assign stripped_permission = permission | strip %}
+      {% assign search_terms_to_append = search_terms_to_append | append: '"' %}
+      {% assign search_terms_to_append = search_terms_to_append | append: settings.permission_tag_prefix %}
+      {% assign search_terms_to_append = search_terms_to_append | append: stripped_permission %}
+      {% assign search_terms_to_append = search_terms_to_append | append: '"' %}
+
+      {% assign permission_tags_csv = permission_tags_csv | append: settings.permission_tag_prefix %}
+      {% assign permission_tags_csv = permission_tags_csv | append: stripped_permission %}
+    {% endfor %}
+  {% endif %}
+{% endif %}
+
+<script>
+  if (!window.CgxPatronValidation) {
+    window.CgxPatronValidation = {};
+  }
+
+  {% if customer %}
+    window.CgxPatronValidation.LoggedIn = true;
+  {% endif %}
+  window.CgxPatronValidation.Permissions = {{ permissions | json }};
+  window.CgxPatronValidation.PermissionTags = {{ permission_tags_csv | split: "," | json }};
+  window.CgxPatronValidation.PermissionTagsCsv = '{{ permission_tags_csv }}';
+  window.CgxPatronValidation.PermissionSearchTerms = '{{ search_terms_to_append }}';
+</script>

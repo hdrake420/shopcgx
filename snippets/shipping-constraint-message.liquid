@@ -1,0 +1,57 @@
+{% assign has_vendor_code = false %}
+{% assign vendor_code = "" %}
+
+{% assign has_shipping_constraint = false %}
+{% assign shipping_constraint = nil %}
+
+{% unless product == nil %}
+  {% assign vendor_code = product.metafields.shopcgx.VendorCode %}
+  {% if vendor_code %}
+    {% assign has_vendor_code = true %}
+  {% endif %}
+
+  {% if has_vendor_code %}
+    {% assign vendor_code = vendor_code | downcase %}
+    {% assign vendor_code_letter = vendor_code | slice: 0, 1 %}
+    {% assign vendor_code_number_length = vendor_code | size | minus: 1 %}
+    {% assign vendor_code_number = vendor_code | slice: 1, vendor_code_number_length %}
+    {% assign hyphenated_vendor_code = vendor_code_letter | append: "-" | append: vendor_code_number %}
+    {% assign shipping_constraint = shop.metaobjects.shipping_constraint[vendor_code] 
+      | default: shop.metaobjects.shipping_constraint[hyphenated_vendor_code] %}
+    {% if shipping_constraint %}
+      {% assign has_shipping_constraint = true %}
+    {% endif %}
+  {% endif %}
+{% endunless %}
+
+{% if has_shipping_constraint %}
+  {% comment %}
+  Render the lead time...
+  {% endcomment %}
+  {% assign lead_time_string = "" %}
+  {% if shipping_constraint.lead_time_is_range %}
+    {% capture lead_time_string %}{{ shipping_constraint.lead_time_minimum_days }}-{{ shipping_constraint.lead_time_maximum_days }}{% endcapture %}
+  {% else %}
+    {% capture lead_time_string %}up to {{ shipping_constraint.lead_time_days }}{% endcapture %}
+  {% endif %}
+  <p class="Alert Alert--large Alert--warning"><strong>This product has a processing time of {{ lead_time_string }} business day(s) before it ships.</strong></p>
+
+  {% comment %}
+  Render whether we can ship to a PO Box or not...
+  {% endcomment %}
+  {% if shipping_constraint.no_po_box %}
+    <p class="Alert Alert--large Alert--warning"><strong>This product does not ship to a PO Box, APO, or FPO.</strong></p>
+  {% endif %}
+
+  {% comment %}
+  Render render other places we can't ship to...
+  {% endcomment %}
+  {% assign other_non_shipping_places = shipping_constraint.does_not_ship_to | default: "" %}
+  {% assign other_non_shipping_places = other_non_shipping_places | strip %}
+  {% unless other_non_shipping_places == "" %}
+    <p class="Alert Alert--large Alert--warning"><strong>This product does not ship to: {{ other_non_shipping_places }}</strong></p>
+  {% endunless %}
+
+  <br />
+{% endif %}
+

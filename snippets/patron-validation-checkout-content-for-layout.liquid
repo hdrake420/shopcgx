@@ -1,0 +1,47 @@
+{% assign checkout_valid = true %}
+
+{% capture default_checkout_content_if_invalid %}
+  {% for line_item in checkout.line_items %}
+    {% assign product_valid = true %}
+    {% capture content_for_product_if_invalid %}
+      <li>- {{ line_item.product.title }}</li>
+    {% endcapture %}
+
+    {% capture actual_content_for_product %}
+      {% render 'patron-validation-content-for-product',
+        product: line_item.product,
+        content_for_product: " ",
+        content_for_product_if_invalid: content_for_product_if_invalid %}
+    {% endcapture %}
+
+    {% assign stripped_actual_content_for_product = actual_content_for_product | strip %}
+    {% unless stripped_actual_content_for_product == "" %}
+      {% assign product_valid = false %}
+      {% assign checkout_valid = false %}
+    {% endunless %}
+
+    {% unless product_valid %}
+      {{ actual_content_for_product }}
+    {% endunless %}
+  {% endfor %}
+{% endcapture %}
+
+{% unless checkout_preceding_content_if_invalid %}
+  {% assign checkout_preceding_content_if_invalid = "" %}
+{% endunless %}
+
+{% unless checkout_content_if_invalid %}
+  {% capture wrapped_default_content_if_invalid %}
+    <pre></pre>
+    <ul>{{ default_checkout_content_if_invalid }}</ul>
+  {% endcapture %}
+  
+  {% assign checkout_content_if_invalid = wrapped_default_content_if_invalid %}
+{% endunless %}
+
+{% if checkout_valid %}
+  {{ checkout_content_for_layout }}
+{% else %}
+  {{ checkout_preceding_content_if_invalid }}
+  {{ checkout_content_if_invalid }}
+{% endif %}

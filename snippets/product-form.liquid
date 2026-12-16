@@ -1,0 +1,218 @@
+<div class="ProductForm__Variants">
+  {%- unless product.has_only_default_variant -%}
+    <div id="CustomVariantSelectors" class="CustomVariantSelectors" data-product-id="{{ product.id }}">
+      {%- for option in product.options_with_values -%}
+        <div class="CustomSelector__Wrapper" data-option-position="{{ option.position }}">
+          <label class="CustomSelector__Label">{{ option.name }}</label>
+          <div class="CustomSelector__Dropdown" tabindex="0">
+            <span class="CustomSelector__Selected">{{ option.selected_value }}</span>
+            <ul class="CustomSelector__Options" style="display: none;">
+              {%- assign option_index = option.position | minus: 1 -%}
+              {%- for value in option.values -%}
+                {%- assign is_available = false -%}
+                {%- for variant in product.variants -%}
+                  {%- if variant.options[option_index] == value and variant.available -%}
+                    {%- assign is_available = true -%}{%- break -%}
+                  {%- endif -%}
+                {%- endfor -%}
+                <li class="CustomSelector__Option {% unless is_available %}unavailable-option{% endunless %} {% if value == option.selected_value %} is-selected{% endif %}"
+                    data-value="{{ value | escape }}">
+                  {{ value }}
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        </div>
+      {%- endfor -%}
+      <input type="hidden" name="id" id="selected-variant-id" value="{{ product.selected_or_first_available_variant.id }}">
+    </div>
+  {%- else -%}
+    <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+  {%- endunless -%}
+</div>
+
+<script>
+  // CUSTOM: Build a richer JSON payload that includes Price formatting and Metafields
+  window.productVariants = [
+    {%- for variant in product.variants -%}
+      {
+        "id": {{ variant.id | json }},
+        "title": {{ variant.title | json }},
+        "available": {{ variant.available | json }},
+        "options": {{ variant.options | json }},
+        "price": {{ variant.price | money | json }},
+        "sku": {{ variant.sku | json }},
+        "barcode": {{ variant.barcode | json }},
+        "vsn": {{ variant.metafields.shopcgx.vsn.value | default: 'N/A' | json }},
+        "featured_media": {{ variant.featured_media | json }}
+      }{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ];
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const variantData = window.productVariants || [];
+    const wrapper = document.querySelector('#CustomVariantSelectors');
+    if (!wrapper) return;
+
+    // CUSTOM: Sync the selected variant data to the DOM elements built in main-product.liquid
+    function updateVariantDOM(matched) {
+      if (!matched) return;
+
+      // Update Hidden Input for Cart & Trigger Theme Events
+      const hiddenInput = document.querySelector('input[name="id"]');
+      if (hiddenInput) {
+        hiddenInput.value = matched.id;
+        // Force the theme and AJAX cart to recognize the change
+        hiddenInput.dispatchEvent(new Event('change', { bubbles: true }));
+        
+        // Also trigger it on the form itself for good measure
+        const form = hiddenInput.closest('form');
+        if (form) form.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+
+      // Update URL State
+      if (window.history.replaceState) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('variant', matched.id);
+        window.history.replaceState({ path: url.href }, '', url.href);
+      }
+
+      // Update Product Data Spans
+      const skuEl = document.getElementById('product-variant-sku');
+      if (skuEl) skuEl.textContent = matched.sku || 'N/A';
+      
+      const upcEl = document.getElementById('product-variant-upc');
+      if (upcEl) upcEl.textContent = matched.barcode || 'N/A';
+
+      const vsnEl = document.getElementById('product-vsn');
+      if (vsnEl) vsnEl.textContent = matched.vsn || 'N/A';
+
+      // Update Main Price
+      const priceEl = document.querySelector('.ProductMeta__Price');
+      if (priceEl) priceEl.innerHTML = matched.price;
+
+      // Update Add to Cart Button State
+      const atcBtn = document.querySelector('.ProductForm__AddToCart');
+      if (atcBtn) {
+        if (matched.available) {
+          atcBtn.disabled = false;
+          atcBtn.innerHTML = '<span>Add to cart</span>';
+        } else {
+          atcBtn.disabled = true;
+          atcBtn.innerHTML = '<span>Sold Out</span>';
+        }
+      }
+    }
+
+    // Hijack the theme's native click events to force the slider to move
+    function syncSliderToVariant(variant) {
+      if (!variant?.featured_media) return;
+      const targetMediaId = variant.featured_media.id;
+
+      // 1. Desktop: Find the matching thumbnail and click it natively
+      document.querySelectorAll('.Product__SlideshowNavImage').forEach(thumb => {
+        const isMatch = thumb.dataset.mediaId == targetMediaId;
+        thumb.classList.toggle('is-selected', isMatch);
+        if (isMatch) {
+          // This hooks into the theme's native Javascript without needing Flickity API
+          thumb.click(); 
+        }
+      });
+
+      // 2. Find target index for Mobile dots / Direct API fallback
+      const gallery = document.querySelector('.Product__Slideshow');
+      if (!gallery) return;
+
+      const allSlides = Array.from(gallery.querySelectorAll('.Carousel__Cell'));
+      const targetIndex = allSlides.findIndex(slide => slide.dataset.mediaId == targetMediaId);
+
+      if (targetIndex !== -1) {
+        // Mobile: Click the native navigation dot
+        document.querySelectorAll('.Product__SlideshowMobileNav .dot').forEach((dot, index) => {
+          const isMatch = index === targetIndex;
+          dot.classList.toggle('is-selected', isMatch);
+          if (isMatch) dot.click();
+        });
+
+        // 3. Fallback: If Flickity happens to be globally exposed
+        try {
+          if (window.Flickity) {
+            const flkty = window.Flickity.data(gallery);
+            if (flkty) flkty.select(targetIndex);
+          }
+        } catch (e) {
+          // Silently fail if Flickity isn't global, the native clicks above handle it.
+        }
+      }
+    }
+
+    function handleVariantChange() {
+      const selectedOptions = [];
+      wrapper.querySelectorAll('.CustomSelector__Wrapper').forEach(group => {
+        const selected = group.querySelector('.CustomSelector__Selected').textContent.trim();
+        selectedOptions.push(selected);
+      });
+
+      const matched = variantData.find(variant =>
+        selectedOptions.every((value, index) => variant.options[index] === value)
+      );
+
+      if (matched) {
+        updateVariantDOM(matched);
+        syncSliderToVariant(matched);
+      }
+    }
+
+    // Dropdown Handlers
+    wrapper.querySelectorAll('.CustomSelector__Dropdown').forEach(dropdown => {
+      const selected = dropdown.querySelector('.CustomSelector__Selected');
+      const options = dropdown.querySelector('.CustomSelector__Options');
+
+      dropdown.addEventListener('click', (e) => {
+        e.stopPropagation();
+        // Close other open dropdowns
+        wrapper.querySelectorAll('.CustomSelector__Options').forEach(o => {
+          if (o !== options) o.style.display = 'none';
+        });
+        options.style.display = options.style.display === 'block' ? 'none' : 'block';
+      });
+
+      options.querySelectorAll('.CustomSelector__Option').forEach(opt => {
+        opt.addEventListener('click', (e) => {
+          if (opt.classList.contains('unavailable-option')) {
+             // Optional: prevent clicking sold out options entirely
+             // return; 
+          }
+          
+          e.stopPropagation();
+          selected.textContent = opt.textContent.trim();
+          
+          // Update visual selected state
+          options.querySelectorAll('.CustomSelector__Option').forEach(o => o.classList.remove('is-selected'));
+          opt.classList.add('is-selected');
+
+          options.style.display = 'none';
+          handleVariantChange();
+        });
+      });
+    });
+
+    document.addEventListener('click', () => {
+      wrapper.querySelectorAll('.CustomSelector__Options').forEach(o => o.style.display = 'none');
+    });
+
+    // Initialize the DOM on load to ensure the default variant data populates
+    handleVariantChange();
+  });
+</script>
+
+<style>
+.CustomSelector__Wrapper { margin-bottom: 20px; }
+.CustomSelector__Label { font-weight: bold; margin-bottom: 4px; display: block; }
+.CustomSelector__Dropdown { position: relative; border: 1px solid #ccc; padding: 10px; cursor: pointer; background: white; }
+.CustomSelector__Selected { font-size: 1rem; }
+.CustomSelector__Options { position: absolute; left: 0; top: 100%; z-index: 10; width: 100%; max-height: 200px; overflow-y: auto; background: white; border: 1px solid #ccc; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-top: 4px; }
+.CustomSelector__Option { padding: 10px; font-size: 1rem; list-style: none; }
+.CustomSelector__Option:hover, .CustomSelector__Option.is-selected { background: #f2f2f2; }
+.CustomSelector__Option.unavailable-option { text-decoration: line-through; color: #888; cursor: not-allowed; }
+</style>

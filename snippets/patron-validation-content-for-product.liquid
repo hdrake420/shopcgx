@@ -1,0 +1,62 @@
+{% assign has_permission = false %}
+{% assign skip_validation = false %}
+
+{% assign permissions_csv = settings.patron_validation_logged_out_permissions %}
+{% if customer %}
+  {% assign permissions_csv = customer.metafields.patron_validation.effective_permissions %}
+  {% unless permissions_csv %}
+    {% assign skip_validation = true %}
+  {% endunless %}
+
+  {% if customer.tags contains settings.admin_customer_tag %}
+    {% assign has_permission = true %}
+    {% assign skip_validation = true %}
+  {% endif %}
+{% endif %}
+
+{% unless skip_validation %}
+  {% assign permissions = permissions_csv | split: "," %}
+  {% for permission in permissions %}
+    {% assign stripped_permission = permission | strip %}
+    {% assign permission_tag = settings.permission_tag_prefix | append: stripped_permission %}
+    {% assign downcase_permission_tag = permission_tag | downcase %}
+    {% for product_tag in product.tags %}
+      {% assign downcase_product_tag = product_tag | downcase %}
+      {% if downcase_permission_tag == downcase_product_tag %}
+        {% assign has_permission = true %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+    {% if has_permission == true %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+  
+  {% unless has_permission == true %}
+    {% assign permission_metafield_values = product.metafields.shopcgx.permissions | split: "," %}
+    {% for permission in permissions %}
+      {% assign stripped_downcase_permission = permission | strip | downcase %}
+      {% for value in permission_metafield_values %}
+        {% assign stripped_downcase_value = value | strip | downcase %}
+        {% if stripped_downcase_value == stripped_downcase_permission %}
+          {% assign has_permission = true %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+
+      {% if has_permission == true %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+  {% endunless %}
+{% endunless %}
+
+{% comment %}
+{% if has_permission %}
+  {{ content_for_product }}
+{% else %}
+  {{ content_for_product_if_invalid }}
+{% endif %}
+{% endcomment %}
+
+{{ content_for_product }}

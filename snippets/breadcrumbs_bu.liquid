@@ -1,0 +1,18 @@
+<nav class="Breadcrumbs" role="navigation" aria-label="breadcrumbs">
+  <a href="{{ routes.root_url }}" class="Breadcrumbs__Link">Home</a>
+
+  {%- if template contains 'collection' and collection -%}
+    <span class="Breadcrumbs__Separator">›</span>
+    <span class="Breadcrumbs__Current">{{ collection.title }}</span>
+  {%- endif -%}
+
+  {%- if template contains 'product' and product -%}
+    {%- if collection -%}
+      <span class="Breadcrumbs__Separator">›</span>
+      <a href="{{ collection.url }}" class="Breadcrumbs__Link">{{ collection.title }}</a>
+    {%- endif -%}
+
+    <span class="Breadcrumbs__Separator">›</span>
+    <span class="Breadcrumbs__Current">{{ product.title }}</span>
+  {%- endif -%}
+</nav>

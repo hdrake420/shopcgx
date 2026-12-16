@@ -1,0 +1,96 @@
+{% comment %}
+NOTE: This file is only for pixels that are to be added to the beginning of the <head> tag of our (ShopCGX's) website.
+{% endcomment %}
+
+
+{% comment %}
+ this is the WAVY news google tag 
+{% endcomment %}
+
+<script>
+(
+  function (w, d, s, l, i) {
+    w[l] = w[l] || []; w[l].push({
+      'gtm.start': new Date().getTime(),
+      event: 'gtm.js'
+    });
+    var f = d.getElementsByTagName(s)[0],
+      j = d.createElement(s),
+      dl = l != 'dataLayer' ? '&l=' + l : '';
+      j.async = true;
+      j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+    f.parentNode.insertBefore(j, f);
+  }
+)(window, document, 'script', 'dataLayer', 'GTM-TT2XGPV');
+</script>
+{% comment %}
+End  the WAVY news google tag 
+{% endcomment %}
+
+{% comment %}
+Federal News Network’s pixel base code 
+{% endcomment %}
+
+<meta name="google-site-verification" content="IH1L-yUZPeJcEahb9WzgKreoPmvYScvH6XCaWb0C5NI" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-645087668"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-645087668');
+</script>
+
+
+{% comment %}
+End Federal News Network’s pixel base code 
+{% endcomment %}
+
+{% comment %}
+Pinterest pixel  code 
+{% endcomment %}
+
+
+<script>
+    !function(e){if(!window.pintrk){window.pintrk = function () {
+    window.pintrk.queue.push(Array.prototype.slice.call(arguments))
+    };
+    var
+      n = window.pintrk;
+    n.queue = [], n.version = "3.0";
+    var
+      t = document.createElement("script");
+    t.async = !0, t.src = e;
+    var
+      r = document.getElementsByTagName("script")[0];
+    r.parentNode.insertBefore(t, r)
+    }
+    }(https://s.pinimg.com/ct/core.js);
+  pintrk('load', '2612356643916', { em:  '{{ customer.email | default: "" | md5 }}' });
+  pintrk('page');
+</script>
+<noscript>
+  <img height="1" width="1" style="display:none;" alt=""
+    src=https://ct.pinterest.com/v3/?event=init&tid=2612356643916&pd[em]={{ customer.email | default: "" | md5 }}&noscript=1" />
+</noscript>
+
+{% comment %}
+End Pinterest pixel  code 
+{% endcomment %}
+
+{% comment %}
+Soon-to-be: TikTok pixel.
+{% endcomment %}
+
+
+<script>
+    !function(w, d, t) {
+      w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++
+      )ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=i+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+      ttq.load('CH5CHQJC77UBPA5MAEV0');
+      ttq.page();
+    }(window, document, 'ttq');
+</script>
+
+{% comment %}
+end  TikTok pixel.
+{% endcomment %}

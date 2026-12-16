@@ -1,0 +1,66 @@
+<nav class="Breadcrumbs" role="navigation" aria-label="breadcrumbs">
+  <a href="{{ routes.root_url }}" class="Breadcrumbs__Link">Home</a>
+
+  {%- if template contains 'collection' and collection -%}
+    <span class="Breadcrumbs__Separator">›</span>
+    {%- comment -%} Strip -1 from the current collection page title if needed {%- endcomment -%}
+    <span class="Breadcrumbs__Current">{{ collection.title | replace: '-1', '' | replace: '-2', '' }}</span>
+  {%- endif -%}
+
+  {%- if template contains 'product' and product -%}
+    {%- if collection -%}
+      <span class="Breadcrumbs__Separator">›</span>
+      <a href="{{ collection.url }}" class="Breadcrumbs__Link">{{ collection.title }}</a>
+    {%- else -%}
+      <span id="js-breadcrumb-wrap" style="display:none;">
+        <span class="Breadcrumbs__Separator">›</span>
+        <a href="" id="js-breadcrumb-link" class="Breadcrumbs__Link"></a>
+      </span>
+    {%- endif -%}
+
+    <span class="Breadcrumbs__Separator">›</span>
+    <span class="Breadcrumbs__Current">{{ product.title }}</span>
+  {%- endif -%}
+</nav>
+
+<script>
+  (function() {
+    const breadcrumbWrap = document.getElementById('js-breadcrumb-wrap');
+    const breadcrumbLink = document.getElementById('js-breadcrumb-link');
+    
+    if (breadcrumbWrap && breadcrumbLink) {
+      // 1. Check if we have a saved dynamic AJAX URL from session storage first
+      const savedUrl = sessionStorage.getItem('lastCollectionUrl');
+      // Fallback to traditional referrer if session storage is empty
+      const referrer = savedUrl || document.referrer;
+
+      if (referrer && referrer.includes('/collections/')) {
+        try {
+          const url = new URL(referrer);
+          const pathParts = url.pathname.split('/').filter(part => part !== "");
+          const colIndex = pathParts.indexOf('collections');
+          const collectionHandle = pathParts[colIndex + 1];
+
+          if (collectionHandle && collectionHandle !== 'all') {
+            // Clean the handle for display
+            let cleanTitle = collectionHandle.replace(/-[0-9]+$/, '');
+
+            // Replace remaining hyphens with spaces and Capitalize
+            const displayTitle = cleanTitle
+              .replace(/-/g, ' ')
+              .replace(/\b\w/g, l => l.toUpperCase());
+
+            // Set the href to the saved URL (including ?page=7) or the referrer
+            breadcrumbLink.href = referrer;
+            breadcrumbLink.innerText = displayTitle;
+            breadcrumbWrap.style.display = 'inline';
+            
+            console.log("🎯 Breadcrumb successfully set to:", referrer);
+          }
+        } catch (e) {
+          console.log("Breadcrumb script error:", e);
+        }
+      }
+    }
+  })();
+</script>

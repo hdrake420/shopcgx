@@ -1,0 +1,198 @@
+{% assign debug_nametag_skus = false %}
+
+{% comment %}
+Figure out what SKUs are considered nametags on our website.
+{% endcomment %}
+{% assign nametag_skus = settings.nametag_skus | split: "," %}
+{% for i in renamed_variable_1.nametag_skus %}
+	{% assign renamed_variable_nametag_skus_5b_i_5d_ = nametag_skus[i] | strip %}
+{% endfor %}
+
+{% if debug_nametag_skus %}
+	<strong><p>'settings.nametag_skus' raw value:</p></strong>
+	{{ settings.nametag_skus }}
+	<strong><p>'settings.nametag_skus' enumerated:</p></strong>
+	<ol>
+      {% for nametag_sku in nametag_skus %}
+      	<li>{{ nametag_sku }}</li>
+      {% endfor %}
+	</ol>
+{% endif %}
+
+{% comment %}
+Check to see if any of our line items are a nametag.
+{% endcomment %}
+{% assign nametag_line_item_quantity = 0 %}
+{% for sku in nametag_skus %}
+	{% assign nametag_line_items = checkout.line_items | where: "sku", sku %}
+	{% for item in nametag_line_items %}
+		{% assign nametag_line_item_quantity = nametag_line_item_quantity | plus: item.quantity %}
+	{% endfor %}
+{% endfor %}
+
+{% if 0 < nametag_line_item_quantity %}
+<div id="checkout-section-nametag-last-names" class="section section--nametag-last-names" data-shipping-address="">
+    <div class="section__header">
+      <h2 class="section__title" id="section-delivery-title">Nametape Last Names</h2>
+    </div>
+  
+	<p>Please enter a last name for each nametape ordered.</p>
+  
+  	<br />
+  
+  	{% comment %}
+  	Give the user the option to use their last name for the nametag.
+	{% endcomment %}
+  	{% assign use_customer_last_name_attribute = "use-customer-last-name-for-nametag" %}
+	{% assign use_customer_last_name_attribute_pretty = "Use my last name for nametape(s)" %}
+  
+  	{% assign use_customer_last_name_attribute_value = "" %}
+    {% for attribute in checkout.attributes %}
+    	{% if attribute.first == use_customer_last_name_attribute_pretty %}
+        	{% assign use_customer_last_name_attribute_value = attribute.last %}
+            {% break %}
+        {% endif %}
+    {% endfor %}
+  
+    <div class="checkbox-wrapper">
+      <div class="checkbox__input">
+        <input 
+               name="checkout[attributes][{{ use_customer_last_name_attribute_pretty }}]" 
+               type="hidden" 
+               value="0" 
+               autocomplete="off">
+        <input 
+               {% if "1" == use_customer_last_name_attribute_value %}checked{% endif %}
+               class="input-checkbox" 
+               data-email-marketing="true" 
+               data-backup="{{ use_customer_last_name_attribute }}" 
+               type="checkbox" 
+               value="1"
+               name="checkout[attributes][{{ use_customer_last_name_attribute_pretty }}]" 
+               id="{{ use_customer_last_name_attribute }}">
+      </div>
+      <label class="checkbox__label" for="{{ use_customer_last_name_attribute }}">{{ use_customer_last_name_attribute_pretty }}</label>
+    </div>
+  
+  	<div id="section__content--nametags" class="section__content">
+        <div class="fieldset">
+          	{% assign nametag_attribute_prefix = "last-name-for-nametape-" %}
+			{% assign nametag_attribute_pretty_prefix = "Last name for nametape #" %}
+          
+          	{% for i in (1..nametag_line_item_quantity) %}
+                {% assign nametag_attribute = nametag_attribute_prefix | append: i %}
+                {% assign nametag_attribute_pretty = nametag_attribute_pretty_prefix | append: i %}
+                
+          		{% assign nametag_attribute_value = "" %}
+          		{% for attribute in checkout.attributes %}
+          			{% if attribute.first == nametag_attribute_pretty %}
+          				{% assign nametag_attribute_value = attribute.last %}
+          				{% break %}
+          			{% endif %}
+          		{% endfor %}
+          
+                <div id="field--{{ nametag_attribute }}" class="field field--required field--show-floating-label">
+                  <div class="field__input-wrapper">
+                    <label class="field__label field__label--visible" for="{{ nametag_attribute }}">{{ nametag_attribute_pretty }}</label>
+                    <input 
+                        id="{{ nametag_attribute }}"
+                        class="field__input field__input--nametag-last-names"
+                        required
+                    	placeholder="{{ nametag_attribute_pretty }}" 
+                        autocomplete="shipping family-name"
+                        autocorrect="off" 
+                        data-backup="last_name" 
+                        aria-required="true"
+                        maxlength="18"
+                        size="30" 
+                        type="text" 
+                        value="{{ nametag_attribute_value }}" 
+                        name="checkout[attributes][{{ nametag_attribute_pretty }}]">
+                  </div>
+                </div>
+          	{% endfor %}
+		</div>
+	</div>
+</div>
+
+<script>
+(function($) {
+
+  window.CheckoutNameTags = {};
+
+  window.CheckoutNameTags.validateNameTags = function() {
+    var lastNames = document.querySelectorAll(".field__input--nametag-last-names");
+    for (var lastName of Array.from(lastNames)) {
+      if ("" == lastName.value.trim()) return false;
+    }
+
+    return true;
+  };
+
+  window.CheckoutNameTags.enforceValidNameTags = function() {
+    var result = false;
+    if ($("#use-customer-last-name-for-nametag").is(":checked")) {
+      result = true;
+      $("#section__content--nametags").hide();
+    } else {
+      result = window.CheckoutNameTags.validateNameTags();
+      $("#section__content--nametags").show();
+    }
+    
+    if (result) {
+      $("#continue_button").removeClass("btn--disabled");
+      $("#continue_button").removeAttr("disabled");
+    } else {
+      $("#continue_button").addClass("btn--disabled")
+      $("#continue_button").attr("disabled", true);
+    }
+  };
+
+  window.CheckoutNameTags.initialize = function() {
+    $(".step__sections").last().attr("id", "step__sections");
+    $("#checkout-section-nametag-last-names").prependTo("#step__sections");
+
+    $(".field__input--nametag-last-names").on("input", function(e) {
+      window.CheckoutNameTags.enforceValidNameTags();
+    });
+    
+    
+    $("#use-customer-last-name-for-nametag").on("change", function(e) {
+      window.CheckoutNameTags.enforceValidNameTags();
+    });
+
+    $(".field__input--nametag-last-names").on("change", function(e) {
+      if ("" === e.target.value.trim()) {
+        $("#field--" + e.target.id).addClass("field--error");
+      } else {
+        $("#field--" + e.target.id).removeClass("field--error");
+      }
+    });
+  };
+
+  window.CheckoutNameTags.cancel = function() {
+    $("#checkout-section-nametag-last-names").remove();
+  };
+
+  if (Shopify.Checkout.step == "contact_information") {
+    window.CheckoutNameTags.initialize();
+    window.CheckoutNameTags.enforceValidNameTags();
+  } else {
+    window.CheckoutNameTags.cancel();
+  }
+})(Checkout.$);
+</script>
+{% endif %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% for i in (1..(nametag_skus | size)) %}"
+  to: "{% for i in renamed_variable_1.nametag_skus %}"
+  position: 202..248
+- from: "{% assign nametag_skus[i] = nametag_skus[i] | strip %}"
+  to: "{% assign renamed_variable_nametag_skus_5b_i_5d_ = nametag_skus[i] | strip
+    %}"
+  position: 251..328
+{%- endcomment -%}

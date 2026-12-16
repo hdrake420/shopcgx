@@ -1,0 +1,33 @@
+{%- comment -%}
+  Snippet: product-item-swatches.liquid
+  Renders colour dots below each product card on the PLP.
+  Reads variant.metafields.custom.testcolor (metaobject).
+  Fields used: display_name, hexcode
+{%- endcomment -%}
+
+{%- assign rendered_slugs = '' -%}
+{%- assign swatch_count   = 0 -%}
+
+{%- capture swatches_html -%}
+  {%- for variant in product.variants -%}
+    {%- assign mo = variant.metafields.custom.testcolor.value -%}
+    {%- if mo == blank -%}{%- continue -%}{%- endif -%}
+    {%- assign mo_name = mo.name | default: '' -%}
+    {%- if mo_name == blank -%}{%- continue -%}{%- endif -%}
+    {%- assign mo_slug = mo_name | handleize -%}
+    {%- if rendered_slugs contains mo_slug -%}{%- continue -%}{%- endif -%}
+    {%- assign rendered_slugs = rendered_slugs | append: mo_slug | append: '|' -%}
+    {%- assign swatch_count = swatch_count | plus: 1 -%}
+    {%- assign mo_hex = mo.hexcode | default: '#cccccc' -%}
+    <span class="PLPSwatch" title="{{ mo_name | escape }}" style="background-color:{{ mo_hex }};"></span>
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if swatch_count > 0 -%}
+  <div class="PLPSwatchList">
+    {{ swatches_html }}
+    {%- if swatch_count > 6 -%}
+      <span class="PLPSwatch__More">+{{ swatch_count | minus: 6 }}</span>
+    {%- endif -%}
+  </div>
+{%- endif -%}
