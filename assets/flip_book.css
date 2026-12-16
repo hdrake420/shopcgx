@@ -1,0 +1,45 @@
+#magazineIframe{
+  position:absolute;
+  border:none;
+  width:100%;
+  height:100%;
+  left:0;
+  top:0;
+}
+
+#fullscreenBtn{
+   bottom: 20px;
+    right: 20px;
+    padding: 12px 20px;
+    background: black;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 5px;
+    z-index: 9999;
+}
+
+.magazineWrap{
+    position:relative;
+    padding-top:max(60%,324px);
+    width:100%;
+    height:0;
+    margin: 100px 0;
+}
+
+.buttonWrap{
+    margin: 30px auto;
+    width: 300px;
+    text-align:center;
+}
+
+@media screen and (max-width: 640px) {
+  .magazineWrap{
+    width:100%;
+    margin-bottom: 100px;
+}
+  .buttonWrap{
+    width: 170px;
+  }
+}

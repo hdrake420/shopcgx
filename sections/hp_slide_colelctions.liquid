@@ -1,0 +1,334 @@
+{% comment %}
+ 2 collection home page element
+ written by Harry M. 
+{% endcomment %}
+
+{% assign tile_blocks = section.blocks | where: "type", "tile" %}
+
+<section id="section-{{ section.id }}" class="portrait-slider-tiles-section">
+  <div class="portrait-slider-tiles-wrapper">
+    <div class="topText">
+      <h3>{{ section.settings.title }}</h3>
+    </div>
+{%unless section.settings.remove_tiles %}
+    <div class="tiles-grid">
+      {%- for block in tile_blocks -%}
+        {% assign link_url = block.settings.tile_link | default: block.settings.tile_collection.url %}
+        <div class="tile-item" {{ block.shopify_attributes }}>
+          <a href="{{ link_url }}">
+            {% if block.settings.tile_image %}
+              <div class="tile-item__image tile-item__image-{{ block.id }}" style="background-image: url({{ block.settings.tile_image | img_url: '800x' }});"></div>
+            {% else %}
+              <div class="tile-item__image tile-item__image-{{ block.id }} placeholder">
+                {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+              </div>
+            {% endif %}
+          </a>
+        </div>
+      {%- endfor -%}
+    </div>
+    {% endunless %}
+  </div>
+</section>
+ {% if block.settings.remove_sapce %}
+<style>
+  #section-{{ section.id }} .tiles-grid {
+    margin-top:-20px
+  }
+
+</style>
+ {% endif %}
+
+
+<style>
+  .topText {
+    display: block;
+    width: 100%;
+  }
+  .topText h3 {
+    font-size: {{ section.settings.title_sz }}px;
+    font-weight: 700;
+    margin: 20px 0;
+    color: {{ section.settings.title_color }};
+    text-align: center;
+  }
+  #section-{{ section.id }} .portrait-slide {
+    width: 95%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+  #section-{{ section.id }} .portrait-slide__image,
+  #section-{{ section.id }} .tile-item__image {
+    width: 100%;
+    height: 488px;
+    background-size: contain;
+    background-position: center;
+    display: block;
+    align-items: center;
+    justify-content: center;
+    background-repeat: no-repeat;
+    background-color: {{ section.settings.bg_color }};
+  }
+  #section-{{ section.id }} .portrait-slide__image.placeholder,
+  #section-{{ section.id }} .tile-item__image.placeholder {
+    background-color: #f2f2f2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #section-{{ section.id }} .portrait-slide__image.placeholder svg,
+  #section-{{ section.id }} .tile-item__image.placeholder svg {
+    width: 60px;
+    height: 60px;
+    fill: #ccc;
+  }
+  #section-{{ section.id }} .tiles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    flex: 1 1 auto;
+    width: 100%;
+     {% if section.settings.remove_sapce %}
+    margin-top:-20px
+    {% endif %}
+  }
+  #section-{{ section.id }} .tile-item {
+    overflow: hidden;
+  }
+  @media screen and (max-width: 1400px) {
+    #section-{{ section.id }} .tile-item__image {
+      width: auto;
+        max-height:700px;
+        background-size: contain;
+        margin: 0 auto;
+        overflow: hidden;
+        height: 493px;
+    }
+    #section-{{ section.id }} .tiles-grid {
+      display: block;
+    }
+      #section-{{ section.id }} .tile-item {
+    margin-bottom: 5px;
+  }
+  }
+  @media screen and (min-width: 1000px) and (max-width:1100px){
+    #section-{{ section.id }} .tile-item__image {
+        background-size: cover;
+        height: 415px;
+    }
+}
+  @media screen and (min-width: 1365px) and (max-width:1390px){
+    #section-{{ section.id }} .tile-item__image {
+        background-size: cover;
+        height: 560px;
+    }
+}
+
+   @media screen and (max-width: 912px) {
+    #section-{{ section.id }} .tile-item__image {
+        background-size: contain;
+        height: 322px;
+    }
+}
+  @media screen and (max-width: 750px) {
+    #section-{{ section.id }} .portrait-slider-tiles-wrapper {
+      display: block;
+    }
+
+    #section-{{ section.id }} .portrait-slider {
+      width: 100% !important;
+      height: auto !important;
+    }
+
+    #section-{{ section.id }} .tiles-grid {
+      display: block;
+      margin-top: 16px;
+    }
+
+    #section-{{ section.id }} .tile-item {
+      margin-bottom: 5px;
+    }
+
+    #section-{{ section.id }} .tile-item__image {
+      width: 100%;
+      height: 298px;
+      background-size: cover;
+    }
+  }
+
+@media screen and (max-width: 540px) {
+  #section-{{ section.id }} .tile-item__image {
+      height: 163px;
+      background-size: contain;
+    }
+  }
+
+
+  {%- for block in tile_blocks -%}
+    #section-{{ section.id }} .tile-item__image-{{ block.id }} {
+      border-radius: {{ block.settings.border_rad }}px;
+      background-color: {{ block.settings.tile_BG1 }};
+    }
+  {%- endfor -%}
+</style>
+
+{% if section.settings.brdr_add ==true %}
+  {%- for block in tile_blocks -%}
+  <style>
+#section-{{ section.id }} .tile-item__image-{{ block.id }}{
+  border: {{section.settings.brdr_color}} {{section.settings.brdr_thickness}}px {{section.settings.brder_type}};
+  border-radius:{{section.settings.brdr_radius}}px
+}
+  </style>
+  {% endfor %}
+
+{% endif %}
+
+{% schema %}
+{
+  "name": "HP Slideshow new",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Area BG Color",
+      "default": "#0079AE"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title text"
+    },
+    {
+      "type": "range",
+      "id": "title_sz",
+      "min": 40,
+      "max": 80,
+      "step": 1,
+      "label": "Title Font size",
+      "default": 40
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Font Color",
+      "default": "#FF0000"
+    },
+        {
+      "type": "checkbox",
+      "id": "remove_sapce",
+      "label": "Remove top space",
+      "default": false
+    }, 
+    {
+      "type": "checkbox",
+      "id": "remove_tiles",
+      "label": "Remove both tiles",
+      "default": false
+    }, 
+    {
+      "type": "checkbox",
+      "id": "brdr_add",
+      "label": "Add Borders",
+      "default": false
+    },    
+    {
+      "type": "range",
+      "id": "brdr_thickness",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "label": "Border thickness",
+      "default": 0
+    }, 
+    {
+      "type": "color",
+      "id": "brdr_color",
+      "label": "Image Border Color",
+      "default": "#FFF"
+    },
+    {
+           "type": "select",
+            "id": "brder_type",
+            "label": "Border Type",
+            "options": [
+              {
+                "value": "solid",
+                "label": "Solid"
+              },
+               {
+                "value": "dotted",
+                "label": "Dotted"
+                },
+              {
+                "value": "dashed",
+                "label": "Dashed"
+                },
+              {
+                "value": "double",
+                "label": "Double"
+                },
+              {
+                "value": "groove",
+                "label": "Groove"
+                },
+              {
+                "value": "ridge",
+                "label": "Ridge"
+                },
+              {
+                "value": "inset",
+                "label": "Inset"
+                },
+              {
+                "value": "outset",
+                "label": "Outset"
+                }
+              ],
+            }, 
+    {
+      "type": "range",
+      "id": "brdr_radius",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "label": "Border radius",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile / Collection",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "tile_image",
+          "label": "Tile Image", 
+          "info": "Suggested size: 1150 x 456px."
+        },
+        {
+          "type": "collection",
+          "id": "tile_collection",
+          "label": "Link to Collection"
+        },
+        {
+          "type": "url",
+          "id": "tile_link",
+          "label": "Custom Link (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "category": "_CGX Blocks",
+      "name": "hp slideshow collection",
+      "blocks": [
+        { "type": "tile" },
+        { "type": "tile" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,218 @@
+{% layout 'theme' %}
+
+<div class="page-width">
+  <h1>{{ page.title }}</h1>
+  <div id="csv-products">Loading...</div>
+</div>
+
+<script>
+// --- CSV parser (handles quotes & commas) ---
+function parseCSV(text) {
+  const rows = [];
+  let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i], n = text[i+1];
+    if (c === '"') {
+      if (q && n === '"') { cell += '"'; i++; } else { q = !q; }
+    } else if (c === ',' && !q) {
+      row.push(cell); cell = '';
+    } else if ((c === '\n' || c === '\r') && !q) {
+      if (c === '\r' && n === '\n') i++;
+      row.push(cell); rows.push(row); row = []; cell = '';
+    } else {
+      cell += c;
+    }
+  }
+  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+
+const norm  = s => (s ?? '').toString().trim();
+const lower = s => norm(s).toLowerCase();
+const handleize = s =>
+  lower(s)
+    .normalize('NFKD').replace(/[\u0300-\u036f]/g,'') // strip accents
+    .replace(/[^a-z0-9]+/g,'-')                      // non-alnum -> hyphen
+    .replace(/^-+|-+$/g,'');                         // trim hyphens
+
+function mapHeader(header) {
+  const find = labels => header.findIndex(h => labels.includes(lower(h)));
+  const idx = {
+    productTitle: find(['product title','title','product']),
+    variantTitle: find(['variant title','variant','size','option1 value','option1']),
+    sku:          find(['sku','variant sku'])
+  };
+  if (idx.productTitle === -1 || idx.sku === -1) {
+    throw new Error('Required columns not found. Need "Product Title" and "Sku".');
+  }
+  return idx;
+}
+
+function cleanSize(raw) {
+  if (!raw) return '';
+  if (/^default title$/i.test(raw)) return '';
+  let s = raw.replace(/no\s*color/ig, '').replace(/\//g, ' ');
+  s = s.replace(/\s{2,}/g, ' ').trim();
+  return s;
+}
+
+// ---------- Predictive Search (Shopify AJAX) ----------
+const shopRoot = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
+const resolveCache = new Map();
+
+async function predictiveSearch(q, fields, limit = 1) {
+  const url = new URL(shopRoot + 'search/suggest.json', window.location.origin);
+  url.searchParams.set('q', q);
+  url.searchParams.set('resources[type]', 'product');
+  url.searchParams.set('resources[limit]', String(limit));
+  url.searchParams.set('resources[options][unavailable_products]', 'show'); // include out-of-stock
+  if (fields) url.searchParams.set('resources[options][fields]', fields);
+  const res = await fetch(url.toString(), { headers: { 'Accept': 'application/json' } });
+  if (!res.ok) return [];
+  const data = await res.json();
+  return (data?.resources?.results?.products) || [];
+}
+
+async function resolveProductUrlBySku(sku) {
+  if (!sku) return null;
+  const key = 'sku:' + sku.toUpperCase().trim();
+  if (resolveCache.has(key)) return resolveCache.get(key);
+  const products = await predictiveSearch(sku, 'variants.sku', 1);
+  const url = products[0]?.url || null;
+  resolveCache.set(key, url);
+  return url;
+}
+
+async function resolveProductUrlByTitle(title) {
+  if (!title) return null;
+  const key = 'title:' + lower(title);
+  if (resolveCache.has(key)) return resolveCache.get(key);
+  const products = await predictiveSearch(title, 'title', 1);
+  const url = products[0]?.url || null;
+  resolveCache.set(key, url);
+  return url;
+}
+
+async function resolveUrlForGroup(title, firstSku) {
+  // 1) by SKU → 2) by Title → 3) guess by handle
+  return (
+    (await resolveProductUrlBySku(firstSku)) ||
+    (await resolveProductUrlByTitle(title)) ||
+    ('/products/' + handleize(title))
+  );
+}
+
+// ---------- Main ----------
+fetch('{{ "weekly_products.csv" | file_url }}')
+  .then(r => r.text())
+  .then(async (text) => {
+    const rows = parseCSV(text).filter(r => r.some(c => lower(c).length));
+    if (rows.length < 2) throw new Error('Empty CSV');
+
+    const header = rows[0];
+    const idx = mapHeader(header);
+
+    const items = [];
+    let carryTitle = '';
+
+    for (let i = 1; i < rows.length; i++) {
+      const row = rows[i];
+      const titleRaw   = norm(row[idx.productTitle]);
+      const sku        = norm(row[idx.sku] ?? '');
+      const variantRaw = idx.variantTitle > -1 ? norm(row[idx.variantTitle]) : '';
+      const size       = cleanSize(variantRaw);
+
+      if (titleRaw) carryTitle = titleRaw;
+      if (!carryTitle || !sku) continue;
+
+      items.push({ title: carryTitle, size, sku });
+    }
+
+    // Group rows by title
+    const grouped = items.reduce((acc, it) => {
+      (acc[it.title] ||= []).push(it);
+      return acc;
+    }, {});
+    const uniq = arr => arr.filter((v, i, a) => v && a.indexOf(v) === i);
+
+    // Resolve URL for each title (async)
+    const entries = Object.entries(grouped);
+    const urlMap = Object.create(null);
+
+    await Promise.all(entries.map(async ([title, groupRows]) => {
+      const skus = uniq(groupRows.map(r => r.sku));
+      const firstSku = skus[0];
+      const url = await resolveUrlForGroup(title, firstSku);
+      urlMap[title] = url;
+      // Helpful debug:
+      // console.log('Resolved URL:', title, firstSku, '→', url);
+    }));
+
+    // Build UI (ALWAYS anchor the <h3>)
+    let html = '';
+    entries.forEach(([title, groupRows]) => {
+      const sizes = uniq(groupRows.map(r => r.size));
+      const skus  = uniq(groupRows.map(r => r.sku));
+
+      const productUrl = urlMap[title] || ('/products/' + handleize(title));
+      const titleHtml = `<a href="${productUrl}">${title}</a>`;
+
+
+      html += `<div class="product-block">
+        <h3>${titleHtml}</h3>`;
+
+      if (sizes.length > 1) {
+        html += `<p><label>Size:</label>
+          <select aria-label="Size">${sizes.map(s => `<option value="${s}">${s}</option>`).join('')}</select>
+        </p>`;
+      } else if (sizes.length === 1) {
+        html += `<p><strong>Size:</strong> ${sizes[0]}</p>`;
+      }
+
+      if (skus.length > 1) {
+        html += `<p><label>SKU:</label>
+          <select aria-label="SKU">${skus.map(s => `<option value="${s}">${s}</option>`).join('')}</select>
+        </p>`;
+      } else {
+        html += `<p><strong>SKU:</strong> ${skus[0]}</p>`;
+      }
+
+      html += `</div>`;
+    });
+
+    document.getElementById('csv-products').innerHTML = html || 'No products found.';
+  })
+  .catch(err => {
+    document.getElementById('csv-products').innerHTML = 'Error loading products.';
+    console.error('CSV Load Error:', err);
+  });
+</script>
+
+<style>
+#csv-products {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.product-block {
+  border: 3px #577D9E double;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  min-width: 220px;
+  margin-bottom: 1rem;
+  width: 475px;
+}
+.product-block label, .product-block strong { font-weight:700; padding-right:10px; }
+.page-width{ padding:2rem; }
+.page-width h1{ font-weight:700; color:#577D9E; }
+.product-block h3{ font-weight:700; color:#577D9E; }
+
+select{
+  padding:5px;
+  color:#577D9E;
+  font-weight:500;
+  width:140px;
+}
+@media (max-width:1024px){ .product-block{ flex:1 0 calc(50% - 20px); } }
+@media (max-width:600px){ .product-block{ flex:1 0 100%; } }
+</style>

@@ -1,0 +1,40 @@
+<!-- sections/custom-collection-menu.liquid -->
+<ul class="collection-menu">
+  {% for collection in collections %}
+    {% if collection.published_at %}
+      <li class="{% if collection.handle == collection.handle %}active{% endif %}">
+        <a href="{{ collection.url }}">
+          {{ collection.title }} ({{ collection.products_count }})
+        </a>
+      </li>
+    {% endif %}
+  {% endfor %}
+</ul>
+
+<style>
+.collection-menu {
+  list-style: none;
+  padding-left: 0;
+}
+.collection-menu li {
+  margin-bottom: 10px;
+}
+.collection-menu li.active a {
+  font-weight: bold;
+  color: #007acc;
+}
+</style>
+
+{% schema %}
+{
+  "name": "Custom Collection Menu",
+  "tag": "section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Auto Collection Menu",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

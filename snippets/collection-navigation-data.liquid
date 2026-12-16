@@ -1,0 +1,25 @@
+{% assign main_menu = linklists.main-menu %}
+
+<script type="application/json" data-collection-navigation-json>
+  {
+    "collection_is_promotion": {% if collection.handle contains "-eventcode-" %}true{% else %}false{% endif %},
+    "collection": {{ collection | json }},
+    "navigation": {
+      "handle": "{{ main_menu.handle }}",
+      "levels": {{ main_menu.levels }},
+      "links": [
+        {% for link in main_menu.links %}
+          {
+            "active": {{ link.active }},
+            "handle": "{{ link.handle }}",
+            "type": "{{ link.type }}",
+            {% if link.type == "collection_link" %}
+              "collection": {{ link.object | json }},
+            {% endif %}
+            "title": "{{ link.title }}"
+          }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ]
+    }
+  }
+</script>

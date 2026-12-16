@@ -1,0 +1,220 @@
+/* Standard CSS to ensure it works on any theme */
+    .bulk-order-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px;
+      font-family: inherit;
+    }
+    .bulk-title {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 24px;
+    }
+    .product-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .product-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 16px;
+      border: 1px solid #0078ae;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      background: #fff;
+      min-height: 194px;
+    }
+    .checkbox-col {
+      padding-top: 4px;
+      min-width: 24px; 
+    }
+        /* 1. Wipe the browser's default styling */
+    .item-checkbox {
+    appearance: none;
+    -webkit-appearance: none; /* Safari support */
+    width: 22px;
+    height: 22px;
+    border: 2px solid #cbd5e1; /* Gray border when unchecked */
+    border-radius: 4px;
+    background-color: #f8fafc; /* YOUR UNCHECKED BACKGROUND COLOR */
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s ease-in-out;
+    }
+
+    /* 2. Change the background color when it is CHECKED */
+    .item-checkbox:checked {
+    background-color: #0078ae; /* YOUR CHECKED BACKGROUND COLOR */
+    border-color: #000000;
+    }
+
+    /* 3. Draw the actual checkmark inside the box */
+    .item-checkbox:checked::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 2px;
+    width: 6px;
+    height: 12px;
+    border: solid white; /* Color of the checkmark itself */
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    }
+    .info-col {
+      flex: 1;
+    }
+
+    /* Hover Image Logic */
+    .title-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+    .product-title-link {
+      font-weight: bold;
+      font-size: 1.125rem;
+      color: #0078ae;
+      text-decoration: none;
+    }
+    .product-title-link:hover {
+      text-decoration: underline;
+    }
+
+    .Button--primary::before{
+        background-color: transparent;
+    }
+    
+    .hover-image-container {
+      display: none;
+      position: absolute;
+      z-index: 50;
+      left: 110%;
+      top: -40px; 
+      margin-right: 20px;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      padding: 8px;
+      width: 180px;
+      border-radius: 6px;
+    }
+    
+    .title-wrapper:hover .hover-image-container {
+      display: block;
+    }
+    
+    .hover-image-container img {
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .hover-image-container {
+        right: auto;
+        left: 0;
+        top: 100%;
+        margin-right: 0;
+        margin-top: 8px;
+      }
+    }
+
+    /* Variant Dropdown & Price */
+    .variant-select {
+      margin-top: 8px;
+      border: 1px solid #0078ae;
+      padding: 8px;
+      border-radius: 4px;
+      font-size: 0.875rem;
+      width: 200px;
+      background: #fff;
+    }
+    .item-price {
+      margin-top: 8px;
+      color: #374151;
+      font-weight: 500;
+    }
+
+    /* Order Recap Section */
+    .recap-container {
+      margin-top: 32px;
+      padding: 20px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+    }
+    .recap-container.hidden {
+      display: none;
+    }
+    .recap-title {
+      font-weight: bold;
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 8px;
+      color: #111827;
+    }
+    .recap-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .recap-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 1rem;
+      border-bottom: 1px dashed #d1d5db;
+      color: #374151;
+    }
+    .recap-item:last-child {
+      border-bottom: none;
+    }
+    .recap-item-title {
+      font-weight: 500;
+    }
+    .recap-item-variant {
+      color: #6b7280;
+      font-size: 0.875rem;
+      margin-left: 4px;
+    }
+
+    /* Sticky Footer */
+    .bulk-sticky-footer {
+      position: sticky;
+      bottom: 0;
+      background: #fff;
+      border-top: 1px solid #e5e7eb;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      box-shadow: 0 -4px 10px rgba(0,0,0,0.05);
+      z-index: 40;
+      border-radius: 0 0 8px 8px;
+    }
+    .total-text {
+      font-weight: bold;
+      font-size: 1.5rem;
+    }
+    .add-btn {
+      background: #000;
+      color: #fff;
+      padding: 12px 32px;
+      border-radius: 4px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+    .add-btn:hover {
+      background: #333;
+    }
+    .add-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }

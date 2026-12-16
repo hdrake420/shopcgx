@@ -1,0 +1,47 @@
+<div class="Container" id="top">
+  <header class="PageHeader">
+    <div class="SectionHeader SectionHeader--center">
+     {% if section.settings.show_title %} <h1 class="SectionHeader__Heading Heading u-h1">{{ page.title }}</h1>{% endif %}
+    </div>
+
+<script>
+const queryString = window.location.search;
+//console.log(queryString);
+const urlParams = new URLSearchParams(queryString);
+const email = urlParams.get('email')
+console.log(email);
+
+
+
+const oderNum = urlParams.get('order')
+console.log(oderNum);
+
+</script>
+   
+  </header>
+
+
+  <div class="PageContent subPageContent">
+    {{ page.content }}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Page",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_large",
+      "label": "Large width",
+      "default": false
+    },
+     {
+      "type": "checkbox",
+      "id": "show_title",
+      "label": "Show Title",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

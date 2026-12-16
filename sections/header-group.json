@@ -1,0 +1,117 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "Header Group",
+  "type": "header",
+  "sections": {
+    "header": {
+      "type": "header",
+      "blocks": {
+        "mega_menu_KWAKwq": {
+          "type": "mega_menu",
+          "name": "Uniforms & Supplies Mega menu",
+          "settings": {
+            "navigation_mega_menu": "Uniforms & Supplies",
+            "push_1_heading": "Great Sales",
+            "push_1_subheading": "Coming soon",
+            "push_1_url": "shopify://collections/back-to-school-sale",
+            "push_2_heading": "Another thing",
+            "push_2_subheading": "Sales coming how long can I add bfore it starts to wrap",
+            "push_2_url": "shopify://collections/citizen"
+          }
+        },
+        "mega_menu_BGMFFk": {
+          "type": "mega_menu",
+          "name": "Clothing Shoes Acc Mega Menu",
+          "disabled": true,
+          "settings": {
+            "navigation_mega_menu": "Clothing Shoes & Accessories",
+            "push_1_heading": "",
+            "push_1_subheading": "",
+            "push_1_url": "",
+            "push_2_heading": "",
+            "push_2_subheading": "",
+            "push_2_url": ""
+          }
+        },
+        "mega_menu_PJGqt3": {
+          "type": "mega_menu",
+          "name": "Electronics Mega menu",
+          "settings": {
+            "navigation_mega_menu": "Electronics",
+            "push_1_image": "shopify://shop_images/720x460_Countdown_Mega1_Sale_121426_REV.png",
+            "push_1_heading": "",
+            "push_1_subheading": "",
+            "push_1_url": "shopify://collections/countdown-to-christmas-sale",
+            "push_2_image": "shopify://shop_images/720x460_Countdown_Mega2_electronics_Beats_121426_REV.png",
+            "push_2_heading": "",
+            "push_2_subheading": "",
+            "push_2_url": "shopify://collections/eb-apple-beats-pill"
+          }
+        },
+        "mega_menu_adFnki": {
+          "type": "mega_menu",
+          "name": "Home Goods Mega menu",
+          "settings": {
+            "navigation_mega_menu": "Home Goods",
+            "push_1_image": "shopify://shop_images/720x460_Countdown_Mega1_Sale_121426_REV.png",
+            "push_1_heading": "",
+            "push_1_subheading": "",
+            "push_1_url": "shopify://collections/countdown-to-christmas-sale",
+            "push_2_image": "shopify://shop_images/720x460_Countdown_Mega3_home_bella_121426_REV.png",
+            "push_2_heading": "",
+            "push_2_subheading": "",
+            "push_2_url": "shopify://collections/eb-bella"
+          }
+        },
+        "mega_menu_xgHCfz": {
+          "type": "mega_menu",
+          "name": "Sports & Outdoors Mega menu",
+          "settings": {
+            "navigation_mega_menu": "Sports & Outdoors",
+            "push_1_image": "shopify://shop_images/720x460_Countdown_Mega1_Sale_121426_REV.png",
+            "push_1_heading": "",
+            "push_1_subheading": "",
+            "push_1_url": "shopify://collections/countdown-to-christmas-sale",
+            "push_2_image": "shopify://shop_images/720x460_Countdown_Mega4_sports_outdoor_lodge_121426_REV.png",
+            "push_2_heading": "",
+            "push_2_subheading": "",
+            "push_2_url": "shopify://collections/lodge"
+          }
+        }
+      },
+      "block_order": [
+        "mega_menu_KWAKwq",
+        "mega_menu_BGMFFk",
+        "mega_menu_PJGqt3",
+        "mega_menu_adFnki",
+        "mega_menu_xgHCfz"
+      ],
+      "settings": {
+        "use_sticky_header": true,
+        "logo": "shopify://shop_images/Coast_Guard_Exchange_Logo.png",
+        "logo_max_width": 135,
+        "mobile_logo_max_width": 150,
+        "show_currency_selector": true,
+        "show_locale_selector": true,
+        "navigation_menu": "dev-mega-menu-ac-new-uniform",
+        "navigation_style": "center",
+        "show_icons": false,
+        "enable_transparent_header": false,
+        "enable_transparent_header_collection": false,
+        "show_transparent_header_border": true,
+        "transparent_text_color": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "header"
+  ]
+}

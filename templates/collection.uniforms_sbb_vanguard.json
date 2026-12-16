@@ -1,0 +1,57 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "16617856187c132331": {
+      "type": "custom-html",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "html": "<meta charset=\"UTF-8\">\n<title>Uniforms | Shop by Brand | Vanguard</title>\n<table style=\"width: 80%; margin-left:auto; margin-right:auto;\">\n<tbody>\n<tr>\n\n<td style=\"width:225px;text-align:center;\"><div>\n<img src=\"https://shopcgx.com/images/Shopify_temp/CG_Enlisted_Rank.png\" alt=\"CG Enlisted Rank\" width=\"225\" height=\"100\">CG Enlisted Rank</div></td>\n<td style=\"width:225px;text-align:center;\"><div>\n<img src=\"https://shopcgx.com/images/Shopify_temp/CG_Officer_Rank.png\" alt=\"CG Officer Rank\" width=\"225\" height=\"100\">CG Officer Rank</div></td>\n<td style=\"width:225px;text-align:center;\"><div>\n<img src=\"https://shopcgx.com/images/Shopify_temp/CG_Auxiliary.png\" alt=\"CG Auxiliary\" width=\"225\" height=\"100\">CG Auxiliary </div></td>\n<td style=\"width:225px;text-align:center;\"><div>\n<img src=\"https://shopcgx.com/images/Shopify_temp/Name_Tapes.png\" alt=\"Name Tapes\" width=\"225\" height=\"100\">Name Tapes </div></td>\n<td style=\"width:225px;text-align:center;\">\n<div>\n<img src=\"https://shopcgx.com/images/Shopify_temp/Coat_Collar_Devices.png\" alt=\"Mobile\" width=\"225\" height=\"100\">Coat &amp; Collar Devices </div>\n</td>\n</tr>\n</tbody>\n</table>\n<table style=\"width: 80%;margin-left:auto;margin-right:auto;\">\n<tbody>\n<tr>\n<td style=\"width:225px;text-align:center;\"><div>\n<img src=\"https://shopcgx.com/images/Shopify_temp/Cap_Devices-Acc.png\" alt=\"Cap Devices and Accessories\" width=\"225\" height=\"100\">Cap Devices &amp; Accessories </div></td>\n<td style=\"width:225px;text-align:center;\"><div>\n<img src=\"https://shopcgx.com/images/Shopify_temp/Breast_Badges.png\" alt=\"Breast Badges\" width=\"225\" height=\"100\">Breast Badges</div></td>\n<td style=\"width:225px;text-align:center;\"><div>\n<img src=\"https://shopcgx.com/images/Shopify_temp/Rating_Badges.png\" alt=\"Rating Badges\" width=\"225\" height=\"100\">Rating Badges</div></td>\n<td style=\"width:225px;text-align:center;\"><div>\n<img src=\"https://shopcgx.com/images/Shopify_temp/Sleeve_Devices.png\" alt=\"Sleeve Devices\" width=\"225\" height=\"100\">Sleeve Devices</div></td>\n<td style=\"width:225px;text-align:center;\"><div>\n<img src=\"https://shopcgx.com/images/Shopify_temp/Shoulder_Marks.png\" alt=\"Shoulder Marks\" width=\"225\" height=\"100\">Shoulder Marks</div></td>\n</tr>\n</tbody>\n</table>\n<table style=\"width: 80%;margin-left:auto;margin-right:auto;\">\n<tbody>\n<tr>\n<td style=\"width:225px;text-align:center;\"><div>\n<img src=\"https://shopcgx.com/images/Shopify_temp/Medals-Ribbons-Mounts.png\" alt=\"Medals Ribbons Mounts\" width=\"225\" height=\"100\">Medals Ribbons Mounts </div></td>\n<td style=\"width:225px;text-align:center;\"><div>\n<img src=\"https://shopcgx.com/images/Shopify_temp/Uniform_Accessories.png\" alt=\"Uniform Accessories\" width=\"225\" height=\"100\">Uniform Accessories</div></td>\n<td style=\"width:225px;text-align:center;\"><div>\n<img src=\"https://shopcgx.com/images/Shopify_temp/CGA_OCS.png\" alt=\"CGA OCS\" width=\"225\" height=\"100\">CGA OCS</div></td>\n<td style=\"width:225px;text-align:center;\"><div>\n<img src=\"https://shopcgx.com/images/Shopify_temp/US_Space_Force.png\" alt=\"US Space Force\" width=\"225\" height=\"100\">US Space Force</div></td>\n<td style=\"width:225px;text-align:center;\"><div>\n<img src=\"https://shopcgx.com/images/Shopify_temp/NOAA_PHS.png\" alt=\"NOAA | PHS\" width=\"225\" height=\"100\">NOAA | PHS</div></td>\n</tr>\n</tbody>\n</table>\n<p> </p>\n<p> </p>"
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_collection_info": true,
+        "show_collection_image": false,
+        "apply_overlay": true,
+        "show_color_swatch": false,
+        "show_vendor": false,
+        "collection_image_size": "normal",
+        "show_sort_by": true,
+        "show_layout_switch": false,
+        "toolbar_position": "top",
+        "show_filters": true,
+        "show_filter_color_swatch": true,
+        "expand_filters": true,
+        "filter_position": "sidebar",
+        "filter_menu": "",
+        "grid_items_per_page": 16,
+        "grid_mobile_items_per_row": "2",
+        "grid_desktop_items_per_row": 4
+      }
+    },
+    "recently-viewed-products": {
+      "type": "recently-viewed-products",
+      "settings": {
+        "title": "Recently viewed",
+        "show_product_info": true,
+        "show_vendor": false,
+        "show_color_swatch": false
+      }
+    }
+  },
+  "order": [
+    "16617856187c132331",
+    "main",
+    "recently-viewed-products"
+  ]
+}

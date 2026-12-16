@@ -1,0 +1,1133 @@
+{%- assign meta_block = section.blocks | where: 'type', 'product_meta' | first -%}
+{%- assign share_buttons_block = section.blocks | where: 'type', 'share_buttons' | first -%}
+{%- assign inventory_block = section.blocks | where: 'type', 'inventory' | first -%}
+{%- assign buy_buttons_block = section.blocks | where: 'type', 'buy_buttons' | first -%}
+
+{% comment %}
+--------------------------------------------------------------------------------------------------------------------
+CUSTOM: Array of boolean-strings that govern whether the media elements in a parallel list should be rendered.
+(Also includes a flag that will allow developers to see debugging information...)
+--------------------------------------------------------------------------------------------------------------------
+{% endcomment %}
+
+{% assign debug_rendering = false %}
+{% assign debug_media_rendering = false %}
+
+{% comment %}
+--------------------------------------------------------------------------------------------------------------------
+END CUSTOM
+--------------------------------------------------------------------------------------------------------------------
+{% endcomment %}
+
+{%- capture section_settings -%}
+{
+  "enableHistoryState": true,
+  "templateSuffix": {{ product.template_suffix | json }},
+  "showInventoryQuantity": {% if inventory_block != blank %}true{% else %}false{% endif %},
+  "showSku": {{ meta_block.settings.show_sku | json }},
+  "stackProductImages": {{ section.settings.stack_images | json }},
+  "showThumbnails": {{ section.settings.show_thumbnails | json }},
+  "enableVideoLooping": {{ section.settings.enable_video_looping | json }},
+  "inventoryQuantityThreshold": {{ inventory_block.settings.inventory_quantity_threshold | default: 0 }},
+  "showPriceInButton": {{ buy_buttons_block.settings.show_price_in_button | json }},
+  "enableImageZoom": {{ section.settings.enable_image_zoom | json }},
+  "showPaymentButton": {{ buy_buttons_block.settings.show_payment_button | json }},
+  "useAjaxCart": {% if settings.cart_type == 'drawer' %}true{% else %}false{% endif %}
+}
+{%- endcapture -%}
+
+<script>
+  // To power the recently viewed products section, we save the ID of the product inside the local storage
+  (() => {
+    let items = JSON.parse(localStorage.getItem('recentlyViewedProducts') || '[]');
+
+    // We check if the current product already exists, and if it does not, we add it at the start
+    if (!items.includes({{ product.id }})) {
+      items.unshift({{ product.id }});
+    }
+
+    // Then, we save the current product into the local storage, by keeping only the 8 most recent
+    try {
+      localStorage.setItem('recentlyViewedProducts', JSON.stringify(items.slice(0, 8)));
+    } catch (error) {
+      // Do nothing, this may happen in Safari in incognito mode
+    }
+  })();
+</script>
+
+{% capture content_for_product_if_invalid %}
+  <header class="PageHeader">
+    <div class="Container">
+      <div class="SectionHeader SectionHeader--center">
+        {% if customer %}
+          <h1 class="SectionHeader__Heading Heading u-h1">You do not have permission to view this product.</h1>
+        {% else %}
+          <h1 class="SectionHeader__Heading Heading u-h1">Please login to ensure you have permission to view this product.</h1>
+        {% endif %}
+      </div>
+
+      {% if customer %}
+        <p class="SectionHeader--center">Please navigate back to continue shopping for other permissible merchandise.</p>
+        <p class="SectionHeader--center">If you believe this is a mistake, please feel free to chat with our customer support team.</p>
+      {% endif %}
+    </div>
+  </header>
+{% endcapture %}
+
+{% capture content_for_product %} 
+  <section  class="Product Product--{{ section.settings.image_size }}" data-section-id="{{ section.id }}" data-section-type="product" data-section-settings='{{ section_settings }}'>
+
+       <div class="breadcrumbs">
+       
+      {% render 'breadcrumbs_prod' %}
+      </div> 
+    <div  class="Product__Wrapper">
+      {%- capture action_list_items -%}
+        {%- if section.settings.enable_image_zoom -%}
+          <div class="Product__ActionItem hidden-lap-and-up">
+            <button class="RoundButton RoundButton--small RoundButton--flat" aria-label="{{ 'product.slideshow.zoom' | t | escape }}" data-action="open-product-zoom">{% render 'icon' with 'plus' %}</button>
+          </div>
+        {%- endif -%}
+  
+        {%- if share_buttons_block != blank -%}
+          <div class="Product__ActionItem hidden-lap-and-up">
+            <button class="RoundButton RoundButton--small RoundButton--flat" data-action="toggle-social-share" data-animate-bottom aria-expanded="false">
+              <span class="RoundButton__PrimaryState">{% render 'icon' with 'share' %}</span>
+              <span class="RoundButton__SecondaryState">{% render 'icon' with 'close' %}</span>
+            </button>
+  
+            {%- assign share_url = shop.url | append: product.url -%}
+            {%- assign twitter_text = product.title -%}
+            {%- assign pinterest_description = product.description | strip_html | truncatewords: 15 | url_param_escape -%}
+            {%- assign pinterest_image = product.featured_media | img_url: '1024x' | prepend: 'https:' -%}
+  
+            <div class="Product__ShareList" aria-hidden="true">
+              <a class="Product__ShareItem" href="https://www.facebook.com/sharer.php?u={{ share_url }}" target="_blank" rel="noopener">{%- render 'icon' with 'facebook' -%} Facebook</a>
+              <a class="Product__ShareItem" href="https://pinterest.com/pin/create/button/?url={{ share_url }}{% if pinterest_image != blank %}&media={{ pinterest_image }}{% endif %}&description={{ pinterest_description }}" target="_blank" rel="noopener">{%- render 'icon' with 'pinterest' -%} Pinterest</a>
+              <a class="Product__ShareItem" href="https://twitter.com/share?{% if twitter_text != blank %}text={{twitter_text}}&{% endif %}url={{ share_url }}" target="_blank" rel="noopener">{%- render 'icon' with 'twitter' -%} Twitter</a>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endcapture -%}
+  
+      {%- comment -%}
+      --------------------------------------------------------------------------------------------------------------------
+      PRODUCT GALLERY
+      --------------------------------------------------------------------------------------------------------------------
+      {%- endcomment -%}
+  
+      {%- assign initial_media_id = product.featured_media.id -%}
+      {%- assign initial_media_index = 0 -%}
+      {%- assign media_count = 0 -%}
+      {% assign vendor = product.vendor | downcase %}
+  
+      {% comment %}
+      --------------------------------------------------------------------------------------------------------------------
+      CUSTOM: Check to see what product options we should ignore in the gallery.
+      --------------------------------------------------------------------------------------------------------------------
+      {% endcomment %}
+      
+      {% assign render_this_option_combo = false %}
+      {% assign disregard_product_option_names = settings.disregard_product_options | split: "," %}
+      {% assign disregard_product_option_indices = "" | split: "" %}
+      {% for option_name in product.options %}
+        {% if product.options.size == 1 %}
+            {% assign true_string_array = "true" | split: "," %}
+          {% assign disregard_product_option_indices = disregard_product_option_indices | concat: true_string_array %}
+            {% break %}
+        {% elsif disregard_product_option_names contains option_name %}
+          {% assign false_string_array = "false" | split: "," %}
+          {% assign disregard_product_option_indices = disregard_product_option_indices | concat: false_string_array %}
+        {% else %}
+          {% assign true_string_array = "true" | split: "," %}
+          {% assign disregard_product_option_indices = disregard_product_option_indices | concat: true_string_array %}
+        {% endif %}
+      {% else %}
+        
+      {% endfor %}
+
+      {% comment %}
+      --------------------------------------------------------------------------------------------------------------------
+      CUSTOM: Make a list of the images we will display. (Refactored for strict Liquid array string building)
+      --------------------------------------------------------------------------------------------------------------------
+      {% endcomment %}
+      {% assign product_variant_count = product.variants | size %}
+      {% assign media_render_cache_string = "" %}
+      {% assign rendered_option_combos_string = "" %}
+
+      {% for media in product.media %}
+        {% assign add_to_media_render_cache = false %}
+        {% assign media_variant = nil %}
+        
+        {% for variant in product.variants %}
+          {% if variant.featured_media.id == media.id %}
+            {% assign media_variant = variant %}
+            {% break %}
+          {% endif %}
+        {% endfor %}
+      
+        {% if media_variant %}
+          {% if debug_rendering %}
+                <p>Product option names: {{ product.options | json }}</p>
+                <p>Product option names to disregard: {{ disregard_product_option_names | json }}</p>
+                <p>Indices of option names to disregard (number): {{ disregard_product_option_indices | json }}</p>
+                <p>Current variant options (array): {{ media_variant.options | json }}</p>
+          {% endif %}
+      
+          {% assign option_combo_array = "" | split: "" %}
+          {% for option in media_variant.options %}
+            {% if disregard_product_option_indices[forloop.index] == "false" %}
+              {% assign option_combo_part_array = option | split: "," %}
+              {% assign option_combo_array = option_combo_array | concat: option_combo_part_array %}
+            {% endif %}
+          {% endfor %}
+      
+          {% assign option_combo_string = option_combo_array | join: "/" %}
+          {% unless rendered_option_combos_string contains option_combo_string %}
+                {% assign add_to_media_render_cache = true %}
+          {% endunless %}
+        {% else %}
+            {% if product_variant_count == 1 %}
+              {% assign add_to_media_render_cache = true %}
+            {% endif %}
+        {% endif %}
+  
+        {% if add_to_media_render_cache %}
+            {% assign media_render_cache_string = media_render_cache_string | append: media.id | append: "," %}
+            {% assign rendered_option_combos_string = rendered_option_combos_string | append: option_combo_string | append: "," %}
+        {% endif %}
+      {% endfor %}
+
+      {% comment %} Create the final arrays safely outside the loop {% endcomment %}
+      {% assign media_render_cache = media_render_cache_string | split: "," %}
+      {% assign rendered_option_combos = rendered_option_combos_string | split: "," %}
+
+      {% comment %}
+      If there aren't any option images to be rendered, the default would be to just load the featured image(s).
+      {% endcomment %}
+      {% if rendered_option_combos.size == 0 %}
+        {% assign media_render_cache_string = "" %}
+        {% for media in product.media %}
+          {% assign media_render_cache_string = media_render_cache_string | append: media.id | append: "," %}
+        {% endfor %}
+        {% assign media_render_cache = media_render_cache_string | split: "," %}
+      {% endif %}
+  
+      <script>
+        if (!window.CgxPatronValidation) {
+          window.CgxPatronValidation = {};
+        }
+          
+        window.CgxPatronValidation.ProductVariant = {
+          DisregardProdctOptionIndices: {{ disregard_product_option_indices | json }},
+          MediaRenderCache: {{ media_render_cache | json }},
+          RenderedOptionCombos: {{ rendered_option_combos | json }}
+        };
+      </script>
+      {% comment %}
+      --------------------------------------------------------------------------------------------------------------------
+      END CUSTOM: Now we can render the gallery, and make sure we don't add images for irrelevant option combos.
+      --------------------------------------------------------------------------------------------------------------------
+      {% endcomment %}
+  
+      {% assign media_max_width = 500 %}
+      {% assign current_media_position = 0 %}
+      {%- capture slideshow_media -%}
+        {%- for media in product.media -%}
+        {% comment %}
+          --------------------------------------------------------------------------------------------------------------------
+          END CUSTOM: If we made it here, we can render this picture.
+          --------------------------------------------------------------------------------------------------------------------
+          {% endcomment %}
+        {% assign media_id_string = media.id | append: "" %}
+        {% unless media_render_cache contains media_id_string %}
+          {% continue %}
+        {% endunless %}
+  
+          {% assign current_media_position = current_media_position | plus: 1 %}
+          {%- if product.selected_variant and media.id == product.selected_variant.featured_media.id -%}
+            {%- assign initial_media_index = media_count -%}
+            {%- assign initial_media_id = media.id -%}
+          {%- endif -%}
+      
+          {%- capture supported_sizes -%}{%- render 'image-size', sizes: '200,400,600,700,800,900,1000,1200,1400,1600', image: media -%}{%- endcapture -%}
+  
+          {% if debug_media_rendering %}
+            <p>Supported sizes: {{ supported_sizes }}</p>
+            <p>Escaped media alt text: {{ media.alt }}</p>
+            <p>Media max width: {{ media.width }}</p>
+            <p>Media max height: {{ media.height }}</p>
+            <p>Media master URL: {{ media | img_url: "master" }}</p>
+          {% endif %}
+          
+          {%- case media.media_type -%}
+            {%- when 'image' -%}
+              <div id="Media{{ media.id }}" tabindex="0" class=" FlickitySlideShowOverlay Product__SlideItem Product__SlideItem--image Carousel__Cell {% if initial_media_id == media.id %}is-selected{% endif %}" data-media-type="image" data-media-id="{{ media.id }}" data-media-position="{{ current_media_position }}" data-image-media-position="{% increment image_position %}">
+              <div class="" style="padding-bottom: {{ 100.0 | divided_by: media.aspect_ratio }}%;">
+                {% assign image_url = media | img_url: '1x1' | replace: '_1x1.', '_{width}x.' %}
+
+                <img class="FlickitySlideShowImage Image--centerBlock Image--lazyLoad Image--fadeIn" data-src="{{ image_url }}" data-widths="[{{ supported_sizes }}]" data-sizes="auto" data-expand="-100" alt="{{ media.alt | escape }}" data-max-width="{{ media.width }}" data-max-height="{{ media.height }}" data-original-src="{{ media | img_url: 'master' }}" src="{{ media | img_url: 'master' }}">
+                  <span class="Image__Loader"></span>
+  
+                  <noscript>
+                     <img src="{{ media | img_url: '800x' }}" alt="{{ media.alt | escape }}">
+                  </noscript>
+                </div>
+              </div>
+  
+            {%- when 'external_video' -%}
+              <div id="Media{{ media.id }}" tabindex="-1" class="Product__SlideItem Product__SlideItem--video Carousel__Cell {% if initial_media_id == media.id %}is-selected{% endif %}" data-media-type="external_video" data-media-id="{{ media.id }}" data-media-position="{{ media.position }}" data-video-host="{{ media.host | escape }}" data-video-id="{{ media.external_id | escape }}">
+                <div class="Image--lazyLoad Image--fadeIn" data-expand="-100">
+                  <div class="VideoWrapper">
+                    {{- media | external_video_tag: image_size: '1024x' -}}
+                  </div>
+                </div>
+              </div>
+  
+            {%- when 'video' -%}
+              <div id="Media{{ media.id }}" tabindex="-1" class="Product__SlideItem Product__SlideItem--video Carousel__Cell {% if initial_media_id == media.id %}is-selected{% endif %}" data-media-type="video" data-media-id="{{ media.id }}" data-media-position="{{ current_media_position }}">
+                <div class="Image--lazyLoad Image--fadeIn" data-expand="-100">
+                  <div class="VideoWrapper VideoWrapper--native" style="padding-bottom: {{ 100.0 | divided_by: media.aspect_ratio }}%">
+                    {{- media | video_tag: image_size: '1024x', controls: true -}}
+                  </div>
+                </div>
+              </div>
+  
+            {%- when 'model' -%}
+              <div id="Media{{ media.id }}" tabindex="-1" class="Product__SlideItem Product__SlideItem--model Carousel__Cell {% if initial_media_id == media.id %}is-selected{% endif %}" data-media-type="model" data-media-id="{{ media.id }}" data-media-position="{{ current_media_position }}">
+                <div class="Image--lazyLoad Image--fadeIn" data-expand="-100">
+                  <div class="ModelWrapper">
+                    {{- media | model_viewer_tag: image_size: '1024x', reveal: 'interaction', toggleable: true -}}
+                  </div>
+                </div>
+              </div>
+          {%- endcase -%}
+  
+          {%- assign media_count = media_count | plus: 1 -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+  
+      {%- if product.media.size > 0 -%}
+        <div class="Product__Gallery {% if section.settings.stack_images %}Product__Gallery--stack{% endif %} {% if section.settings.show_thumbnails and media_count > 1 %}Product__Gallery--withThumbnails{% else %}Product__Gallery--withDots{% endif %}">
+          <span id="ProductGallery" class="Anchor"></span>
+  
+          {%- if action_list_items != blank -%}
+            <div class="Product__ActionList hidden-lap-and-up {% if product.media[initial_media_index].media_type != 'image' %}is-hidden{% endif %}">
+              {{ action_list_items }}
+            </div>
+          {%- endif -%}
+  
+          {%- capture slideshow_nav -%}
+            {%- if media_count > 1 -%}
+              {%- if section.settings.show_thumbnails -%}
+                <div  class="Product__SlideshowNav Product__SlideshowNav--thumbnails">
+                  <div id="modal__hide" class="Product__SlideshowNavScroller">
+                    
+                    {%- for media in product.media -%}
+                    
+                      {% comment %}
+                      --------------------------------------------------------------------------------------------------------------------
+                      CUSTOM: Render this nav thumbnail only if a rendered its corresponding image.
+                      --------------------------------------------------------------------------------------------------------------------
+                      {% endcomment %}
+                      {% assign media_id_string = media.id | append: "" %}
+                      {% unless media_render_cache contains media_id_string %}
+                          {% continue %}
+                      {% endunless %}
+                    
+                        {%- capture nav_item_badge -%}
+                          {%- case media.media_type -%}
+                            {%- when 'model' -%}
+                              <span class="Product__SlideshowNavBadge">{% render 'icon', icon: 'media-model-badge' %}</span>
+  
+                            {%- when 'video' or 'external_video' -%}
+                              <span class="Product__SlideshowNavBadge">{% render 'icon', icon: 'media-video-badge' %}</span>
+                          {%- endcase -%}
+                        {%- endcapture -%}
+  
+                        {%- if section.settings.stack_images -%}
+                          <a href="#Media{{ media.id }}" data-offset="-25" data-focus-on-click data-media-id="{{ media.id }}" class="Product__SlideshowNavImage AspectRatio {% if forloop.first %}is-selected{% endif %}" style="--aspect-ratio: {{ media.preview_image.aspect_ratio }}">
+                            <img src="{{ media | img_url: '160x' }}" alt="{{ media.alt | escape }}">
+                            {{- nav_item_badge -}}
+                          </a>
+                        {%- else -%}
+                          <a href="{{ media | img_url: '1024x' }}" data-media-id="{{ media.id }}" class="Product__SlideshowNavImage AspectRatio {% if media.id == initial_media_id %}is-selected{% endif %}" style="--aspect-ratio: {{ media.preview_image.aspect_ratio }}">
+                            <img src="{{ media | img_url: '160x' }}" alt="{{ media.alt | escape }}">
+                            {{- nav_item_badge -}}
+                          </a>
+                        {%- endif -%}
+                    {%- endfor -%}
+                  </div>
+                </div>
+              {%- endif -%}
+  
+              {%- if section.settings.stack_images -%}
+                <div class="Product__SlideshowNav Product__SlideshowNav--dots">
+                  <div class="Product__SlideshowNavScroller">
+                    {%- for media in product.media -%}
+  
+                      {% comment %}
+                      --------------------------------------------------------------------------------------------------------------------
+                      CUSTOM: Render this navigation dot only if a rendered its corresponding image.
+                      --------------------------------------------------------------------------------------------------------------------
+                      {% endcomment %}
+                      {% assign media_id_string = media.id | append: "" %}
+                      {% unless media_render_cache contains media_id_string %}
+                          {% continue %}
+                      {% endunless %}
+                      
+                      <a href="#Media{{ media.id }}" data-offset="-25" data-focus-on-click class="Product__SlideshowNavDot {% if forloop.first %}is-selected{% endif %}"></a>
+                    {%- endfor -%}
+                  </div>
+                </div>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endcapture -%}
+  
+          {%- if section.settings.stack_images -%}
+            {{- slideshow_nav -}}
+          {%- endif -%}
+  
+          {%- capture flickity_options -%}
+          {
+            "prevNextButtons": false,
+            "pageDots": false,
+            "adaptiveHeight": false,
+            "watchCSS": true,
+            "dragThreshold": 8,
+            "initialIndex": {{ initial_media_index }},
+            "arrowShape": {"x0": 20, "x1": 60, "y1": 40, "x2": 60, "y2": 35, "x3": 25}
+          }
+          {%- endcapture -%}
+  
+          <div class="Product__Slideshow {% if section.settings.enable_image_zoom %}Product__Slideshow--zoomable{% endif %} Carousel" data-flickity-config='{{ flickity_options }}'>
+            {{ slideshow_media }}
+          </div>
+  
+          {%- comment -%}Add the "view in your space" button, which allows to show the product in customer's environment (if the device supports it){%- endcomment -%}
+          {%- assign first_3d_model = product.media | where: 'media_type', 'model' | first -%}
+  
+          {%- if first_3d_model -%}
+            <button class="Product__ViewInSpace Button Button--full" data-shopify-xr data-shopify-model3d-id="{{ first_3d_model.id }}" data-shopify-model3d-default-id="{{ first_3d_model.id }}" data-shopify-title="{{ product.title | escape }}" data-shopify-xr-hidden>
+              {%- render 'icon', icon: 'media-view-in-space' -%} {{- 'product.general.view_in_space' | t -}}
+            </button>
+          {%- endif -%}
+  
+          {%- if media_count > 1 -%}
+            {%- comment -%}
+              IMPLEMENTATION NOTE: The reason we create ourselves our own UI instead of relying of the built-in feature of Flickity is that,
+              since the media API, Shopify requires to add arrows next to the dot. Unfortunately this layout is not
+              achievable easily using Flickity options only, so we have to run our own
+            {%- endcomment -%}
+  
+            <div class="Product__SlideshowMobileNav {% if section.settings.stack_images or section.settings.show_thumbnails %}hidden-lap-and-up{% endif %}">
+              <button class="Product__SlideshowNavArrow Product__SlideshowNavArrow--previous" type="button" data-direction="previous" aria-label="{{ 'general.accessibility.previous' | t }}">
+                {% render 'icon' with 'media-arrow-left' %}
+              </button>
+  
+              <div class="flickity-page-dots">
+                {%- for i in (1..media_count) -%}
+                  <button type="button" aria-label="{{ 'product.slideshow.go_to_image' | t: i: i | escape }}" class="dot {% if forloop.index0 == initial_media_index %}is-selected{% endif %}" data-index="{{ forloop.index0 }}"></button>
+                {%- endfor -%}
+              </div>
+  
+              <button class="Product__SlideshowNavArrow Product__SlideshowNavArrow--next" type="button" data-direction="next" aria-label="{{ 'general.accessibility.next' | t }}">
+                {% render 'icon' with 'media-arrow-right' %}
+              </button>
+            </div>
+          {%- endif -%}
+  
+          {%- unless section.settings.stack_images -%}
+            {{- slideshow_nav -}}
+          {%- endunless -%}
+        </div>
+      {%- endif -%}
+  
+      {%- capture product_aside -%}
+        {%- comment -%}
+        --------------------------------------------------------------------------------------------------------------------
+        PRODUCT TABS
+        --------------------------------------------------------------------------------------------------------------------
+        {%- endcomment -%}
+  
+        {%- render 'product-tabs' -%}
+  
+        {%- comment -%}
+        --------------------------------------------------------------------------------------------------------------------
+        PRODUCT WEAR IT WITH
+        --------------------------------------------------------------------------------------------------------------------
+        {%- endcomment -%}
+  
+        {%- assign buy_it_with_block = section.blocks | where: 'type', 'buy_it_with' | first -%}
+  
+        {%- if buy_it_with_block != blank and buy_it_with_block.settings.product != blank -%}
+          {%- assign associated_product = buy_it_with_block.settings.product -%}
+  
+          <div class="Section Section--spacingNormal">
+            <header class="SectionHeader SectionHeader--center">
+              <h3 class="SectionHeader__Heading Heading u-h4">{{ buy_it_with_block.settings.title | escape }}</h3>
+            </header>
+  
+            {% render 'product-item', product: associated_product, use_horizontal: true, show_labels: false, show_product_info: true, show_vendor: false, show_price_on_hover: false %}
+          </div>
+        {%- endif -%}
+      {%- endcapture -%}
+        <div class="Product__InfoWrapper uniform__wrapper">
+            <div class="Product__Info {% if media_count == 0 %}Product__Info--noGallery{% endif %}">
+              <div class="Container">
+                {%- assign has_ouputted_variant_selector = false -%}
+                {%- assign form_class = 'ProductForm' -%}
+                {%- if product.vendor contains 'Dla Uniforms' or 'Uniform' -%}
+                  {%- assign form_class = form_class | append: ' uniform__table' -%}
+                {%- endif -%}
+                
+                {%- comment -%}
+                --------------------------------------------------------------------------------------------------------------------
+                CUSTOM: DRY Patron Validation variables
+                --------------------------------------------------------------------------------------------------------------------
+                {%- endcomment -%}
+                {%- assign product_tags_downcased = product.tags | join: ',' | downcase -%}
+                {%- assign customer_privilege = customer.metafields.patron_validation.privilege_code -%}
+                
+                {%- assign is_valid_patron = false -%}
+                {%- if customer_privilege == 'L' or customer_privilege == 'U' or customer_privilege == 'V' or customer_privilege == 'E' -%}
+                  {%- assign is_valid_patron = true -%}
+                {%- endif -%}
+                
+                {%- assign is_valid_uniform = false -%}
+                {%- if customer_privilege == 'U' -%}
+                  {%- assign is_valid_uniform = true -%}
+                {%- endif -%}
+
+                {%- form 'product', product, class: form_class -%}
+                {%- render 'product-data', product: product -%}
+  
+              {%- for block in section.blocks -%}
+                {%- case block.type -%}
+                  {%- when '@app' -%}
+                    {%- render block -%}
+
+                  {%- when 'product_meta' -%}
+                    {%- render 'product-meta', form: form, block: block, product: product -%}
+  
+                  {%- when 'description' -%}
+                    <p><strong>Product VSN(s): </strong><span id="product-vsn"></span></p>
+                    <p><strong>UPC: </strong><span id="product-variant-upc"></span></p>
+                    <p><strong>SKU: </strong><span id="product-variant-sku"></span></p>
+                     {% if product.tags contains 'Seabag' %}
+                        <p><strong>Seabag item </strong></p>
+                    {% endif %}
+                  
+                    <div class="ProductMeta__DescriptionBox">
+                      {%- if product.description != blank -%}
+                        <div class="ProductMeta__Description" {{ block.shopify_attributes }}>
+                          <div class="Rte product__image">
+                            {{- product.description | replace: 'data-section-type', 'data-section-type-placeholder' -}}
+                            {% if product.metafields.custom.lithium_battery %}
+  
+                                    {% assign is_fragrance_collection = false %}
+                                    
+                                    {% for collection in product.collections %}
+                                      {% if collection.handle == 'health-beauty-fragrances' %}
+                                        {% assign is_fragrance_collection = true %}
+                                        {% break %}
+                                      {% endif %}
+                                    {% endfor %}
+
+                                    {% if is_fragrance_collection %}
+                                      <p><strong>Hazardous Materials Shipping Restrictions:</strong> Due to federal regulations governing the transportation of hazardous materials, we are unable to ship this item to Puerto Rico or via air freight. Hazardous materials are subject to strict regulations, including restrictions on air transport. We apologize for any inconvenience this may cause and appreciate your understanding and compliance with these safety requirements.</p>
+                                    {% else %}
+                                      <p><strong>Lithium Battery Shipping Restrictions:</strong> Due to federal regulations governing the transportation of lithium batteries, we are unable to ship this item to Puerto Rico or via air freight. Lithium batteries are classified as hazardous materials, and their shipment is subject to strict regulations, including restrictions on air transport. We apologize for any inconvenience this may cause and appreciate your understanding and compliance with these safety requirements.</p>
+                                    {% endif %}
+
+                                  {% endif %}
+                          </div>
+                        </div>
+                      {%- endif -%}
+                
+                        {% if product.tags contains 'SNACKS' %}
+                       <h3>This item is not available for return/exchange</h3>
+                        {% elsif product.tags contains 'NAME TAPES' %}
+                       <h3>This item is not available for return/exchange</h3>
+                        {% elsif product.tags contains 'ELECTRONICS' %}
+                       <h3 class="clearanceFix">Electronic items may be returned within 14 days of the date on the sales receipt. Merchandise must be in the original, unopened packaging and be accompanied with a receipt</h3>
+                        {% elsif product.tags contains 'No Return' %}
+                       <h3>This item is not available for return/exchange</h3>
+                        {% elsif product.metafields.shopcgx.VendorCode =='L989' %}
+                       <h3>This item is not available for return/exchange</h3>
+                          {% elsif product.tags contains 'Vanguard MTO' %}
+                          <h3>Made to order. Please allow 2-4 weeks for delivery.</h3>
+                       {% endif %}
+                        {% assign clearance_found = false %}
+                        {% for tag in product.tags %}
+                            {% assign tag_downcase = tag | strip | downcase %}
+                            {% if tag_downcase == 'clearance' %}
+                                {% assign clearance_found = true %}
+                            {% endif %}
+                        {% endfor %}
+                        
+                        {% if clearance_found %}
+                            <h3 class="Alert--error clearance">Clearance item, final sale, no returns or refunds.</h3>
+                          <style>
+                            .clearanceFix{
+                              display:none;
+                            }
+                            </style>
+                        {% endif %}            
+                    </div>
+                  
+                  <div id="myModal" class="modal">
+                      <span class="close">&times;</span>
+                      <div class="modal-content">
+                        <img id="modalImage" src="" alt="">
+                      </div>
+                    </div>
+  
+                  {%- when 'share_buttons' -%}
+                    <div class="ProductMeta__ShareButtons hidden-pocket" {{ block.shopify_attributes }}>
+                      <span class="ProductMeta__ShareTitle Heading Text--subdued u-h7">{{ 'product.form.share' | t }}</span>
+  
+                      {%- assign share_url = shop.url | append: product.url -%}
+                      {%- assign twitter_text = product.title -%}
+                      {%- assign pinterest_description = product.description | strip_html | truncatewords: 15 | url_param_escape -%}
+                      {%- assign pinterest_image = product.featured_image | img_url: 'large' | prepend: 'https:' -%}
+  
+                      <div class="ProductMeta__ShareList Text--subdued">
+                        <a class="ProductMeta__ShareItem" href="https://www.facebook.com/sharer.php?u={{ share_url }}" target="_blank" rel="noopener" aria-label="Facebook">{%- render 'icon' with 'facebook' -%}</a>
+                        <a class="ProductMeta__ShareItem" href="https://twitter.com/share?{% if twitter_text != blank %}text={{twitter_text}}&{% endif %}url={{ share_url }}" target="_blank" rel="noopener" aria-label="Twitter">{%- render 'icon' with 'twitter' -%}</a>
+                        <a class="ProductMeta__ShareItem" href="https://pinterest.com/pin/create/button/?url={{ share_url }}{% if pinterest_image != blank %}&media={{ pinterest_image }}{% endif %}&description={{ pinterest_description }}" target="_blank" rel="noopener" aria-label="Pinterest">{%- render 'icon' with 'pinterest' -%}</a>
+                      </div>
+                    </div>
+  
+                  {%- when 'variant_selector' -%}
+                    {% # If Guest Product, always show variant selector %}
+                    {%- if product_tags_downcased contains '__permission:guest' -%}
+                      {%- assign has_ouputted_variant_selector = true -%}
+                      {%- render 'product-form', block: block, product: product -%}
+                    
+                    {% # If Patron Product, only show variant selector to Patron and Uniform %}
+                    {%- elsif product_tags_downcased contains '__permission:authorized patron' or product_tags_downcased contains '_permission:authorized patron' -%}
+                      {%- if is_valid_patron -%}
+                        {%- assign has_ouputted_variant_selector = true -%}
+                        {%- render 'product-form', block: block, product: product -%}
+                      {%- endif -%}
+                      
+                    {% # If Uniform Product, only show variant selector to Uniform %}
+                    {%- elsif product_tags_downcased contains '__permission:authorized uniform shopper' -%}
+                      {%- if is_valid_uniform -%}
+                        {%- assign has_ouputted_variant_selector = true -%}
+                        {%- render 'product-form', block: block, product: product -%}
+                      {%- endif -%}
+                    {%- endif -%}
+  
+                  {%- when 'quantity_selector' -%}
+                    {% if customer %}
+                      {% # If Guest Product, always show quantity selector %}
+                      {%- if product_tags_downcased contains '__permission:guest' -%}
+                        {%- render 'quantity-selector' %}
+                      
+                      {% # If Patron Product, only show quantity selector to Patron and Uniform %}
+                      {%- elsif product_tags_downcased contains '__permission:authorized patron' or product_tags_downcased contains '_permission:authorized patron' -%}
+                        {%- if is_valid_patron -%}
+                          {%- render 'quantity-selector' %}
+                        {%- endif -%}
+                        
+                      {% # If Uniform Product, only show quantity selector to Uniform %}
+                      {%- elsif product_tags_downcased contains '__permission:authorized uniform shopper' -%}
+                        {%- if is_valid_uniform -%}
+                          {%- render 'quantity-selector' %}
+                        {%- endif -%}
+                      {%- endif -%}
+                    {% endif %}
+  
+                  {%- when 'inventory' -%}
+                    {%- assign hide_inventory_quantity_by_default = false -%}
+  
+                    {%- if product.selected_or_first_available_variant.inventory_management == blank or product.selected_or_first_available_variant.inventory_quantity <= 0 -%}
+                      {%- assign hide_inventory_quantity_by_default = true -%}
+                    {%- endif -%}
+  
+                    {%- if block.settings.inventory_quantity_threshold != 0 and product.selected_or_first_available_variant.inventory_quantity > block.settings.inventory_quantity_threshold -%}
+                      {%- assign hide_inventory_quantity_by_default = true -%}
+                    {%- endif -%}
+  
+                    <p class="ProductForm__Inventory Text--subdued" {% if hide_inventory_quantity_by_default %}style="display: none"{% endif %} {{ block.shopify_attributes }}>
+                      {%- if block.settings.inventory_quantity_threshold == 0 -%}
+                        {{- 'product.form.inventory_quantity_count' | t: count: product.selected_or_first_available_variant.inventory_quantity -}}
+                      {%- else -%}
+                        {{- 'product.form.low_inventory_quantity_count' | t: count: product.selected_or_first_available_variant.inventory_quantity -}}
+                      {%- endif -%}
+                    </p>
+                  
+                  {%- when 'buy_buttons' -%}
+                    {% render 'shipping-constraint-message' %}
+                  {%- unless product.price <= 50 or product.available==false -%} 
+                    {% if customer %}
+                      {%- if block.settings.show_payment_button == false or product.selling_plan_groups.size > 0 -%}
+                        {%- assign use_primary_button = true -%}
+                      {%- else -%}
+                        {%- assign use_primary_button = false -%}
+                      {%- endif -%}
+    
+                      <div class="ProductForm__BuyButtons" {{ block.shopify_attributes }}>
+                        {%- if block.settings.show_payment_button and product.selected_or_first_available_variant.available == false -%}
+                          <style>
+                            #shopify-section-{{ section.id }} .shopify-payment-button {
+                              display: none;
+                            }
+                          </style>
+                        {%- endif -%}
+    
+                      {% # If Guest Product, always show buy button %}
+                        {%- if product_tags_downcased contains '__permission:guest' -%}
+                          {%- render 'buy-buttons' %}
+
+                        {% # If Patron Product, only show buy button to Patron and Uniform %}
+                        {%- elsif product_tags_downcased contains '__permission:authorized patron' or product_tags_downcased contains '_permission:authorized patron' -%}
+                          {%- if is_valid_patron -%}
+                            {%- render 'buy-buttons' %}
+                          {%- else -%}
+                            <p class="Alert Alert--large Alert--error"><strong>You must be an authorized Patron to purchase this item.</strong></p>
+                          {%- endif -%}
+                          
+                        {% # If Uniform Product, only show buy button to Uniform %}
+                        {%- elsif product_tags_downcased contains '__permission:authorized uniform shopper' -%}
+                          {%- if is_valid_patron == false and is_valid_uniform == false -%}
+                            <p class="Alert Alert--large Alert--error"><strong>You must be an authorized Uniform Shopper to purchase this item.</strong></p>
+                          {%- else -%}
+                            {%- if customer_privilege == 'U' -%}
+                              {%- render 'buy-buttons' %}
+                            {%- endif -%}
+                          {%- endif -%}
+                        {%- endif -%}
+                      </div>
+                    {% endif %}
+                  {% endunless %}
+                  {%- when 'store_pickup' -%}
+                    {% if customer %}
+                      {%- comment -%}The availability container will be added automatically if there is store pickup available{%- endcomment -%}
+                      <div class="ProductMeta__StoreAvailabilityContainer" {{ block.shopify_attributes }}></div>
+                    {% endif %}
+  
+                  {%- when 'text' -%}
+                    {%- if block.settings.text != blank -%}
+                      <div class="ProductMeta__Text" {{ block.shopify_attributes }}>
+                        {{- block.settings.text -}}
+                      </div>
+                    {%- endif -%}
+  
+                  {%- when 'liquid' -%}
+                    {%- if block.settings.liquid != blank -%}
+                      <div class="ProductMeta__Text" {{ block.shopify_attributes }}>
+                        {{ block.settings.liquid }}
+                      </div>
+                    {%- endif -%}
+  
+                {%- endcase -%}
+              {%- endfor -%}
+  
+              {%- unless has_ouputted_variant_selector -%}
+                {%- comment -%}If for any reason the merchant has removed the variant selector block, we still output the ID here{%- endcomment -%}
+                <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+              {%- endunless -%}
+            {%- endform -%}
+  
+            {% comment %}
+            --------------------------------------------------------------------------------------------------------------------
+            CUSTOM: Prompt the user to log in if they want to view pricing or purchase...
+            --------------------------------------------------------------------------------------------------------------------
+            {% endcomment %}
+            {% assign login_return_url = shop.url | append: product.selected_or_first_available_variant.url | url_encode %}
+            {% comment %}
+            {% assign login_return_url_substr_length = login_return_url | size | minus: 1 %}
+            {% assign login_return_url = login_return_url | slice: 1, login_return_url_substr_length | url_encode %}
+            {% endcomment %}
+            {% unless customer %}
+              <form method="GET" action="/account/login">
+                <input type="hidden" name="return_to" value="{{ login_return_url }}">
+                <button type="submit" data-use-primary-button="true" class="Button Button--primary Button--full">
+                  {% if customer %} <span>Login to purchase ({{ product.selected_or_first_available_variant.price | money }})</span>{% else %}
+                  <span>Login to purchase </span>
+                  {% endif %}
+                </button>
+              </form>
+            {% endunless %}
+
+            {% comment %}
+            In case a special note is needed for this product.
+            {% endcomment %}
+            <br />
+            <p>{{ product.metafields.shopcgx.product_note.value }}</p>
+            
+            {%- if section.settings.stack_images and product_aside != blank and media_count > 0 -%}
+              <div class="Product__QuickNav hidden-pocket">
+                <div class="Product__QuickNavWrapper">
+                  <a href="#ProductAside" class="Heading Link Link--secondary u-h7">{{ 'product.form.view_info' | t }} {% render 'icon' with 'select-arrow-right' %}</a>
+                  <a href="#ProductGallery" class="Heading Link Link--secondary u-h7">{{ 'product.form.view_images' | t }} {% render 'icon' with 'select-arrow-right' %}</a>
+                </div>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+      <div style="height: 1px;"></div>
+  
+      {%- if product_aside != blank -%}
+        <div class="Product__Aside">
+          <span id="ProductAside" class="Anchor"></span>
+          {{- product_aside -}}
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+  
+  {%- comment -%}
+  --------------------------------------------------------------------------------------------------------------------
+  PHOTO SWIPE
+  
+  This is the root container for the zoom functionality. Must not be removed, as order element is important.
+  --------------------------------------------------------------------------------------------------------------------
+  {%- endcomment -%}
+  
+  {%- if section.settings.enable_image_zoom -%}
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+      <div class="pswp__bg"></div>
+  
+      <div class="pswp__scroll-wrap">
+  
+        <div class="pswp__container">
+          <div class="pswp__item"></div>
+          <div class="pswp__item"></div>
+          <div class="pswp__item"></div>
+        </div>
+  
+        <div class="pswp__ui pswp__ui--hidden">
+          <button class="pswp__button pswp__button--prev RoundButton" data-animate-left title="{{ 'product.slideshow.previous' | t }}">{% render 'icon' with 'arrow-left' %}</button>
+          <button class="pswp__button pswp__button--close RoundButton RoundButton--large" data-animate-bottom title="{{ 'product.slideshow.close' | t }}">{% render 'icon' with 'close' %}</button>
+          <button class="pswp__button pswp__button--next RoundButton" data-animate-right title="{{ 'product.slideshow.next' | t }}">{% render 'icon' with 'arrow-right' %}</button>
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+  
+  <script>
+    window.ShopifyXR=window.ShopifyXR||function(){(ShopifyXR.q=ShopifyXR.q||[]).push(arguments)};
+    ShopifyXR('addModels', {{ product.media | where: 'media_type', 'model' | json }});
+  </script>
+{% endcapture %}
+
+{% render 'patron-validation-content-for-product.liquid',
+  product: product,
+  content_for_product: content_for_product,
+  content_for_product_if_invalid: content_for_product_if_invalid %}
+  
+  <script src="{{ 'product_modal.js' | asset_url }}" async></script>
+  <link rel="stylesheet" href="{{ 'product_modal.css' | asset_url }}">
+     {%- if  product.title contains 'Xbox' -%}
+      <style>
+        .FlickitySlideShowOverlay, .FlickitySlideShowImage {
+          max-height: 45vh !important;
+      }
+      </style>
+      {%- endif -%}
+
+{% schema %}
+{
+  "name": "Product page",
+  "class": "shopify-section--bordered",
+  "blocks": [
+    {
+      "type": "product_meta",
+      "name": "Product meta",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_vendor",
+          "label": "Show vendor",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_sku",
+          "label": "Show SKU",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "show_product_rating",
+          "label": "Show product rating",
+          "info": "To display a rating, add a product rating app. [Learn more](https://help.shopify.com/en/manual/products/product-reviews/installation)",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "show_taxes_included",
+          "label": "Show price taxes notice",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "variant_selector",
+      "name": "Variant selector",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "selector_mode",
+          "label": "Selector type",
+          "options": [
+            {
+              "value": "block",
+              "label": "Block"
+            },
+            {
+              "value": "dropdown",
+              "label": "Dropdown"
+            }
+          ],
+          "default": "dropdown"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_color_swatch",
+          "label": "Show color swatch",
+          "default": false,
+          "info": "Some colors appear white? [Learn more](http://support.maestrooo.com/article/80-product-uploading-custom-color-for-color-swatch)."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_color_carousel",
+          "label": "Show color carousel",
+          "info": "A pop-up selector with variant images for choosing colors. Only enables when color swatch is disabled.",
+          "default": false
+        },
+        {
+          "type": "page",
+          "id": "size_chart",
+          "label": "Size chart",
+          "info": "Show along option named Size."
+        }
+      ]
+    },
+    {
+      "type": "share_buttons",
+      "name": "Share buttons",
+      "limit": 1
+    },
+    {
+      "type": "inventory",
+      "name": "Inventory",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "range",
+          "id": "inventory_quantity_threshold",
+          "label": "Inventory quantity threshold",
+          "info": "Only show inventory quantity if below threshold. Choose 0 to always show.",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "default": 0
+        }
+      ]
+    },
+    {
+      "type": "buy_buttons",
+      "name": "Buy buttons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_price_in_button",
+          "label": "Show price in add to cart button",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "show_payment_button",
+          "label": "Show dynamic checkout button",
+          "info": "Each customer will see their preferred payment method from those available on your store, such as PayPal or Apple Pay. [Learn more](https://help.shopify.com/manual/using-themes/change-the-layout/dynamic-checkout)",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "Description",
+      "limit": 1
+    },
+    {
+      "type": "liquid",
+      "name": "Liquid",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "This Liquid code will show on the right part of the product page."
+        },
+        {
+          "type": "liquid",
+          "id": "liquid",
+          "label": "Liquid"
+        }
+      ]
+    },
+    {
+      "type": "quantity_selector",
+      "name": "Quantity selector",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_label",
+          "label": "Show label",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "This text will show on the right part of the product page."
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "store_pickup",
+      "name": "Local pickup availability",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Show customers where they can pick up the product. [Learn more](https://help.shopify.com/en/manual/shipping/setting-up-and-managing-your-shipping/local-methods/local-pickup#show-pickup-availability-to-your-customers)"
+        }
+      ]
+    },
+    {
+      "type": "@app"
+    },
+    {
+      "name": "Content",
+      "type": "content",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "This content will show on the left part, below the product images."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "Content from page",
+          "info": "If specified, takes precedence over inline content."
+        }
+      ]
+    },
+    {
+      "name": "Reviews",
+      "type": "reviews",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "To show reviews, install [Shopify Product Reviews](https://apps.shopify.com/product-reviews). This content will show on the left part, below the product images. "
+        }
+      ]
+    },
+    {
+      "name": "Buy it with",
+      "type": "buy_it_with",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Buy it with"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "Media"
+    },
+    {
+      "type": "paragraph",
+      "content": "Learn more about [media types](https://help.shopify.com/en/manual/products/product-media)"
+    },
+    {
+      "type": "select",
+      "id": "image_size",
+      "label": "Size",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        },
+        {
+          "value": "fill",
+          "label": "Fill screen"
+        }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "checkbox",
+      "id": "stack_images",
+      "label": "Stack images on desktop",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_thumbnails",
+      "label": "Show thumbnails on desktop",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_image_zoom",
+      "label": "Enable zoom",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_video_looping",
+      "label": "Enable video looping",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

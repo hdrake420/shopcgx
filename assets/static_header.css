@@ -1,0 +1,92 @@
+@media (min-width: 1440px) {
+  .main_image picture {
+    max-height: 75%;
+    min-height: 75px;
+    overflow: visible;
+  }
+}
+
+.rightContent {
+  padding: 20px 80px 0 0;
+}
+
+.leftContent {
+  padding: 20px 0 0 80px;
+}
+
+.leftImg {
+  text-align: right;
+}
+
+.cta {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 100%;
+  align-items: center;
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  height: 55px;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 20px;
+  position: relative;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color .3s cubic-bezier(.455, .03, .515, .955), color .3s cubic-bezier(.455, .03, .515, .955), border-color .3s cubic-bezier(.455, .03, .515, .955);
+  vertical-align: top;
+  border-radius: var(--btn-radius);
+}
+
+.Slideshow__ImageContainer {
+  display: flex;
+  font-family: 'Galyon', sans-serif;
+  max-height: max-content;
+  height: 100%;
+}
+
+.flickity-viewport {
+  position: relative;
+}
+
+.staticPad{
+  padding: 0 30px 0 0; 
+}
+
+@media (min-width: 768px) {
+  .cta {
+    padding: 0 35px;
+  }
+}
+
+@media (max-width: 600px) {
+  .main_image img {
+    max-width: 80% !important;
+    margin: 0;
+  }
+  .main_image {
+    margin: 0;
+  }
+}
+
+@media screen and (max-width: 1200px) {
+  .Slideshow__ImageContainer {
+    max-height: 200px;
+  }
+}
+
+@media screen and (max-width: 1370px) {
+  .leftContent {
+    padding: 20px 20px 0 30px;
+  }
+
+  .main_image {
+    padding: 0;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .section-dynamic {
+    display: block;
+  }
+}

@@ -1,0 +1,209 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "bf26-hero",
+      "blocks": {
+        "phase_starts_soon": {
+          "type": "phase",
+          "settings": {
+            "label": "Deals start in",
+            "starts_at": "2026-11-01T00:00:00-05:00",
+            "ends_at": "2026-11-22T00:00:00-05:00"
+          }
+        },
+        "phase_bf_week": {
+          "type": "phase",
+          "settings": {
+            "label": "Deals end in",
+            "starts_at": "2026-11-22T00:00:00-05:00",
+            "ends_at": "2026-11-29T23:59:59-05:00"
+          }
+        },
+        "phase_cyber": {
+          "type": "phase",
+          "settings": {
+            "label": "Cyber Sale ends in",
+            "starts_at": "2026-11-30T00:00:00-05:00",
+            "ends_at": "2026-12-02T23:59:59-05:00"
+          }
+        }
+      },
+      "block_order": [
+        "phase_starts_soon",
+        "phase_bf_week",
+        "phase_cyber"
+      ],
+      "settings": {
+        "eyebrow": "Through Sunday, Nov 29",
+        "lockup_text": "BLACK FRIDAY",
+        "lockup_accent": "week",
+        "heading": "Black Friday Week at the Coast Guard Exchange",
+        "text": "Deals on gaming, Apple, audio, jewelry and gifts for every name on your list, through Sunday, Nov 29.",
+        "button_1_label": "Shop all deals",
+        "button_1_link": "",
+        "button_2_label": "See 4 day deals",
+        "button_2_link": ""
+      }
+    },
+    "collections": {
+      "type": "bf26-collection-tiles",
+      "blocks": {
+        "gamer": {
+          "type": "tile",
+          "settings": {
+            "collection": "bf26-for-the-gamer",
+            "image": "shopify://shop_images/For_the_Gamer.png",
+            "caption": "PS5, Xbox, Nintendo",
+            "alt": ""
+          }
+        },
+        "apple": {
+          "type": "tile",
+          "settings": {
+            "collection": "bf26-apple-gifts",
+            "image": "shopify://shop_images/Apple_Gifts.png",
+            "caption": "iPad, MacBook, AirPods",
+            "alt": ""
+          }
+        },
+        "music": {
+          "type": "tile",
+          "settings": {
+            "collection": "bf26-for-the-music-lover",
+            "image": "shopify://shop_images/For_the_Music_Lover.png",
+            "caption": "Bose, Beats, JBL, Sonos",
+            "alt": ""
+          }
+        },
+        "movie": {
+          "type": "tile",
+          "settings": {
+            "collection": "bf26-movie-night",
+            "image": "shopify://shop_images/Movie_Night.png",
+            "caption": "TVs, soundbars, streaming",
+            "alt": ""
+          }
+        },
+        "adventurer": {
+          "type": "tile",
+          "settings": {
+            "collection": "bf26-for-the-adventurer",
+            "image": "shopify://shop_images/For_the_Adventurer.png",
+            "caption": "GoPro, Garmin, Turtlebox",
+            "alt": ""
+          }
+        },
+        "jewelry": {
+          "type": "tile",
+          "settings": {
+            "collection": "bf26-jewelry-gifts",
+            "image": "shopify://shop_images/Jewelry_Gifts.png",
+            "caption": "UNOde50",
+            "alt": ""
+          }
+        },
+        "pup": {
+          "type": "tile",
+          "settings": {
+            "collection": "bf26-for-the-pup",
+            "image": "shopify://shop_images/For_the_Pup.png",
+            "caption": "Barbour",
+            "alt": ""
+          }
+        }
+      },
+      "block_order": [
+        "gamer",
+        "apple",
+        "music",
+        "movie",
+        "adventurer",
+        "jewelry",
+        "pup"
+      ],
+      "settings": {
+        "anchor_id": "bf26-collections",
+        "eyebrow": "Find it. Gift it. Love it.",
+        "heading": "Perfect picks for every list",
+        "text": "Shop Black Friday Week by who you're shopping for.",
+        "link_label": "Shop all deals",
+        "link_url": "shopify://collections/black-friday-week-sale",
+        "show_all_card": true,
+        "all_heading": "Shop every Black Friday deal",
+        "all_button": "See all deals",
+        "all_url": "shopify://collections/black-friday-week-sale"
+      }
+    },
+    "four_day": {
+      "type": "bf26-four-day-deals",
+      "blocks": {
+        "ipad": {
+          "type": "product",
+          "settings": {
+            "product": "11-ipad-wi-fi-128g-blue",
+            "title": "11-inch iPad A16 Wi-Fi 128GB"
+          }
+        },
+        "airpods": {
+          "type": "product",
+          "settings": {
+            "product": "airpods-4",
+            "title": "AirPods 4"
+          }
+        },
+        "ring": {
+          "type": "product",
+          "settings": {
+            "product": "ring-floodlight-cam-plus-wired-white-new-age-4-23-21",
+            "title": "Floodlight Cam Wired Plus"
+          }
+        },
+        "shokz": {
+          "type": "product",
+          "settings": {
+            "product": "shokz-openrun-pro2-orange",
+            "title": "OpenRun Pro 2 Headphones"
+          }
+        },
+        "turtlebox": {
+          "type": "product",
+          "settings": {
+            "product": "turtlebox-ranger-orange-05-26",
+            "title": "Ranger Bluetooth Speaker"
+          }
+        }
+      },
+      "block_order": [
+        "ipad",
+        "airpods",
+        "ring",
+        "shokz",
+        "turtlebox"
+      ],
+      "settings": {
+        "anchor_id": "bf26-four",
+        "ribbon": "4 Days Only · Nov 25–29",
+        "heading": "4 Day Deals",
+        "text": "Our biggest deals on iPad, AirPods, Ring, Shokz and Turtlebox. Wednesday through Sunday only.",
+        "collection": "black-friday-4-day-specials",
+        "link_label": "Shop all 4 day deals",
+        "tile_alt": "4 Day Specials – 4 days only, Nov 25–29",
+        "badge_prefix": "Save"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "collections",
+    "four_day"
+  ]
+}

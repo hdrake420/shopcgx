@@ -1,0 +1,140 @@
+{% assign date_time_now = nil %}
+{% assign date_diff_seconds = nil %}
+{% assign date_diff_days = nil %}
+{% assign validation_expired = false %}
+{% assign validation_page = settings.patron_validation_page_url %}
+
+{% comment %}
+Check to see if we're on a page that does not need patron validation.
+{% endcomment %}
+{% assign non_validated_pages_string = "/account,/account/login," | append: validation_page %}
+{% assign non_validated_pages = non_validated_pages_string | split: "," %}
+{% assign on_non_validated_page = false %}
+{% for page in non_validated_pages %}
+  {% if request.path == page %}
+    {% assign on_non_validated_page = true %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
+{% if customer %}
+  {% if settings.bypass_patron_validation %}
+    {% assign validation_expired = false %}
+    {% if settings.show_patron_validation_debug_data %}
+      <p>Bypassing Patron Validation: true</p>
+    {% endif %}
+  {% elsif on_non_validated_page %}
+    {% comment %}
+    The page being access does not require the patron to be validated.
+    {% endcomment %}
+    {% assign validation_expired = false %}
+    {% if settings.show_patron_validation_debug_data %}
+      <p>On Non-validated Page: true</p>
+    {% endif %}
+  {% elsif customer.metafields.patron_validation.last_validation and customer.metafields.patron_validation.effective_permissions %}
+    {% comment %}
+    The customer has the parameters necessary for us to check if they need to be revalidated.
+    {% endcomment %}
+    {% assign date_last_validation = customer.metafields.patron_validation.last_validation | date: '%s' %}
+    {% assign date_time_now = 'now' | date: '%s' %}
+
+    {% if settings.show_patron_validation_debug_data %}
+      <p>Validation Source: {{ customer.metafields.patron_validation.source }}</p>
+      <p>Privilege Code: {{ customer.metafields.patron_validation.privilege_code }}</p>
+      <p>Effective Permissions: {{ customer.metafields.patron_validation.effective_permissions }}</p>
+      <p>Current Page URL: {{ page.url }}</p>
+      <p>Validation Page URL: {{ validation_page }}</p>
+    {% endif %}
+
+    {% assign date_diff_seconds = date_time_now | minus: date_last_validation %}
+    {% assign date_diff_days = date_diff_seconds | divided_by: 86400 %}
+    {% if date_diff_days >= 45 %}
+      {% assign validation_expired = true %}
+    {% endif %}
+
+    {% if settings.show_patron_validation_debug_data %}
+      <p>Last Validation Date: {{ date_last_validation }}</p>
+      <p>Date Now: {{ date_time_now }}</p>
+      <p>Customer validation token is {{ date_diff_days }} day(s) old.</p>
+    {% endif %}
+  {% else %}
+    {% comment %}
+    The parameters needed to check the customers patronage are not present, so they need to revalidate no matter what.
+    {% endcomment %}
+    {% assign validation_expired = true %}
+  {% endif %}
+{% else %}
+  {% comment %}
+  The customer is not signed in yet, so we cannot validate them...
+  {% endcomment %}
+  {% if settings.show_patron_validation_debug_data %}
+    <p>Customer is not logged in...</p>
+  {% endif %}
+{% endif %}
+
+{% if settings.show_patron_validation_debug_data %}
+  <p>Current customer page: {{ page.url }}</p>
+{% endif %}
+
+{% comment %}
+This is where we set the content to be displayed for customers that need to be
+validated (unless the calling liquid file already set the content)
+{% endcomment %}
+{% unless content_if_invalid %}
+  {% capture content_if_invalid %}
+    <p>You must validate your patronage again.</p>
+  {% endcapture %}
+{% endunless %}
+
+{% comment %}
+This is where we set any scripts (JavaScript) to be run for customers that need to be
+validated (unless the calling liquid file already set the scripts)
+{% endcomment %}
+{% unless script_if_invalid %}
+  {% capture script_if_invalid %}
+    <script>
+      const nonValidatedLocations = [
+        "{{ validation_page }}",
+        "/account"
+      ];
+      const stringHelpers = window.CgxShopifyCompatibility.StringHelpers;
+      var isOnNonValidatedLocation = false;
+      for (var location of nonValidatedLocations) {
+        if (stringHelpers.endsWith(window.location.href, location)) {
+          isOnNonValidatedLocation = true;
+          break;
+        }
+      }
+      if (!isOnNonValidatedLocation) {
+        window.location.replace("{{ validation_page }}");
+      }
+    </script>
+  {% endcapture %}
+{% endunless %}
+
+{% comment %}
+OBSOLETE: This is the content to display if the user is checking out with out
+validating their patronage (unless the calling liquid file already set the scripts)
+{% endcomment %}
+{% if for_checkout %}
+  {% unless checkout_preceding_content_if_invalid %}
+    {% capture checkout_preceding_content_if_invalid %}
+      <h2>You do not have privileges to purchase the following items. Please remove them before proceeding with checkout:</h2>
+    {% endcapture %}
+  {% endunless %}
+{% endif %}
+
+
+{% if validation_expired and page.url != validation_page and settings.bypass_patron_validation == false %}
+  {{ content_if_invalid }}
+  {{ script_if_invalid }}
+{% else %}
+  {% if for_checkout and settings.bypass_patron_validation == false %}
+    {% render 'patron-validation-checkout-content-for-layout', 
+      checkout_content_for_layout: content_for_layout,
+      checkout_content_if_invalid: checkout_content_if_invalid,
+      checkout_preceding_content_if_invalid: checkout_preceding_content_if_invalid %}
+  {% else %}
+    {{ content_for_layout }}
+  {% endif %}
+{% endif %}

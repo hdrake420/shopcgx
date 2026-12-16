@@ -1,0 +1,614 @@
+<section data-section-id="patron-validation" data-section-type="patron-validation">
+  <div class="Container">
+    <div class="PageContent PageContent--fitScreen PageContent--extraNarrow">
+        <div class="form-vertical" style="text-align: center;">
+          {% if customer %}
+            <header class="Form__Header">
+              <h1 class="Form__Title Heading u-h1">{{ page.title }}</h1>
+            </header>
+            
+            {% assign formId = 'PatronValidationForm' %}
+            {% assign guestFormId = 'GuestPatronValidationForm' %}
+            {% assign errorMessageId = formId | append: "ErrorMessage" %}
+  
+            {% assign customerIdId = formId | append: "-CustomerId" %}
+            {% assign firstNameId = formId | append: "-FirstName" %}
+            {% assign lastNameId = formId | append: "-LastName" %}
+            {% assign suffixId = formId | append: "-Suffix" %}
+            {% assign email = formId | append:"-Email" %}
+            {% assign confirmEmail = formId | append:"-ConfirmEmail" %}
+
+            {% assign isMilitaryRadioId = formId | append: "-IsMilitary" %}
+            {% assign isMilitaryYesRadioId = formId | append: "-IsMilitaryYes" %}
+            {% assign isMilitaryNoRadioId = formId | append: "-IsMilitaryNo" %}
+
+            {% assign branchServiceId = formId | append: "-BranchService" %}
+            {% assign branchServiceArmyId = formId | append: "-BranchServiceArmy" %}
+            {% assign branchServiceMarinesId = formId | append: "-BranchServiceMarines" %}
+            {% assign branchServiceNavyId = formId | append: "-BranchServiceNavy" %}
+            {% assign branchServiceAirforceId = formId | append: "-BranchServiceAirforce" %}
+            {% assign branchServiceSpaceforceId = formId | append: "-BranchServiceSpaceforce" %}
+            {% assign branchServiceCoastguardId = formId | append: "-BranchServiceCostguard" %}
+            {% assign branchServiceOtherId = formId | append: "-BranchServiceOther" %}
+
+            {% assign isDependentRadioId = formId | append: "-IsDependent" %}
+            {% assign isDependentYesRadioId = formId | append: "-IsDependentYes" %}
+            {% assign isDependentNoRadioId = formId | append: "-IsDependentNo" %}
+
+            {% assign isUscgRadioId = formId | append: "-IsUscg" %}
+            {% assign isUscgYesRadioId = formId | append: "-IsUscgYes" %}
+            {% assign isUscgNoRadioId = formId | append: "-IsUscgNo" %}
+
+            {% assign isOtherRadioId = formId | append: "-IsOther" %}
+            {% assign isOtherYesRadioId = formId | append: "-IsOtherYes" %}
+            {% assign isOtherNoRadioId = formId | append: "-IsOtherNo" %}  
+            
+            {% assign suffixId = formId | append: "-Suffix" %}
+            {% assign lastFourSsnId = formId | append: "-LastFourSsn" %}
+            {% assign asGuestId = formId | append: "-AsGuest" %}
+            {% assign adminUserIdId = formId | append: "-AdminUserId" %}
+  
+            {% assign cgAuxEidId = formId | append: "-EmployeeId" %}
+            {% assign cgAuxEidLabelId = formId | append: "-EmployeeIdLabel" %}
+  
+            {% assign dateOfBirthDatePickerId = formId | append: "-DateOfBirth" %}
+            {% assign dateOfBirthDatePickerFor = dateOfBirthDatePickerId %}
+            {% assign dateOfBirthDatePickerLabel = "Date of Birth" %}
+  
+            {% assign isDhsRadioId = formId | append: "-IsDhs" %}
+            {% assign isDhsYesRadioId = formId | append: "-IsDhsYes" %}
+            {% assign isDhsNoRadioId = formId | append: "-IsDhsNo" %}
+  
+            {% assign pivExpirationDatePickerId = formId | append: "-PivExpiryDate" %}
+            {% assign pivExpirationDatePickerLabelId = pivExpirationDatePickerId | append: "Label" %}
+            {% assign pivExpirationDatePickerFor = pivExpirationDatePickerId %}
+            {% assign pivExpirationDatePickerLabel = "PIV Expiration Date" %}
+  
+            {% assign isCgAuxRadioId = formId | append: "-IsCgAux" %}
+            {% assign isCgAuxYesRadioId = formId | append: "-IsCgAuxYes" %}
+            {% assign isCgAuxNoRadioId = formId | append: "-IsCgAuxNo" %}
+  
+            {% assign radioHorizontalListClasses = "SizeSwatchList HorizontalList " |
+              append: "HorizontalList--spacingTight Panel--flush ButtonGroup" %}
+            {% assign radioHorizontalListStyle = "" %}
+  
+            {% assign formActionUrl = settings.patron_validation_form_action_url %}
+  
+            <div id="{{ errorMessageId }}" class="Alert Alert--large Alert--error">
+            </div>
+
+            <p><strong>Please fill out the following form and submit to enjoy your service connected benefits.</strong></p>
+  
+            <form method="POST" class="Form Form--spacingTight" action="{{ formActionUrl }}" id="{{ formId }}">
+              <input type="hidden" name="{{ customerIdId }}" id="{{ customerIdId }}" value="{{ customer.id }}">
+  
+  
+              <div class="Form__Item">
+                <input class="Form__Input" type="text" name="{{ firstNameId }}" id="{{ firstNameId }}" {% if form.first_name %}value="{{ form.first_name }}"{% endif %} autocomplete="given-name">
+                <label for="{{ formId }}-FirstName" class="Form__FloatingLabel">{{ 'customer.register.first_name' | t }}</label>
+              </div>
+  
+  
+              <div class="Form__Item">
+                <input class="Form__Input" type="text" name="{{ lastNameId }}" id="{{ lastNameId }}" {% if form.last_name %}value="{{ form.last_name }}"{% endif %} autocomplete="family-name">
+                <label for="{{ formId }}-LastName" class="Form__FloatingLabel">{{ 'customer.register.last_name' | t }}</label>
+              </div>
+
+              <div class="Form__Item">
+                <div class="Form__Select Select Select--primary">
+                  {%- render 'icon' with 'select-arrow' -%}
+                  <select class="Form__Select" name="{{ suffixId }}" id="{{ suffixId }}" {% if form.suffix %}value="{{ form.suffix }}"{% endif %}>
+                    <option label=" " value></option>
+                    <option value="Jr">Junior (Jr.)</option>
+                    <option value="Sr">Senior (Sr.)</option>
+                    <option value="i">I</option>
+                    <option value="ii">II</option>
+                    <option value="iii">III</option>
+                    <option value="iv">IV</option>
+                  </select>
+                  <label for="{{ formId }}-Suffix" class="Form__FloatingLabel Form__FloatingLabelForSelect">Suffix</label>
+                </div>
+              </div>              
+
+              <div class="Form__Item">
+                <input
+                  type="password"
+                  name="{{ lastFourSsnId }}"
+                  id="{{ lastFourSsnId }}"
+                  class="Form__Input"
+                  maxlength="4"
+                  aria-required="true">
+                <label for="{{ lastFourSsnId }}" class="Form__FloatingLabel">Last 4 Digits of SSN</label>
+              </div>    
+
+               <div id="dynamic-date-picker"></div>   
+
+                 <script>
+                  document.addEventListener('DOMContentLoaded', function () {
+                    const container = document.getElementById('dynamic-date-picker');
+                    //const isMobile = true; 
+                    const isMobile = window.innerWidth <= 750;
+
+                
+                    const sectionToLoad = isMobile
+                      ? 'date-picker-mobile'
+                      : 'date-picker';
+                
+                    fetch(`/?sections=${sectionToLoad}`)
+                      .then(res => res.json())
+                      .then(data => {
+                        container.innerHTML = data[sectionToLoad];
+                
+                        // Reattach formatter globally after dynamic content loads
+                        window.formatDateInput = function(input) {
+                          let numbers = input.value.replace(/\D/g, '').slice(0, 8); // Only digits
+                          let result = '';
+                
+                          if (numbers.length >= 1) {
+                            result += numbers.slice(0, 4); // YYYY
+                          }
+                          if (numbers.length >= 5) {
+                            result += '-' + numbers.slice(4, 6); // MM
+                          }
+                          if (numbers.length >= 7) {
+                            result += '-' + numbers.slice(6, 8); // DD
+                          }
+                
+                          input.value = result;
+                        };
+                      })
+                      .catch(err => console.error('Error loading date picker:', err));
+                  });
+                </script>      
+
+              <div class="Form__Item">
+                <input class="Form__Input" type="email" name="{{ email }}" id="{{ email }}">
+                <label for="{{ formId }}-Email" class="Form__FloatingLabel">Email</label>
+              </div>         
+
+              <div class="Form__Item">
+                <input class="Form__Input" type="email" name="{{ confirmEmail }}" id="{{ confirmEmail }}">
+                <label for="{{ formId }}-ConfirmEmail" class="Form__FloatingLabel">Confirm email</label>
+              </div>   
+
+              <div class="military__radio-wrapper">
+                <div class="Form__Item">
+                  <span><strong>Are you one of the following:</strong></span>
+                  <ul>
+                    <li>Active Duty Member</li>
+                    <li>Retired From Any Branch of Service</li>
+                    <li>Veteran From Any Branch of Service</li>
+                    <li>DHS Employee</li>
+                    <li>Coast Guard Auxiliary</li>
+                  </ul>
+                </div>
+    
+                <div class="Form__Item">
+                  <ul class="{{ radioHorizontalListClasses }}" style="{{ radioHorizontalListStyle }}">
+                    <li class="HorizontalList__Item">
+                      <input id="{{ isMilitaryYesRadioId }}" class="SizeSwatch__Radio" type="radio" name="{{ isMilitaryRadioId }}" />
+                      <label for="{{ isMilitaryYesRadioId }}" class="SizeSwatch">YES</label>
+                    </li>
+                    <li class="HorizontalList__Item">
+                      <input id="{{ isMilitaryNoRadioId }}" class="SizeSwatch__Radio" type="radio" name="{{ isMilitaryRadioId }}" />
+                      <label for="{{ isMilitaryNoRadioId }}" class="SizeSwatch">NO</label>
+                    </li>
+                  </ul>
+                </div> 
+              </div>
+
+              <div class="branch__radio-wrapper">
+                <div class="Form__Item">
+                  <span><strong>Please select your most recent branch of service</strong></span>
+                </div>              
+  
+                <div class="Form__Item">
+                  <ul class="{{ radioHorizontalListClasses }}" style="{{ radioHorizontalListStyle }}">
+                    <li class="HorizontalList__Item">
+                      <input id="{{branchServiceArmyId}}" class="SizeSwatch__Radio" type="radio" name="{{branchServiceId}}" />
+                      <label for="{{branchServiceArmyId}}" class="SizeSwatch"><img src="{{ 'army-logo.jpg' | asset_img_url }}" alt="army-logo"/><span class="label__text">Army</span></label>
+                    </li>
+                    <li class="HorizontalList__Item">
+                      <input id="{{branchServiceMarinesId}}" class="SizeSwatch__Radio" type="radio" name="{{branchServiceId}}" />
+                      <label for="{{branchServiceMarinesId}}" class="SizeSwatch"><img src="{{ 'marines-logo.jpg' | asset_img_url }}" alt="marines-logo"/><span class="label__text">Marines</span></label>
+                    </li>
+                    <li class="HorizontalList__Item">
+                      <input id="{{branchServiceNavyId}}" class="SizeSwatch__Radio" type="radio" name="{{branchServiceId}}" />
+                      <label for="{{branchServiceNavyId}}" class="SizeSwatch"><img src="{{ 'navy-logo.jpg' | asset_img_url }}" alt="navy-logo"/><span class="label__text">Navy</span></label>
+                    </li>
+                    <li class="HorizontalList__Item">
+                      <input id="{{branchServiceAirforceId}}" class="SizeSwatch__Radio" type="radio" name="{{branchServiceId}}" />
+                      <label for="{{branchServiceAirforceId}}" class="SizeSwatch"><img src="{{ 'airforce-logo.jpg' | asset_img_url }}" alt="airforce-logo"/><span class="label__text">Air Force</span></label>
+                    </li>
+                    <li class="HorizontalList__Item">
+                      <input id="{{branchServiceSpaceforceId}}" class="SizeSwatch__Radio" type="radio" name="{{branchServiceId}}" />
+                      <label for="{{branchServiceSpaceforceId}}" class="SizeSwatch"><img src="{{ 'spaceforce-logo.jpg' | asset_img_url }}" alt="spaceforce-logo"/><span class="label__text">Space Force</span></label>
+                    </li>
+                    <li class="HorizontalList__Item">
+                      <input id="{{branchServiceCoastguardId}}" class="SizeSwatch__Radio" type="radio" name="{{branchServiceId}}" />
+                      <label for="{{branchServiceCoastguardId}}" class="SizeSwatch"><img src="{{ 'coastguard-logo.jpg' | asset_img_url }}" alt="coastguard-logo"/><span class="label__text">Coast Guard</span></label>
+                    </li> 
+                    <li class="HorizontalList__Item">
+                      <input id="{{branchServiceOtherId}}" class="SizeSwatch__Radio" type="radio" name="{{branchServiceId}}" />
+                      <label for="{{branchServiceOtherId}}" class="SizeSwatch"><span class="label__text">Other</span>(if you were in a branch of service not listed here)</label>
+                    </li>                   
+                  </ul>
+                </div> 
+              </div>
+
+              <div class="uscg__radio-wrapper">
+                <div class="Form__Item">
+                  <span><strong>Are you currently in the USCG Auxiliary?</strong></span>
+                </div>
+    
+                <div class="Form__Item">
+                  <ul class="{{ radioHorizontalListClasses }}" style="{{ radioHorizontalListStyle }}">
+                    <li class="HorizontalList__Item">
+                      <input id="{{ isUscgYesRadioId }}" class="SizeSwatch__Radio" type="radio" name="{{ isUscgRadioId }}" />
+                      <label for="{{ isUscgYesRadioId }}" class="SizeSwatch">YES</label>
+                    </li>
+                    <li class="HorizontalList__Item">
+                      <input id="{{ isUscgNoRadioId }}" class="SizeSwatch__Radio" type="radio" name="{{ isUscgRadioId }}" />
+                      <label for="{{ isUscgNoRadioId }}" class="SizeSwatch">NO</label>
+                    </li>
+                  </ul>
+                </div>
+        
+                <div class="Form__Item uscg__id">
+                  <input
+                    type="password"
+                    name="{{ cgAuxEidId }}"
+                    id="{{ cgAuxEidId }}"
+                    class="Form__Input"
+                    aria-required="true"
+                    maxlength="10">
+                  <label id="{{ cgAuxEidLabelId }}" for="{{ cgAuxEidId }}" class="Form__FloatingLabel">USCG Aux Employee ID</label>
+                </div>
+              </div>
+
+              <div class="other__radio-wrapper">
+                <div class="Form__Item">
+                  <span><strong>Any other service?</strong></span>
+                </div>                
+                <div class="Form__Item">
+                  <ul class="{{ radioHorizontalListClasses }}" style="{{ radioHorizontalListStyle }}">
+                    <li class="HorizontalList__Item">
+                      <input id="{{ isOtherYesRadioId }}" class="SizeSwatch__Radio" type="radio" name="{{ isOtherRadioId }}" />
+                      <label for="{{ isOtherYesRadioId }}" class="SizeSwatch">DHS</label>
+                    </li>
+                    <li class="HorizontalList__Item">
+                      <input id="{{ isOtherNoRadioId }}" class="SizeSwatch__Radio" type="radio" name="{{ isOtherRadioId }}" />
+                      <label for="{{ isOtherNoRadioId }}" class="SizeSwatch">Merchant Marines, PHS, NOAA, or Other</label>
+                    </li>
+                  </ul>
+                </div>
+
+                {% render 'date-picker',
+                  datePickerId: pivExpirationDatePickerId,
+                  datePickerFor: pivExpirationDatePickerFor,
+                  datePickerLabel: pivExpirationDatePickerLabel,
+                  datePickerName: pivExpirationDatePickerId %}                
+              </div>
+
+              <div class="dependent__radio-wrapper">
+                <div class="Form__Item">
+                  <span><strong>Are you a dependent of an active duty, retired military member or veteran?</strong></span>
+                </div>
+    
+                <div class="Form__Item">
+                  <ul class="{{ radioHorizontalListClasses }}" style="{{ radioHorizontalListStyle }}">
+                    <li class="HorizontalList__Item">
+                      <input id="{{ isDependentYesRadioId }}" class="SizeSwatch__Radio" type="radio" name="{{ isDependentRadioId }}" />
+                      <label for="{{ isDependentYesRadioId }}" class="SizeSwatch">YES</label>
+                    </li>
+                    <li class="HorizontalList__Item">
+                      <input id="{{ isDependentNoRadioId }}" class="SizeSwatch__Radio" type="radio" name="{{ isDependentRadioId }}" />
+                      <label for="{{ isDependentNoRadioId }}" class="SizeSwatch">NO</label>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              {% assign customerAdminUserId = customer.metafields.patron_validation.admin_user_id %}
+              {% if customerAdminUserId %}
+                <input type="hidden" name="{{ adminUserIdId }}" id="{{ adminUserIdId }}" value="{{ customerAdminUserId }}">
+              {% endif %}
+              
+              <p class="text-center">
+                <button type="submit" class="Form__Submit Button Button--primary Button--full">Submit</button>
+              </p>
+  
+              <hr />
+              
+            </form>
+  
+            <p>Are you registering as a guest to ShopCGX? If so, please click the "Register as a Guest" button below.</p>
+            
+            <form method="POST" action="{{ formActionUrl }}" id="{{ guestFormId }}">
+              <input type="hidden" name="{{ customerIdId }}" id="{{ customerIdId }}" value="{{ customer.id }}">
+  
+              {% comment %} Special value for if the user wants to register as a guest. {% endcomment %}
+              <input type="hidden" name="{{ asGuestId }}" id="{{ asGuestId }}" value="1">
+  
+              <p class="text-center">
+                <button type="submit" class="Form__Submit Button Button--primary Button--full">Start Shopping as Guest (with Limited Permissions)</button>
+              </p>
+            </form>
+  
+            <hr />
+
+            <div data-block-type="accordion">
+              <details class="accordion group" is="accordion-disclosure">
+                <summary>
+                  <span class="accordion__toggle">
+                    <span class="accordion__title">
+                      <h1 class="Heading u-h2">NEED HELP?</h1>
+                    </span>
+                    <span class="accordion__glyph"></span>
+                  </span>
+                </summary>
+                
+                <div class="accordion__content prose" style="opacity: 1; transform: translateY(0px); text-align: left">
+                  <p><strong>For all customers: </strong> Please review the information you have provided. When registering your account for the first time, you must submit all of the information required above.</p>
+
+                  <br />
+            
+                  <p><strong>For Veterans: </strong> Please go to <a href="https://www.vetverify.org/form.xhtml" target="_blank">VetVerify.org</a> to complete your authorization. Your record may be missing or incomplete. For more information about VetVerify.org, please visit the <a href="https://www.vetverify.org/faq.xhtml" target="_blank">VetVerify FAQ</a> or the <a href="https://www.vetverify.org/contact.xhtml" target="_blank">VetVerify Contact page</a>. If you cannot find an answer to your question, please call <a href="tel:+18448688672">1-844-868-8672</a> (toll-free).</p>
+
+                  <br />
+            
+                  <p><strong>For Active Military, Spouses, Retirees and other eligible shoppers: </strong> There are a few reasons why your attempt may have failed:</p>
+                  <ol>
+                      <li><strong>Your information is not on file or is incorrect.</strong> If you have recently entered the military or your status has recently changed, it's possible that your data is either not yet on file or is incorrect in our customer database.</li>
+                      <li><strong>You are not an authorized customer.</strong> Access to <a href="https://shopcgx.com/" target="_blank">ShopCGX</a> is restricted to:</li>
+                      <ul>
+                          <li>Active Duty Military</li>
+                          <li>Military Retirees</li>
+                          <li>100% disabled Veterans and their approved dependents</li>
+                          <li>Honorably discharged Veterans</li>
+                          <li>Veterans with a service connected disability</li>
+                          <li>Veterans awarded the Purple Heart</li>
+                          <li>Veterans who are former POWs (prisoners of war)</li>
+                          <li>Individuals assessed, approved, and designated as caregivers or family caregivers for veterans under the VA Program of Comprehensive Assistance for Family Caregivers</li>
+                          <li>Department of Homeland Security employees</li>
+                          <li>Coast Guard Auxiliarists</li>
+                      </ul>
+                  </ol>
+                </div>
+              </details>
+            </div>
+
+            <hr />
+          {% else %}
+            <header class="Form__Header">
+              <h1 class="Form__Title Heading u-h1">You must be logged in to access this area.</h1>
+            </header>
+          {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% style %}
+ .branch__radio-wrapper , .uscg__radio-wrapper , .other__radio-wrapper , .dependent__radio-wrapper , .piv__date , .uscg__id{
+   display:none;
+ }
+ .label__text{
+    display:block;
+    font-weight:700;
+ }
+{% endstyle %}
+
+{% comment %}
+<script>
+  function processErrorMessage() {
+  	var searchParams = new URLSearchParams(window.location.search);
+    var params = Object.fromEntries(searchParams.entries());
+      
+    if (params["e"]) { 
+      var message = atob(params["e"]);
+      document.getElementById("{{ errorMessageId }}").innerHTML = "<p>Error: " + message + "</p>";
+    } else {
+      document.getElementById("{{ errorMessageId }}").style.display = "none";
+    }
+  };
+  
+  function pivExpirtionDateIsVisible(visible) {
+    if (visible) {
+      document.getElementById("{{ pivExpirationDatePickerId }}").style.display = "block";
+      document.getElementById("{{ pivExpirationDatePickerLabelId }}").style.display = "block";
+    } else {
+      document.getElementById("{{ pivExpirationDatePickerId }}").style.display = "none";
+      document.getElementById("{{ pivExpirationDatePickerLabelId }}").style.display = "none";
+    }
+  };
+        
+  function cgAuxIdIsVisible(visible) {
+    if (visible) {
+      document.getElementById("{{ cgAuxEidId }}").style.display = "block";
+      document.getElementById("{{ cgAuxEidLabelId }}").style.display = "block";
+    } else {
+      document.getElementById("{{ cgAuxEidId }}").style.display = "none";
+      document.getElementById("{{ cgAuxEidLabelId }}").style.display = "none";
+    }   
+  };
+        
+  document.getElementById("{{ isDhsYesRadioId }}").addEventListener("change", function() {
+    if (this.checked) {
+      pivExpirtionDateIsVisible(true);
+    }
+  });
+  
+  document.getElementById("{{ isDhsNoRadioId }}").addEventListener("change", function() {
+    if (this.checked) {
+      pivExpirtionDateIsVisible(false);
+    }
+  });
+    
+  document.getElementById("{{ isCgAuxYesRadioId }}").addEventListener("change", function() {
+    if (this.checked) {
+      cgAuxIdIsVisible(true);
+    }
+  });
+  
+  document.getElementById("{{ isCgAuxNoRadioId }}").addEventListener("change", function() {
+    if (this.checked) {
+      cgAuxIdIsVisible(false);
+    }
+  });
+  
+  
+  pivExpirtionDateIsVisible(false);
+  cgAuxIdIsVisible(false);
+      
+  processErrorMessage();
+</script>
+{% endcomment %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const militaryYesRadio = document.getElementById("{{ isMilitaryYesRadioId }}");
+  const militaryNoRadio = document.getElementById("{{ isMilitaryNoRadioId }}");
+  const branchServiceRadios = document.querySelectorAll("[name='{{ branchServiceId }}']");
+  const branchRadioWrapper = document.querySelector(".branch__radio-wrapper");
+  const uscgRadioWrapper = document.querySelector(".uscg__radio-wrapper");
+  const otherRadioWrapper = document.querySelector(".other__radio-wrapper");
+  const dependentRadioWrapper = document.querySelector(".dependent__radio-wrapper");
+
+  const isUscgYesRadio = document.getElementById("{{ isUscgYesRadioId }}");
+  const isUscgNoRadio = document.getElementById("{{ isUscgNoRadioId }}");
+  const uscgIdField = document.querySelector(".uscg__id");
+
+  const isOtherYesRadio = document.getElementById("{{ isOtherYesRadioId }}");
+  const isOtherNoRadio = document.getElementById("{{ isOtherNoRadioId }}");
+  const pivDateWrapper = document.querySelector(".piv__date");
+
+  // Function to uncheck all radio buttons
+  function uncheckAllRadios() {
+    branchServiceRadios.forEach(radio => {
+      radio.checked = false;
+    });
+
+    const uscgRadios = document.querySelectorAll("[name='{{ isUscgRadioId }}']");
+    uscgRadios.forEach(radio => {
+      radio.checked = false;
+    });
+
+    const otherRadios = document.querySelectorAll("[name='{{ isOtherRadioId }}']");
+    otherRadios.forEach(radio => {
+      radio.checked = false;
+    });
+
+    const dependentRadios = document.querySelectorAll("[name='{{ isDependentRadioId }}']");
+    dependentRadios.forEach(radio => {
+      radio.checked = false;
+    });
+  }
+
+  // Function to update visibility based on military status
+  function updateMilitaryDependentVisibility() {
+    uncheckAllRadios();  // Uncheck all radios when the military status changes
+
+    if (militaryYesRadio.checked) {
+      branchRadioWrapper.style.display = "block";
+      dependentRadioWrapper.style.display = "none";
+      uscgRadioWrapper.style.display = "none";
+      otherRadioWrapper.style.display = "none";
+    } else if (militaryNoRadio.checked) {
+      dependentRadioWrapper.style.display = "block";
+      branchRadioWrapper.style.display = "none";
+      uscgRadioWrapper.style.display = "none";
+      otherRadioWrapper.style.display = "none";
+    } else {
+      branchRadioWrapper.style.display = "none";
+      dependentRadioWrapper.style.display = "none";
+      uscgRadioWrapper.style.display = "none";
+      otherRadioWrapper.style.display = "none";
+    }
+  }
+
+  // Function to update visibility based on branch selection
+  function updateBranchVisibility() {
+    const selectedBranch = Array.from(branchServiceRadios).find(radio => radio.checked)?.id;
+
+    if (selectedBranch === "{{branchServiceCoastguardId}}") {
+      uscgRadioWrapper.style.display = "block";
+      otherRadioWrapper.style.display = "none";
+    } else if (selectedBranch === "{{branchServiceOtherId}}") {
+      otherRadioWrapper.style.display = "block";
+      uscgRadioWrapper.style.display = "none";
+    } else {
+      uscgRadioWrapper.style.display = "none";
+      otherRadioWrapper.style.display = "none";
+    }
+  }
+
+  // Function to update visibility based on USCG Auxiliary status
+  function updateUscgVisibility() {
+    if (isUscgYesRadio.checked) {
+      uscgIdField.style.display = "block";
+    } else {
+      uscgIdField.style.display = "none";
+      // Clear the field value each time it's hidden
+      document.getElementById("{{ cgAuxEidId }}").value = "";
+    }
+  }
+
+  // Function to update visibility based on DHS service
+  function updatePivVisibility() {
+    if (isOtherYesRadio.checked) {
+      pivDateWrapper.style.display = "block";
+    } else {
+      pivDateWrapper.style.display = "none";
+      // Clear the field value each time it's hidden
+      document.getElementById("{{ pivExpirationDatePickerId }}").value = "";
+    }
+  }
+
+  function processErrorMessage() {
+    var searchParams = new URLSearchParams(window.location.search);
+    var params = Object.fromEntries(searchParams.entries());
+
+    if (params["e"]) {
+      var message = atob(params["e"]);
+      document.getElementById("{{ errorMessageId }}").innerHTML = "<p>Error: " + message + "</p>";
+    } else {
+      document.getElementById("{{ errorMessageId }}").style.display = "none";
+    }
+  }
+
+  // Event listeners for military radio buttons
+  militaryYesRadio.addEventListener('change', updateMilitaryDependentVisibility);
+  militaryNoRadio.addEventListener('change', updateMilitaryDependentVisibility);
+
+  // Event listeners for branch selection radio buttons
+  branchServiceRadios.forEach(radio => {
+    radio.addEventListener('change', updateBranchVisibility);
+  });
+
+  // Event listeners for USCG Auxiliary radio buttons
+  isUscgYesRadio.addEventListener('change', updateUscgVisibility);
+  isUscgNoRadio.addEventListener('change', updateUscgVisibility);
+
+  // Event listeners for DHS service radio buttons
+  isOtherYesRadio.addEventListener('change', updatePivVisibility);
+  isOtherNoRadio.addEventListener('change', updatePivVisibility);
+
+  // Initial update to make sure everything is correct on page load
+  updateMilitaryDependentVisibility();
+  updateBranchVisibility();
+  updateUscgVisibility();
+  updatePivVisibility();
+  processErrorMessage();
+});
+</script>
+  
+{% schema %}
+  {
+    "name": "Patron Validation",
+    "settings": []
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}

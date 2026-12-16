@@ -1,0 +1,966 @@
+<script>
+  let unxCollectionTitle = `{{ collection.title }}`;
+  console.log("helooo___");
+</script>
+
+<style>
+  @media (min-width: 1140px) {
+    .Pagination {
+      margin: 270px 0;
+    }
+  }
+   .ProductListWrapper .ProductItem { opacity: 1 !important; display: block !important; }
+  .collection-filters-form {  
+
+    /* display: none; */
+  }
+</style>
+
+{%- if section.settings.show_layout_switch -%}
+  {%- assign desktop_items_per_row = cart.attributes.collection_desktop_items_per_row | default: section.settings.grid_desktop_items_per_row | times: 1 -%}
+  {%- assign mobile_items_per_row  = cart.attributes.collection_mobile_items_per_row | default: section.settings.grid_mobile_items_per_row | times: 1 -%}
+  {%- if desktop_items_per_row >= 3 and desktop_items_per_row != section.settings.grid_desktop_items_per_row -%}
+    {%- assign desktop_items_per_row = section.settings.grid_desktop_items_per_row -%}
+  {%- endif -%}
+{%- else -%}
+  {%- assign desktop_items_per_row = section.settings.grid_desktop_items_per_row | times: 1 -%}
+  {%- assign mobile_items_per_row  = section.settings.grid_mobile_items_per_row | times: 1 -%}
+{%- endif -%}
+
+{%- if desktop_items_per_row == 4 -%}
+  {%- assign tablet_items_per_row = 3 -%}
+{%- else -%}
+  {%- assign tablet_items_per_row = 2 -%}
+{%- endif -%}
+
+{%- capture collection_inner -%}
+  {%- if collection.products_count > 0 -%}
+    {%- paginate collection.products by section.settings.grid_items_per_page -%}
+      <div class="ProductListWrapper here">
+        <div class="ProductList ProductList--grid {% if paginate.pages > 1 %}ProductList--removeMargin{% endif %} Grid"
+             data-mobile-count="{{ mobile_items_per_row }}"
+             data-desktop-count="{{ desktop_items_per_row }}">
+
+          {%- comment -%}
+            SHOW RULE:
+            - Products tagged "Uniforms" (any case) → show (even with 0).
+            - All other products → show only if TOTAL tracked inventory across variants > 0.
+          {%- endcomment -%}
+          {%- for product in collection.products -%}
+            {%- assign is_uniforms = false -%}
+            {%- for tag in product.tags -%}
+              {%- assign tag_clean = tag | strip | downcase -%}
+              {%- if tag_clean == 'uniforms' -%}
+                {%- assign is_uniforms = true -%}
+                {%- break -%}
+              {%- endif -%}
+            {%- endfor -%}
+
+            {%- assign total_tracked_qty = 0 -%}
+            {%- for v in product.variants -%}
+              {%- if v.inventory_management != blank -%}
+                {%- assign qty = v.inventory_quantity | default: 0 -%}
+                {%- if qty > 0 -%}
+                  {%- assign total_tracked_qty = total_tracked_qty | plus: qty -%}
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+
+            {%- if is_uniforms or total_tracked_qty > 0 -%}
+              <div data-id="{{ product.id }}" class="Grid__Cell 1/{{ mobile_items_per_row }}--phone 1/{{ tablet_items_per_row }}--tablet-and-up 1/{{ desktop_items_per_row }}--{% if section.settings.filter_position == 'drawer' %}lap-and-up{% else %}desk{% endif %}">
+                {%- render 'product-item',
+                    product: product,
+                    show_product_info: true,
+                    show_vendor: section.settings.show_vendor,
+                    show_color_swatch: section.settings.show_color_swatch,
+                    show_labels: true -%}
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+      {%- render 'pagination', paginate: paginate -%}
+    {%- endpaginate -%}
+  {%- else -%}
+    <div class="EmptyState">
+      <div class="Container">
+        <h1 class="EmptyState__Title Heading u-h5">{{ 'collection.general.no_products' | t }}</h1>
+        <button class="EmptyState__Action Button Button--primary" data-action="clear-filters" data-url="{{ collection.url }}?sort_by={{ sort_by }}">{{ 'collection.general.reset' | t }}</button>
+      </div>
+    </div>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+{%- assign active_filters_count = 0 -%}
+{%- for filter in collection.filters -%}
+  {%- if filter.type == 'list' -%}
+    {%- assign active_filters_count = active_filters_count | plus: filter.active_values.size -%}
+  {%- elsif filter.type == 'price_range' -%}
+    {%- if filter.min_value.value or filter.max_value.value -%}
+      {%- assign active_filters_count = active_filters_count | plus: 1 -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- capture section_settings -%}
+{
+  "sectionId": {{ section.id | json }},
+  "filterPosition": {{ section.settings.filter_position | json }}
+}
+{%- endcapture -%}
+
+<section data-section-id="{{ section.id }}" data-section-type="collection" data-section-settings='{{ section_settings }}'>
+  {%- if collection.all_products_count > 0 or section.settings.show_collection_image_regardless_of_product_count -%}
+    {%- if section.settings.show_collection_image and collection.image and collection.template_suffix != 'no-image' -%}
+      <div class="FlexboxIeFix">
+        <header class="PageHeader PageHeader--withBackground {% if section.settings.collection_image_size != 'normal' %}PageHeader--{{ section.settings.collection_image_size }}{% endif %}">
+          <div class="PageHeader__ImageWrapper Image--lazyLoad Image--fadeIn {% if section.settings.apply_overlay %}Image--contrast{% endif %}"
+               data-optimumx="1.2"
+               data-bgset="{{ collection.image | img_url: 'x600' }} 600w, {{ collection.image | img_url: '800x' }} 800w, {{ collection.image | img_url: '1200x' }} 1200w, {{ collection.image | img_url: '1400x' }} 1400w, {{ collection.image | img_url: '1600x' }} 1600w">
+          </div>
+          <noscript>
+            <div class="PageHeader__ImageWrapper {% if section.settings.apply_overlay %}Image--contrast{% endif %}" style="background-image: url({{ collection.image | img_url: '800x' }})"></div>
+          </noscript>
+          {%- if section.settings.show_collection_info -%}
+            <div class="Container">
+              <div class="SectionHeader SectionHeader--center">
+                {%- if section.settings.show_collection_title -%}
+                  <h1 class="SectionHeader__Heading Heading u-h1">{{ collection.title }}</h1>
+                {%- endif -%}
+                {%- if collection.description != blank -%}
+                  <div class="SectionHeader__Description Rte">{{- collection.description -}}</div>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+        </header>
+      </div>
+    {%- elsif section.settings.show_collection_info -%}
+      <header class="PageHeader">
+        <div class="Container">
+          <div class="SectionHeader SectionHeader--center">
+            {%- if section.settings.show_collection_title -%}
+           
+              {%- if collection.metafields.custom.alt_title != blank -%}
+                {% unless collection.metafields.custom.remove_alternative_title %}
+                  <h1 class="SectionHeader__Heading Heading u-h1">
+                    {{ collection.metafields.custom.alt_title }}
+                  </h1>
+                {% endunless %}
+
+              {% else %}
+              <h1 class="SectionHeader__Heading Heading u-h1">{{ collection.title }} </h1>
+
+            {%- endif -%}
+ 
+            {%- endif -%}
+            {%- if collection.description != blank -%}
+              <div class="SectionHeader__Description Rte">{{- collection.description -}}</div>
+            {%- endif -%}
+          </div>
+        </div>
+      </header>
+    {%- endif -%}
+  {%- endif -%}
+
+
+  {%- if collection.all_products_count > 0 -%}
+    {%- assign show_filters = false -%}
+    {%- assign quick_links = linklists[section.settings.filter_menu] -%}
+
+    {%- if quick_links != blank or collection.filters != empty and section.settings.show_filters -%}
+      {%- assign show_filters = true -%}
+    {%- endif -%}
+
+    {%- capture collection_toolbar -%}
+      
+      {%- if show_filters or section.settings.show_sort_by or section.settings.show_layout_switch -%}
+        <a id="filter__back" class="filter__back nonactive" href="#">View all {{ collection.title }}</a>
+        <div class="CollectionToolbar CollectionToolbar--{{ section.settings.toolbar_position }} {% unless section.settings.show_layout_switch and show_filters == false and section.settings.show_sort_by == false %}CollectionToolbar--reverse{% endunless %}">
+          {%- if show_filters or section.settings.show_sort_by -%}
+            <div class="CollectionToolbar__Group">
+              {%- if show_filters -%}
+                <button class="CollectionToolbar__Item CollectionToolbar__Item--filter Heading {% if active_filters_count == 0 %}Text--subdued{% endif %} u-h6 {% if section.settings.filter_position != 'drawer' %}hidden-lap-and-up{% endif %}"
+                        data-action="open-drawer"
+                        data-drawer-id="collection-filter-drawer"
+                        aria-label="{{ 'collection.filter.show_filter' | t }}">
+                  {{ 'collection.filter.title' | t }} {% if active_filters_count > 0 %}<span class="Text--subdued">({{ active_filters_count }})</span>{% endif %}
+                </button>
+              {%- endif -%}
+
+              {%- if section.settings.show_sort_by -%}
+                <button class="CollectionToolbar__Item CollectionToolbar__Item--sort Heading Text--subdued u-h6"
+                        aria-label="{{ 'collection.sorting.show_sort' | t }}"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-controls="collection-sort-popover">
+                  {{ 'collection.sorting.title' | t }} {% render 'icon' with 'select-arrow' %}
+                </button>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.show_layout_switch -%}
+            <div class="CollectionToolbar__Item CollectionToolbar__Item--layout">
+              <div class="CollectionToolbar__LayoutSwitch hidden-tablet-and-up">
+                <button aria-label="{{ 'collection.layout.show_one_per_row' | t }}" class="CollectionToolbar__LayoutType {% if mobile_items_per_row == 1 %}is-active{% endif %}" data-action="change-layout-mode" data-grid-type="mobile" data-count="1">{% render 'icon' with 'wall-1' %}</button>
+                <button aria-label="{{ 'collection.layout.show_two_per_row' | t }}" class="CollectionToolbar__LayoutType {% if mobile_items_per_row == 2 %}is-active{% endif %}" data-action="change-layout-mode" data-grid-type="mobile" data-count="2">{% render 'icon' with 'wall-2' %}</button>
+              </div>
+
+              <div class="CollectionToolbar__LayoutSwitch hidden-phone">
+                <button aria-label="{{ 'collection.layout.show_two_per_row' | t }}" class="CollectionToolbar__LayoutType {% if desktop_items_per_row == 2 %}is-active{% endif %}" data-action="change-layout-mode" data-grid-type="desktop" data-count="2">{% render 'icon' with 'wall-2' %}</button>
+                <button aria-label="{{ 'collection.layout.show_four_per_row' | t }}" class="CollectionToolbar__LayoutType {% if desktop_items_per_row >= 3 %}is-active{% endif %}" data-action="change-layout-mode" data-grid-type="desktop" data-count="{{ section.settings.grid_desktop_items_per_row }}">{% render 'icon' with 'wall-4' %}</button>
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    {%- endcapture -%}
+
+    {%- comment -%}
+    --------------------------------------------------------------------------------------------------------------------
+    FILTERS AND SORT BY POPOVER
+    --------------------------------------------------------------------------------------------------------------------
+    {%- endcomment -%}
+
+    {%- if show_filters -%}
+      {%- comment -%}
+      Implementation note: the filters can be displayed in two different ways: in a sidebar menu, always visible, or in a drawer. Due to that, we are
+      setting the general code here, and then we will output it twice.
+      {%- endcomment -%}
+
+      {%- assign quick_links = linklists[section.settings.filter_menu] -%}
+
+      {%- capture filters_content -%}
+        {%- if quick_links != empty -%}
+          <div class="Collapsible Collapsible--padded {% if section.settings.expand_filters %}Collapsible--autoExpand{% endif %}" data-filter-index="{% increment filter_index %}">
+            <button type="button" class="Collapsible__Button Heading u-h6" data-action="toggle-collapsible" aria-expanded="false">
+              {{- quick_links.title | escape -}} <span class="Collapsible__Plus"></span>
+            </button>
+
+            <div class="Collapsible__Inner">
+              <div class="Collapsible__Content">
+                <ul class="Linklist">
+                  {%- for link in quick_links.links -%}
+                    <li class="Linklist__Item {% if link.active %}is-selected{% endif %}">
+                      <a href="{{ link.url }}" class="Link Link--primary Text--subdued {% if link.active %}is-active{% endif %}">{{ link.title | escape }}</a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.show_filters and collection.filters != empty -%}
+          {%- assign color_label = 'color,colour,couleur,colore,farbe,색,色,färg,farve' | split: ',' -%}
+
+          {%- for filter in collection.filters -%}
+            {%- comment -%}
+            --------------------------------------------------------------------------------------------------------------------
+            CUSTOM: Even though we filter by tags, the customer is not allowed to.
+            --------------------------------------------------------------------------------------------------------------------
+            {%- endcomment -%}
+            {% assign lower_filter_label = filter.label | downcase %}
+            {% if lower_filter_label == "more filters" %}
+              {% continue %}
+            {% endif %}
+            
+            {%- assign downcase_filter_label = filter.label | downcase -%}
+
+            <div class="Collapsible Collapsible--padded {% if section.settings.expand_filters %}Collapsible--autoExpand{% endif %}" data-filter-index="{% increment filter_index %}">
+              <button type="button" class="Collapsible__Button Heading u-h6" data-action="toggle-collapsible" aria-expanded="false">
+                {{- filter.label -}} <span class="Collapsible__Plus"></span>
+              </button>
+
+              <div class="Collapsible__Inner">
+                <div class="Collapsible__Content">
+                  <ul class="{% if section.settings.show_filter_color_swatch and color_label contains downcase_filter_label %}ColorSwatchList HorizontalList HorizontalList--spacingTight{% else %}Linklist{% endif %}">
+                    {%- if section.settings.show_filter_color_swatch and color_label contains downcase_filter_label -%}
+                      {%- assign color_swatch_config = settings.color_swatch_config | newline_to_br | split: '<br />' -%}
+
+                      {%- for filter_value in filter.values -%}
+                        <li class="HorizontalList__Item">
+                          {%- capture filter_value_id -%}@@@@-{{ filter_value.param_name | append: filter_value.value | handle }}{%- endcapture -%}
+                          <input id="{{ filter_value_id | escape }}" class="ColorSwatch__Radio" type="checkbox" name="{{ filter_value.param_name }}" value="{{ filter_value.value }}" {% if filter_value.active %}checked="checked"{% endif %}>
+
+                          <label for="{{ filter_value_id | escape }}" class="ColorSwatch" data-tooltip="{{ filter_value.label | escape }}" style="{% render 'color-swatch-style', color_swatch_config: color_swatch_config, value: filter_value.label %}">
+                            <span class="u-visually-hidden">{{ filter_value.label }}</span>
+                          </label>
+                        </li>
+                      {%- endfor -%}
+                    {%- else -%}
+                      {%- if filter.type == 'list' -%}
+                        {% assign filter_values = nil %}
+                        {% if filter.active_values.size == 0 %}
+                          {% assign filter_values = filter.values %}
+                        {% else %}
+                          {% assign filter_values = filter.active_values %}
+                        {% endif %}
+                        
+                        {%- for filter_value in filter_values -%}
+                          {%- capture filter_value_id -%}@@@@-{{ filter_value.param_name | append: filter_value.value | handle }}{%- endcapture -%}
+
+                          <li class="Linklist__Item">
+                            <input class="Linklist__Checkbox u-visually-hidden" id="{{ filter_value_id | escape }}" type="checkbox" name="{{ filter_value.param_name }}" value="{{ filter_value.value }}" {% if filter_value.active %}checked{% endif %}>
+                            <label for="{{ filter_value_id | escape }}" class="Text--subdued Link Link--primary">
+                              {{- filter_value.label }} ({{ filter_value.count -}})
+                            </label>
+                          </li>
+                        {%- endfor -%}
+                      {%- elsif filter.type == 'price_range' -%}
+                        <price-range class="price-range">
+                          {%- assign min_value = filter.min_value.value | default: 0.0 | divided_by: 100.0 -%}
+                          {%- assign max_value = filter.max_value.value | default: filter.range_max | divided_by: 100.0 -%}
+                          {%- assign range_max = filter.range_max | divided_by: 100.0 | ceil -%}
+
+                          {% assign lower_bound_progress = min_value | divided_by: range_max | times: 100.0 %}
+                          {% assign higher_bound_progress = max_value | divided_by: range_max | times: 100.0 %}
+
+                          <div class="price-range__range-group range-group" style="--range-min: {{ lower_bound_progress }}%; --range-max: {{ higher_bound_progress }}%">
+                            <input type="range" aria-label="{{ 'collection.filter.price_filter_from' | t }}" class="range" min="0" max="{{ range_max | ceil }}" value="{{ min_value | ceil }}">
+                            <input type="range" aria-label="{{ 'collection.filter.price_filter_to' | t }}" class="range" min="0" max="{{ range_max | ceil }}" value="{{ max_value | ceil }}">
+                          </div>
+
+                          <div class="price-range__input-group">
+                            <div class="price-range__input input-prefix text--xsmall">
+                              <span class="input-prefix__value text--subdued">{{ cart.currency.symbol }}</span>
+                              <input aria-label="{{ 'collection.filter.price_filter_from' | t }}" class="input-prefix__field" type="number" inputmode="numeric" {% if filter.min_value.value %}value="{{ min_value | ceil }}"{% endif %} name="{{ filter.min_value.param_name }}" id="{{ filter.min_value.param_name | handle }}" min="0" max="{{ max_value | ceil }}" placeholder="0">
+                            </div>
+
+                            <span class="price-range__delimiter text--small">-</span>
+
+                            <div class="price-range__input input-prefix text--xsmall">
+                              <span class="input-prefix__value text--subdued">{{ cart.currency.symbol }}</span>
+                              <input aria-label="{{ 'collection.filter.price_filter_to' | t }}" class="input-prefix__field" type="number" inputmode="numeric" {% if filter.max_value.value %}value="{{ max_value | ceil }}"{% endif %} name="{{ filter.max_value.param_name }}" id="{{ filter.max_value.param_name | handle }}" min="{{ min_value | ceil }}" max="{{ range_max | ceil }}" placeholder="{{ range_max | ceil }}">
+                            </div>
+                          </div>
+                        </price-range>
+                      {%- endif -%}
+                    {%- endif -%}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+
+        <input type="hidden" name="sort_by" value="{{ sort_by }}">
+
+        {%- if collection.current_type != blank or collection.current_vendor != blank -%}
+          <input type="hidden" name="q" value="{{ collection.current_vendor | default: collection.current_type | escape }}">
+        {%- endif -%}
+      {%- endcapture -%}
+
+      <div id="collection-filter-drawer" class="CollectionFilters Drawer Drawer--secondary Drawer--fromRight" aria-hidden="true">
+        <header class="Drawer__Header Drawer__Header--bordered Drawer__Header--center Drawer__Container">
+          <span class="Drawer__Title Heading u-h4">{{ 'collection.filter.all' | t }}</span>
+
+          <button class="Drawer__Close Icon-Wrapper--clickable" data-action="close-drawer" data-drawer-id="collection-filter-drawer" aria-label="{{ 'header.navigation.close_sidebar' | t }}">
+            {%- render 'icon' with 'close' -%}
+          </button>
+        </header>
+
+        <div class="Drawer__Content">
+          <div class="Drawer__Main" data-scrollable>
+            <form id="collection-filters-drawer-form" class="collection-filters-form">
+              {{ filters_content | replace: '@@@@', 'drawer' }}
+            </form>
+          </div>
+
+          <div class="Drawer__Footer Drawer__Footer--padded" data-drawer-animated-bottom>
+            <div class="ButtonGroup">
+              <button type="button" class="ButtonGroup__Item ButtonGroup__Item--expand Button Button--primary" data-action="close-drawer" data-drawer-id="collection-filter-drawer">{{ 'collection.filter.apply' | t }}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.show_sort_by -%}
+
+      <div id="collection-sort-popover" class="Popover" aria-hidden="true">
+        <header class="Popover__Header">
+          <button class="Popover__Close Icon-Wrapper--clickable" data-action="close-popover" aria-label="{{ 'general.popup.close' | t }}">{% render 'icon' with 'close' %}</button>
+          <span class="Popover__Title Heading u-h4">{{ 'collection.sorting.title' | t }}</span>
+        </header>
+
+        <div class="Popover__Content">
+          <div class="Popover__ValueList" data-scrollable>
+            {% assign collection_sort_by = collection.sort_by | default: collection.default_sort_by %}
+
+            {%- for option in collection.sort_options -%}
+              <button class="Popover__Value {% if option.value == collection_sort_by %}is-selected{% endif %} Heading Link Link--primary u-h6" data-value="{{ option.value }}" data-action="select-value">
+                {{ option.name }}
+              </button>
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+
+  {% endif %}
+
+  <div class="CollectionMain">
+     {%- if section.settings.toolbar_position == 'top' -%}
+        {{- collection_toolbar -}}
+      {%- endif -%}
+    <div class="breadcrumbs">
+      {% render 'breadcrumbs' %}
+      </div> 
+    <div class="CollectionInner">
+      <div class="CollectionInner__Sidebar hidden-pocket">
+        <div id="cloud_search_filters_sidebar"></div>
+      </div>
+      <div class="CollectionInner__Products">
+        
+        {{ collection_inner }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<link rel="stylesheet" href="{{ 'collection__filter.css' | asset_url }}">
+<script src="{{ 'collection__filter.min.js' | asset_url }}" async></script>
+
+{% schema %}
+{
+  "name": "Collection page",
+  "class": "shopify-section--bordered",
+  "settings": [
+    { "type": "checkbox", "id": "show_collection_info", "label": "Show collection info", "default": true },
+    { "type": "checkbox", "id": "show_collection_title", "label": "Show collection title", "default": true },
+
+    { "type": "checkbox", "id": "show_collection_image", "label": "Show collection image", "default": false },
+    { "type": "checkbox", "id": "show_collection_image_regardless_of_product_count", "label": "Show collection image regardless of product count", "default": false },
+    { "type": "checkbox", "id": "apply_overlay", "label": "Apply overlay on image", "info": "This can improve text visibility.", "default": true },
+    { "type": "checkbox", "id": "show_color_swatch", "label": "Show color swatch", "info": "Some colors appear white? [Learn more](http://support.maestrooo.com/article/80-product-uploading-custom-color-for-color-swatch).", "default": false },
+    { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": false },
+    {
+      "type": "select", "id": "collection_image_size", "label": "Collection image size",
+      "options": [
+        { "value": "small", "label": "Small" },
+        { "value": "normal", "label": "Normal" },
+        { "value": "large", "label": "Large" }
+      ],
+      "default": "normal"
+    },
+    { "type": "header", "content": "Toolbar" },
+    { "type": "checkbox", "id": "show_sort_by", "label": "Show sort by", "default": true },
+    { "type": "checkbox", "id": "show_layout_switch", "label": "Show layout switch" },
+    {
+      "type": "select", "id": "toolbar_position", "label": "Position",
+      "options": [
+        { "value": "top", "label": "Top" },
+        { "value": "bottom", "label": "Bottom" }
+      ],
+      "default": "top"
+    },
+    { "type": "header", "content": "Filters" },
+    { "type": "checkbox", "id": "show_filters", "label": "Show filters", "info": "[Customize filters](/admin/menus)", "default": true },
+    { "type": "checkbox", "id": "show_filter_color_swatch", "label": "Show filter color swatch", "info": "Transform color filters to swatches.", "default": true },
+    { "type": "checkbox", "id": "expand_filters", "label": "Expand filters on desktop", "default": true },
+    {
+      "type": "select", "id": "filter_position", "label": "Desktop position",
+      "options": [
+        { "value": "sidebar", "label": "Sidebar" },
+        { "value": "drawer", "label": "Drawer" }
+      ],
+      "default": "sidebar"
+    },
+    { "type": "link_list", "id": "filter_menu", "label": "Quick links", "info": "This menu won't show dropdown items." },
+    { "type": "header", "content": "Grid" },
+    { "type": "range", "id": "grid_items_per_page", "label": "Products per page", "min": 4, "max": 48, "step": 4, "default": 16 },
+    {
+      "type": "select", "id": "grid_mobile_items_per_row", "label": "Products per row (mobile)",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "2"
+    },
+    { "type": "range", "min": 2, "max": 4, "id": "grid_desktop_items_per_row", "label": "Products per row (desktop)", "default": 4 }
+  ]
+}
+{% endschema %}
+
+
+<script>
+let selectedFilters = {};
+let filtersInitialized = false; 
+
+// 0️⃣ Function: Initialize selectedFilters from the loaded DOM
+function initializeFilters() {
+    document.querySelectorAll(".cloud-search-filter-value--selected").forEach(wrapper => {
+        const filterDiv = wrapper.closest(".cloud-search-filter");
+        const checkbox = wrapper.querySelector("input[type='checkbox']");
+        const filterName = filterDiv?.dataset.filterName;
+        const filterValue = wrapper.dataset.filterValue || wrapper.querySelector(".cloud-search-filter-value__name")?.textContent.trim();
+
+        if (filterName && filterValue) {
+            if (checkbox) checkbox.checked = true; 
+            if (!selectedFilters[filterName]) selectedFilters[filterName] = [];
+            if (!selectedFilters[filterName].includes(filterValue)) {
+                selectedFilters[filterName].push(filterValue);
+            }
+        }
+    });
+}
+
+// 0.5️⃣ Function: Force the DOM checkboxes to match our JavaScript memory 
+function syncFiltersToDOM() {
+    document.querySelectorAll(".cloud-search-filter-value").forEach(wrapper => {
+        const filterDiv = wrapper.closest(".cloud-search-filter");
+        const filterName = filterDiv?.dataset.filterName;
+        const filterValue = wrapper.dataset.filterValue || wrapper.querySelector(".cloud-search-filter-value__name")?.textContent.trim();
+        const checkbox = wrapper.querySelector("input[type='checkbox']");
+
+        if (filterName && filterValue && selectedFilters[filterName] && selectedFilters[filterName].includes(filterValue)) {
+            wrapper.classList.add("cloud-search-filter-value--selected");
+            if (checkbox) checkbox.checked = true;
+            if (filterDiv) filterDiv.classList.add("cloud-search-filter--active");
+        } else {
+            wrapper.classList.remove("cloud-search-filter-value--selected");
+            if (checkbox) checkbox.checked = false;
+        }
+    });
+
+    document.querySelectorAll(".cloud-search-filter").forEach(filterDiv => {
+        if (!filterDiv.querySelector(".cloud-search-filter-value--selected")) {
+            filterDiv.classList.remove("cloud-search-filter--active");
+        }
+    });
+}
+
+// 1️⃣ Function: Add Apply button to ALL filter containers dynamically
+function addApplyButton() {
+    const filterNodes = document.querySelectorAll(".cloud-search-filter");
+    if (!filterNodes.length) return;
+
+    const rootContainers = new Set();
+    filterNodes.forEach(node => {
+        // FIXED: Strict targeting to prevent footer injection
+        const wrapper = node.closest('.cloud-search-filters-sidebar, #collection-filter-drawer .Drawer__Content');
+        if (wrapper) rootContainers.add(wrapper);
+    });
+
+    rootContainers.forEach(container => {
+        if (!container.querySelector(".apply-button-custom")) {
+            const applyBtn = document.createElement("button");
+            applyBtn.textContent = "Apply Filters";
+            applyBtn.className = "apply-button-custom Button Button--primary";
+            
+            applyBtn.style.display = "block";
+            applyBtn.style.width = "100%";
+            applyBtn.style.margin = "10px 0 20px 0";
+            applyBtn.style.padding = "10px";
+            applyBtn.style.textAlign = "center";
+
+            const heading = container.querySelector('[class*="heading"]');
+            if (heading) {
+                heading.insertAdjacentElement("afterend", applyBtn);
+            } else {
+                container.prepend(applyBtn);
+            }
+        }
+    });
+}
+
+// 2️⃣ Function: Add Selected Filters container
+function addSelectedFiltersContainer() {
+    const filterNodes = document.querySelectorAll(".cloud-search-filter");
+    if (!filterNodes.length) return;
+
+    const rootContainers = new Set();
+    filterNodes.forEach(node => {
+        // FIXED: Strict targeting to prevent footer injection
+        const wrapper = node.closest('.cloud-search-filters-sidebar, #collection-filter-drawer .Drawer__Content');
+        if (wrapper) rootContainers.add(wrapper);
+    });
+
+    rootContainers.forEach(container => {
+        if (!container.querySelector(".selected-filters-container-custom")) {
+            const selContainer = document.createElement("div");
+            selContainer.className = "selected-filters-container-custom"; 
+            selContainer.style.margin = "10px 0"; 
+            selContainer.style.fontSize = "14px"; 
+            
+            const applyBtn = container.querySelector(".apply-button-custom");
+            if (applyBtn) {
+                applyBtn.insertAdjacentElement("afterend", selContainer); 
+            } else {
+                container.prepend(selContainer);
+            }
+        }
+    });
+}
+
+// 3️⃣ MutationObserver (WITH INFINITE LOOP PROTECTION)
+const sidebarObserver = new MutationObserver((mutations, obs) => {
+    const filterContainers = document.querySelectorAll(".cloud-search-filter");
+    if (filterContainers.length === 0) return;
+
+    let needsInjection = false;
+    const rootContainers = new Set();
+    
+    filterContainers.forEach(node => {
+        // FIXED: Strict targeting to prevent footer injection
+        const wrapper = node.closest('.cloud-search-filters-sidebar, #collection-filter-drawer .Drawer__Content');
+        if (wrapper) rootContainers.add(wrapper);
+    });
+
+    rootContainers.forEach(container => {
+        if (!container.querySelector(".apply-button-custom") || !container.querySelector(".selected-filters-container-custom")) {
+            needsInjection = true;
+        }
+    });
+
+    if (needsInjection) {
+        obs.disconnect();
+
+        addApplyButton();
+        addSelectedFiltersContainer();
+        
+        if (!filtersInitialized) {
+            initializeFilters();
+            filtersInitialized = true;
+        }
+
+        syncFiltersToDOM();
+        renderSelectedFilters(selectedFilters);
+
+        obs.observe(document.body, { childList: true, subtree: true });
+    }
+});
+
+sidebarObserver.observe(document.body, { childList: true, subtree: true });
+
+
+// 4️⃣ Intercept clicks to PREVENT the native app from auto-filtering
+document.addEventListener("click", function (e) {
+  const wrapper = e.target.closest(".cloud-search-filter-value");
+  if (!wrapper) return;
+
+  e.preventDefault();
+  e.stopImmediatePropagation();
+
+  const checkbox = wrapper.querySelector("input[type='checkbox']");
+  const filterDiv = wrapper.closest(".cloud-search-filter");
+  const filterName = filterDiv?.dataset.filterName;
+  const filterValue = wrapper.dataset.filterValue || wrapper.querySelector(".cloud-search-filter-value__name")?.textContent.trim();
+
+  const isSelected = wrapper.classList.contains("cloud-search-filter-value--selected");
+
+  if (isSelected) {
+    wrapper.classList.remove("cloud-search-filter-value--selected");
+    if (checkbox) checkbox.checked = false;
+    
+    if (!filterDiv.querySelector(".cloud-search-filter-value--selected")) {
+      filterDiv.classList.remove("cloud-search-filter--active");
+    }
+    
+    if (selectedFilters[filterName]) {
+      selectedFilters[filterName] = selectedFilters[filterName].filter(v => v !== filterValue);
+      if (!selectedFilters[filterName].length) delete selectedFilters[filterName];
+    }
+  } else {
+    wrapper.classList.add("cloud-search-filter-value--selected");
+    filterDiv.classList.add("cloud-search-filter--active");
+    if (checkbox) checkbox.checked = true;
+    
+    if (!selectedFilters[filterName]) selectedFilters[filterName] = [];
+    if (!selectedFilters[filterName].includes(filterValue)) selectedFilters[filterName].push(filterValue);
+  }
+  
+  sidebarObserver.disconnect();
+  renderSelectedFilters(selectedFilters);
+  sidebarObserver.observe(document.body, { childList: true, subtree: true });
+
+}, true);
+
+document.addEventListener("change", function(e) {
+    if (e.target.closest(".cloud-search-filter-value")) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+    }
+}, true);
+
+
+// 5️⃣ Function: Render selected filters visually
+function renderSelectedFilters(selectedFilters) {
+  const containers = document.querySelectorAll(".selected-filters-container-custom"); 
+  if (!containers.length) return;
+
+  const keys = Object.keys(selectedFilters)
+    .filter(k => selectedFilters[k]?.length)
+    .filter(k => !(k === "Availability" && selectedFilters[k].length === 1 && selectedFilters[k][0] === "In stock"));
+
+  if (!keys.length) {
+    containers.forEach(container => container.style.display = "none"); 
+    return;
+  }
+
+  containers.forEach(container => {
+    container.style.display = "block";
+    container.innerHTML = ""; 
+
+    keys.forEach(key => {
+      const values = selectedFilters[key];
+      if (!values || !values.length) return;
+
+      const wrapper = document.createElement("div");
+      wrapper.style.marginBottom = "6px";
+
+      const label = document.createElement("strong");
+      label.textContent = key + ": ";
+      wrapper.appendChild(label);
+
+      values.forEach((val, index) => {
+        const span = document.createElement("span");
+        span.textContent = val;
+
+        const cross = document.createElement("span");
+        cross.textContent = " ×";
+        cross.style.cursor = "pointer";
+        cross.style.marginLeft = "4px";
+        cross.style.color = "black";
+        
+        cross.addEventListener("click", async (e) => {
+          e.preventDefault();
+          selectedFilters[key] = selectedFilters[key].filter(v => v !== val);
+          if (!selectedFilters[key].length) delete selectedFilters[key];
+
+          sidebarObserver.disconnect();
+          syncFiltersToDOM();
+          renderSelectedFilters(selectedFilters);
+          sidebarObserver.observe(document.body, { childList: true, subtree: true });
+          
+          // 🔥 Auto-submit immediately when 'x' is clicked
+          const applyBtn = document.querySelector(".apply-button-custom");
+          if (applyBtn) applyBtn.click();
+        });
+        
+        span.appendChild(cross);
+        wrapper.appendChild(span);
+        if (index < values.length - 1) wrapper.appendChild(document.createTextNode(", "));
+      });
+
+      container.appendChild(wrapper);
+    });
+
+    const clearAll = document.createElement("button");
+    clearAll.textContent = "Clear All Filters";
+    clearAll.style.marginTop = "10px";
+    clearAll.style.padding = "4px 8px";
+    clearAll.style.cursor = "pointer";
+    clearAll.className = "Button";
+
+    clearAll.addEventListener("click", async(e) => {
+      e.preventDefault();
+      Object.keys(selectedFilters).forEach(k => selectedFilters[k] = []);
+
+      sidebarObserver.disconnect();
+      syncFiltersToDOM();
+      renderSelectedFilters(selectedFilters);
+      sidebarObserver.observe(document.body, { childList: true, subtree: true });
+      
+      const applyBtn = document.querySelector(".apply-button-custom");
+      if (applyBtn) applyBtn.click();
+    });
+    
+    container.appendChild(clearAll);
+  });
+}
+
+// 6️⃣ Execute Apply Button Logic
+document.addEventListener("click", async function (e) {
+  const btn = e.target.closest(".apply-button-custom");
+  if (!btn) return;
+  e.preventDefault();
+  
+  const originalText = btn.textContent;
+  
+  document.querySelectorAll(".apply-button-custom").forEach(b => {
+      b.textContent = "Loading...";
+      b.disabled = true;
+  });
+
+  const pathParts = window.location.pathname.split("/");
+  const collectionHandle = pathParts[pathParts.length - 1];
+  const searchPath = `/a/search/${collectionHandle}`;
+  
+  const nameToKeyMap = {
+    "Categories": "filter_collection",
+    "Brands": "filter_brand",
+    "Brand": "filter_brand",
+    "Size": "filter_size",
+    "Availability": "filter_availability",
+    "Product Type": "filter_product_type_filter",
+    "Shop By User Permissions": "filter_shop_by_user_permissions"
+  };
+  
+  const params = ["pb=0"];
+  for (const [name, values] of Object.entries(selectedFilters)) {
+    if (!values || !values.length) continue; 
+    const key = nameToKeyMap[name] || `filter_${encodeURIComponent(name)}`;
+    values.forEach((val) => {
+      params.push(`${key}=${encodeURIComponent(val)}`);
+    });
+  }
+
+  const queryString = params.length > 1 ? "?" + params.join("&") : "";
+  const targetUrl = searchPath + queryString;
+
+  try {
+    const response = await fetch(targetUrl, {
+      headers: { "X-Requested-With": "XMLHttpRequest" }
+    });
+    const html = await response.text();
+    const temp = document.createElement("div");
+    temp.innerHTML = html.trim();
+
+    const newWrapper = temp.querySelector(".ProductListWrapper, .CollectionInner__Products");
+    const currentWrapper = document.querySelector(".ProductListWrapper, .CollectionInner__Products");
+    if (currentWrapper && newWrapper) {
+      currentWrapper.innerHTML = newWrapper.innerHTML;
+      currentWrapper.querySelectorAll("img.Image--lazyLoad").forEach(img => {
+        if (img.dataset.src) img.src = img.dataset.src.replace("{width}", "600");
+      });
+    }
+    
+    const currentPagination = document.querySelector(".Pagination.Text--subdued");
+    const newPagination = temp.querySelector(".Pagination.Text--subdued");
+    if (newPagination) {
+      if (currentPagination) {
+        currentPagination.innerHTML = newPagination.innerHTML;
+      } else if (currentWrapper) {
+        currentWrapper.insertAdjacentElement('afterend', newPagination.cloneNode(true));
+      }
+    } else if (currentPagination) {
+      currentPagination.remove();
+    }
+
+    history.pushState({ url: targetUrl }, "", targetUrl);
+
+  } catch (error) {
+    console.error("Error fetching or updating content:", error);
+  } finally {
+    document.querySelectorAll(".apply-button-custom").forEach(b => {
+      b.textContent = originalText;
+      b.disabled = false;
+    });
+
+    sidebarObserver.disconnect();
+    renderSelectedFilters(selectedFilters);
+    sidebarObserver.observe(document.body, { childList: true, subtree: true });
+    
+    if (window.innerWidth < 1140) { 
+        const appCloseBtn = document.querySelector('.cloud-search-filters-sidebar__close, [class*="cloud-search"][class*="close"]');
+        if (appCloseBtn) appCloseBtn.click();
+
+        const appOverlay = document.querySelector('.cloud-search-backdrop, .cloud-search-overlay, .Drawer__Overlay, .PageOverlay');
+        if (appOverlay) appOverlay.click();
+
+        const themeCloseBtn = document.querySelector('.Drawer__Close, [data-action="close-drawer"]');
+        if (themeCloseBtn) themeCloseBtn.click();
+
+        const activeSidebar = btn.closest('[class*="sidebar"], [class*="drawer"], .cloud-search-filters-sidebar');
+        if (activeSidebar) {
+            activeSidebar.classList.remove('cloud-search-filters-sidebar--active', 'is-active', 'is-open', 'Drawer--active');
+        }
+    }
+  }
+});
+
+// 7️⃣ Pagination Logic
+document.addEventListener("click", async function (e) {
+  const pageLink = e.target.closest(".Pagination__NavItem.Link");
+  if (!pageLink) return;
+
+  e.preventDefault();
+  const targetUrl = pageLink.href;
+  if (!targetUrl) return;
+
+  const currentWrapper = document.querySelector(".ProductListWrapper");
+  if (currentWrapper) {
+    currentWrapper.innerHTML = `
+      <div style="display: flex; justify-content: center; align-items: center; height: 200px; font-size: 34px;">
+        Loading...
+      </div>
+    `;
+  }
+
+  try {
+    const response = await fetch(targetUrl, {
+      headers: { "X-Requested-With": "XMLHttpRequest" }
+    });
+    const html = await response.text();
+    const temp = document.createElement("div");
+    temp.innerHTML = html.trim();
+
+    const newWrapper = temp.querySelector(".ProductListWrapper");
+    if (currentWrapper && newWrapper) {
+      currentWrapper.innerHTML = newWrapper.innerHTML;
+      currentWrapper.querySelectorAll("img.Image--lazyLoad").forEach(img => {
+        if (img.dataset.src) img.src = img.dataset.src.replace("{width}", "600");
+      });
+
+      history.pushState({ url: targetUrl }, "", targetUrl);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    const currentPagination = document.querySelector(".Pagination__Nav");
+    const newPagination = temp.querySelector(".Pagination__Nav");
+    if (newPagination) {
+      if (currentPagination) {
+        currentPagination.innerHTML = newPagination.innerHTML;
+      } else if (currentWrapper) {
+        currentWrapper.insertAdjacentElement('afterend', newPagination.cloneNode(true));
+      }
+    } else if (currentPagination) {
+      currentPagination.remove();
+    }
+  } catch (error) {
+    console.error("Error fetching pagination:", error);
+  }
+});
+
+window.addEventListener('load', () => window.scrollTo(0, 0));
+</script>
+<style>
+/* 1) Force the .AspectRatio to contain the swap */
+.AspectRatio {
+  position: relative;
+}
+
+/* 2) Base image stays normal */
+.ProductItem__Image {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: opacity 0.35s ease;
+}
+
+/* 3) Alternate image absolutely fills same box */
+.ProductItem__Image--alternate {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+/* 4) Hover swap */
+.ProductItem__ImageWrapper--withAlternateImage:hover .ProductItem__Image--alternate {
+  opacity: 1;
+}
+
+.ProductItem__ImageWrapper--withAlternateImage:hover .ProductItem__Image:not(.ProductItem__Image--alternate) {
+  opacity: 0;
+}
+
+</style>

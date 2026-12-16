@@ -1,0 +1,640 @@
+
+{% for block in section.blocks %}
+<section id="section-{{ section.id }}" data-section-id="{{ section.id }}"
+  class="{% if block.settings.slideshow_BG %}dynamic-background{% endif %}"
+  {% if block.settings.slideshow_BG %}
+    style="{% if block.settings.slideshow_BG_type == 'solid' %}
+        background: {{ block.settings.slideshow_BG_solid }};
+      {% elsif block.settings.slideshow_BG_type == 'gradient' %}
+        background: {{ block.settings.slideshow_BG_gradient }};
+      {% endif %}"
+  {% endif %}>
+
+{% if block.settings.header_alignment == 'left' %}
+<div class="row staticPad">
+{% if block.settings.main_image != blank %}
+  <div class="col-sm-6 leftContent">
+{% else %}
+  <div class="col-sm-12 leftContent">
+{% endif %}
+    <h1 class="hero__headline">{{ block.settings.titleNew }}</h1>
+    <div class="text-block">
+        <p>{{ block.settings.titleLine2 }}</p>
+    </div>
+    {% unless block.settings.button_show != true  %}
+      <div class="hero__cta-type">
+        <a to="https://community.constantcontact.com/?ic=logout" class="cta cta--regular cta--ctctorange" tabindex="0"   href="{{ block.settings.button_link }}" rel="" pathname="" contentfulpricingdata="[object Object]">{{ block.settings.button_text }}</a>
+      </div>
+    {% endunless %}
+  </div>
+
+{% assign image_url = block.settings.main_image | image_url %}
+{% if image_url != blank %}
+  <div class="main_image col-sm-6">
+    <picture>
+      <source media="(min-width: 650px)" srcset="{{ image_url }}">
+      <source media="(min-width: 465px)" srcset="{{ image_url }}">
+      <img class="header_image" src="{{ image_url }}" alt="Header Alt" loading="eager" data-cookieconsent="ignore" width="{{ block.settings.img_wdth }}" />
+    </picture>
+  </div>
+{% endif %}
+</div>
+  
+{% elsif block.settings.header_alignment == 'right' %}
+<div class="row staticPad">
+{% assign image_url = block.settings.main_image | image_url %}
+{% if image_url != blank %}
+  <div class="main_image col-sm-6 here">
+    <picture>
+      <source media="(min-width: 650px)" srcset="{{ image_url }}">
+      <source media="(min-width: 465px)" srcset="{{ image_url }}">
+      <img class="header_image" src="{{ image_url }}" alt="Header Alt" loading="eager" data-cookieconsent="ignore" width="{{ block.settings.img_wdth }}" />
+    </picture>
+  </div>
+
+{% endif %}
+{% if block.settings.main_image != blank %}
+  <div class="col-sm-6 leftContent">
+{% else %}
+  <div class="col-sm-12 leftContent">
+{% endif %}
+    <h1 class="hero__headline">{{ block.settings.titleNew }}</h1>
+    <div class="text-block">
+        <p>{{ block.settings.titleLine2 }}</p>
+    </div>
+      {% unless block.settings.button_show != true  %}
+      <div class="hero__cta-type">
+        <a to="https://community.constantcontact.com/?ic=logout" class="cta cta--regular" tabindex="0"   href="{{ block.settings.button_link }}" rel="" pathname="" contentfulpricingdata="[object Object]">{{ block.settings.button_text }}</a>
+      </div>
+      {% endunless %}
+  </div>
+</div>
+{% endif %}
+</section>
+
+{% endfor %}
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
+
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous"></script>
+
+  {{ 'static_header.css' | asset_url | stylesheet_tag }}
+  
+{% for block in section.blocks %}
+  <style>
+#section-{{ section.id }} {
+      height: auto;
+      padding: 20px 0;
+      margin: 0;
+      max-height: 100%;
+      width: 100%;
+      border-top: {{ block.settings.topBorder }}px {{ block.settings.area_type }} {{ block.settings.border_color }};
+      border-bottom: {{ block.settings.botBorder }}px {{ block.settings.area_type }} {{ block.settings.border_color }};
+      margin: {{ block.settings.topMargin }}px 0 {{ block.settings.botMargin }}px;
+    }
+
+#section-{{ section.id }} .hero__headline {
+      font-size: {{ block.settings.titleNewSize }}px;
+      font-weight: {{ block.settings.Line1FontWT }};
+      color: {{ block.settings.header_color }};
+      text-align: {{ block.settings.text_alignment }};
+      font-family: '{{ block.settings.font_face }}', sans-serif;
+      margin: {{ block.settings.headline_top }}px 0 {{ block.settings.headline_bot }}px 0;
+    }
+
+#section-{{ section.id }} .text-block {
+      margin: {{ block.settings.textSpacingTop }}px 0 {{ block.settings.textSpacingBot }}px;
+      font-weight: {{ block.settings.Line2FontWT }};
+      line-height: 150%;
+      color: {{ block.settings.titleLine2Color }};
+      font-family: '{{ block.settings.font_face }}', sans-serif;
+      text-align: {{ block.settings.text_alignment }};
+      font-size: {{ block.settings.titleLine2Size }}px;
+    }
+    
+.main_image {
+      text-align: {{ block.settings.img_alignment }};
+      margin: {{ block.settings.img_adjust_top }}px 0 0 0;
+    }
+
+#section-{{ section.id }} .hero__cta-type {
+      padding-top: 10px;
+      text-align: {{ block.settings.btn_alignment }};
+      margin: {{ block.settings.btn_alignment_top }}px 0 {{ block.settings.btn_alignment_bot }}px {{ block.settings.btn_alignment_left }}px;
+    }
+
+#section-{{ section.id }} .cta {
+      background-color: {{ block.settings.btn_color }};
+      color: {{ block.settings.btn_txt_color }} !important;
+      border-radius: {{ block.settings.btn_radius }}px;
+    }
+
+#block-{{ block.id }} .topContent {
+      font-size: {{ block.settings.titleNewSize }}px !important;
+      font-weight: {{ block.settings.Line2FontWT }} !important;
+      padding-top: {{ block.settings.largeTextPad }}px !important;
+      text-align: {{ block.settings.text_alignment }};
+      {% if block.settings.titleBottomSpace %}
+        margin-bottom: {{ block.settings.titleBottomSpace }}px !important;
+      {% endif %}
+      text-shadow: 5px 2px 8px black;
+    }
+
+    #block-{{ block.id }} .subContent {
+      font-size: {{ block.settings.titleLine2Size }}px;
+      color: {{ block.settings.titleLine2Color }};
+      font-weight: {{ block.settings.Line2FontWT }};
+      text-align: {{ block.settings.text_alignment }};
+      text-shadow: 5px 2px 8px black;
+    }
+
+{% if block.settings.img_crop %}
+    #section-{{ section.id }} .staticPad {
+      height: {{ block.settings.crop_hgt }}px;
+      overflow: hidden;
+    }
+  {% endif %}
+    
+    {%- if block.settings.btn_alignment == "left" -%}
+      .Slideshow__Content--bottomLeft .ButtonGroup,
+      .Slideshow__Content--middleLeft .ButtonGroup {
+        justify-content: flex-start;
+      }
+    {%- elsif block.settings.btn_alignment == "right" -%}
+      .Slideshow__Content--bottomLeft .ButtonGroup,
+      .Slideshow__Content--middleLeft .ButtonGroup {
+        justify-content: flex-end !important;
+      }
+    {%- endif -%}
+
+    {% if block.settings.slideshow_BG %}
+      #section-{{ section.id }} {
+        {% if block.settings.slideshow_BG_type == 'solid' %}
+          background: {{ block.settings.slideshow_BG_solid }};
+        {% elsif block.settings.slideshow_BG_type == 'gradient' %}
+          background: {{ block.settings.slideshow_BG_gradient }};
+        {% endif %}
+      }
+    {% endif %}
+
+@media screen and (max-width: 767px) {
+ #section-{{ section.id }} .hero__headline {
+    font-size: {{ block.settings.titleNewSize | divided_by: 2 }}px !important;
+  }
+  #section-{{ section.id }}  .text-block {
+    font-size: {{ block.settings.titleLine2Size | times: 2 | divided_by: 3 }}px !important;
+ 
+  }
+  .main_image{
+    margin:0!important;
+  }
+
+     .hero__cta-type {
+      margin: {{ block.settings.btn_alignment_top }}px 0 {{ block.settings.btn_alignment_bot | divided_by: 2 }}px {{ block.settings.btn_alignment_left }}px;
+    }
+  
+}
+  </style>
+{% endfor %}
+
+
+{% schema %} 
+
+  {
+  "blocks": [{
+    "type": "image",
+    "name": "Main Image",
+    "settings": [{
+        "type": "image_picker",
+        "id": "main_image",
+        "label": "Image",
+        "info": "Add image and add width below 500 px max"
+      },
+       {
+        "type": "range",
+        "id": "img_wdth",
+        "min": 300,
+        "max": 600,
+        "step": 10,
+        "unit": "px",
+        "label": "Image Width",
+        "default": 500
+      },
+      {
+        "type": "select",
+        "id": "img_alignment",
+        "label": "Image alignment",
+        "options": [{
+            "value": "Left",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          },
+        ],
+        "default": "center"
+      },
+            {
+        "type": "checkbox",
+        "id": "img_crop",
+        "label": "Crop Header Image",
+        "default": false
+      },
+            {
+        "type": "range",
+        "id": "crop_hgt",
+        "min": 400,
+        "max": 500,
+        "step": 1,
+        "unit": "px",
+        "label": "Haight of the crop of the image",
+        "default": 400
+      },
+      {
+        "type": "range",
+        "id": "img_adjust_top",
+        "min": 0,
+        "max": 60,
+        "step": 1,
+        "unit": "px",
+        "label": "Image Vertical Adjustment",
+        "default": 0
+      },
+      {
+        "type": "select",
+        "id": "header_alignment",
+        "label": "Header alignment",
+        "options": [{
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          },
+        ],
+        "default": "left"
+      },
+       {
+        "type": "header",
+        "content": "Header Spacing"
+      },
+       {
+        "type": "range",
+        "id": "topMargin",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "unit": "px",
+        "label": "Top margin space",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "botMargin",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "unit": "px",
+        "label": "Bottom margin space",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "topBorder",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "unit": "px",
+        "label": "Top border",
+        "default": 0
+      },
+       {
+        "type": "range",
+        "id": "botBorder",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "unit": "px",
+        "label": "Bottom border",
+        "default": 0
+      },
+      {
+        "type": "color",
+        "id": "border_color",
+        "label": "Border Color",
+        "default": "#FF0000"
+      },
+      {
+          "type": "select",
+          "id": "area_type",
+          "label": "Border Type",
+          "options": [
+            { "value": "solid", "label": "Solid" },
+            { "value": "dotted", "label": "Dotted" },
+            { "value": "dashed", "label": "Dashed" },
+            { "value": "double", "label": "Double" },
+            { "value": "groove", "label": "Groove" },
+            { "value": "ridge", "label": "Ridge" },
+            { "value": "inset", "label": "Inset" },
+            { "value": "outset", "label": "Outset" }
+          ]
+        },
+       {
+        "type": "header",
+        "content": "Header Text"
+      },
+      {
+        "type": "text",
+        "id": "titleNew",
+        "label": "Large Text",
+        "default": "Stop by and say hello."
+      },
+      {
+        "type": "range",
+        "id": "titleNewSize",
+        "min": 12,
+        "max": 70,
+        "step": 1,
+        "unit": "px",
+        "label": "Heading Size",
+        "default": 12
+      },
+      {
+        "type": "color",
+        "id": "header_color",
+        "label": "Header Color",
+        "default": "#000"
+      },
+        {
+        "type": "range",
+        "id": "headline_top",
+        "min": 5,
+        "max": 100,
+        "step": 1,
+        "label": "Heading top space",
+        "default": 5
+      },
+        {
+        "type": "range",
+        "id": "headline_bot",
+        "min": 5,
+        "max": 100,
+        "step": 1,
+        "label": "Heading bottom space",
+        "default": 5
+      },
+      {
+        "type": "range",
+        "id": "Line1FontWT",
+        "min": 100,
+        "max": 900,
+        "step": 100,
+        "label": "Heading 1 Weight",
+        "default": 100
+      },
+      {
+        "type": "header",
+        "content": "Header Text Second Line"
+      },
+      {
+        "type": "text",
+        "id": "titleLine2",
+        "label": "Large text line 2",
+        "default": "Introduce yourself to thousands of users in the Constant Contact Community - share ideas and experiences, learn from marketing experts, and more."
+      },
+      {
+        "type": "range",
+        "id": "titleLine2Size",
+        "min": 12,
+        "max": 30,
+        "step": 1,
+        "unit": "px",
+        "label": "Heading Size",
+        "default": 12
+      },
+            {
+        "type": "range",
+        "id": "Line2FontWT",
+        "min": 100,
+        "max": 900,
+        "step": 100,
+        "label": "Heading 2 Weight",
+        "default": 100
+      },
+        {
+        "type": "range",
+        "id": "textSpacingTop",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "px",
+        "label": "Subtext spacing top",
+        "default": 20
+      },
+       {
+        "type": "range",
+        "id": "textSpacingBot",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "px",
+        "label": "Subtext spacing bottom",
+        "default": 20
+      },
+
+      {
+        "type": "color",
+        "id": "titleLine2Color",
+        "label": "Header Color",
+        "default": "#ff0000"
+      },
+      {
+        "type": "range",
+        "id": "largeTextPad",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "px",
+        "label": "Text top Padding",
+        "default": 0
+      },
+      {
+        "type": "select",
+        "id": "text_alignment",
+        "label": "Text alignment",
+        "options": [{
+            "value": "Left",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          },
+        ],
+        "default": "center"
+      },
+
+      {
+        "type": "select",
+        "id": "font_face",
+        "label": "Font",
+        "options": [{
+            "value": "galyon",
+            "label": "Galyon"
+          },
+          {
+            "value": "montserrat",
+            "label": "Montserrat"
+          },
+        ],
+        "default": "montserrat"
+      },  
+      {
+        "type": "header",
+        "content": "Button"
+      },
+      {
+        "type": "checkbox",
+        "id": "button_show",
+        "label": "Show the button",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "button_text",
+        "label": "Text",
+        "default": "Visit the Community"
+      },
+      {
+        "type": "url",
+        "id": "button_link",
+        "label": "Link"
+      },
+       {
+        "type": "color",
+        "id": "btn_color",
+        "label": "Button Color",
+        "default": "#21304d"
+      },
+      {
+        "type": "color",
+        "id": "btn_txt_color",
+        "label": "Button Text Color",
+        "default": "#fff"
+      },
+            {
+        "type": "select",
+        "id": "btn_alignment",
+        "label": "Button alignment",
+        "options": [{
+            "value": "Left",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          },
+        ],
+        "default": "center"
+      },
+       {
+        "type": "range",
+        "id": "btn_alignment_top",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "px",
+        "label": "Button top space",
+        "default": 5
+      },
+        {
+        "type": "range",
+        "id": "btn_alignment_bot",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "px",
+        "label": "Button bottom space",
+        "default": 5
+      },
+      {
+        "type": "range",
+        "id": "btn_alignment_left",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "px",
+        "label": "Button left space",
+        "default": 5
+      },
+       {
+        "type": "range",
+        "id": "btn_radius",
+        "min": 0,
+        "max": 28,
+        "step": 1,
+        "unit": "px",
+        "label": "Button Corner Radius",
+        "default": 0
+      },
+      {
+        "type": "header",
+        "content": "Image Background"
+      },
+      {
+        "type": "checkbox",
+        "id": "slideshow_BG",
+        "label": "Add Background",
+        "default": false
+      },
+      {
+        "type": "select",
+        "id": "slideshow_BG_type",
+        "label": "Background Type",
+        "options": [{
+            "value": "solid",
+            "label": "Solid"
+          },
+          {
+            "value": "gradient",
+            "label": "Gradient"
+          },
+        ],
+      },
+      {
+        "type": "color",
+        "id": "slideshow_BG_solid",
+        "label": "Solid BG Color",
+        "default": "#fff"
+      },
+      {
+        "type": "color_background",
+        "id": "slideshow_BG_gradient",
+        "label": "Gradient Background",
+        "default": "linear-gradient(#ffffff, #000000)"
+      }
+    ]
+  }],
+  "presets": [{
+    "category": "Image",
+    "name": "Static Header",
+    "settings": {},
+ 
+  }]
+} 
+  {% endschema %}

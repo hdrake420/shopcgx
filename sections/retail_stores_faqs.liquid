@@ -1,0 +1,155 @@
+<section class="faqs_list">
+  <div class="faq-wrapper">
+      <div class="faqs_menu_items desktop-only">
+       <!-- Display the Navigation Menu -->
+  {% assign menu = linklists[section.settings.navigation_menu] %}
+  {% if menu %}
+    <ul class="menu">
+      {% for link in menu.links %}
+        <li class="faq-box  {% if link.url == request.path %}active{% endif %}">
+          <a href="{{ link.url }}" class="menu-link">{{ link.title }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+    </div>
+ <!-- Accordion Toggle -->
+    <div class="mobile-only">
+<div class="faqs-accordion-header" onclick="toggleAccordion()">
+{{ section.settings.faqs_mobile_haeding }}
+
+  <!-- SVG Icons -->
+  <span class="accordion-icons" style="float: right;">
+    <svg id="icon-plus" class="icon-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <line x1="12" y1="5" x2="12" y2="19" stroke="black" stroke-width="2"/>
+      <line x1="5" y1="12" x2="19" y2="12" stroke="black" stroke-width="2"/>
+    </svg>
+
+    <svg id="icon-minus" class="icon-minus hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <line x1="5" y1="12" x2="19" y2="12" stroke="black" stroke-width="2"/>
+    </svg>
+  </span>
+</div>
+
+<!-- Accordion Content -->
+<div class="faqs-accordion-content" id="accordionContent">
+  {% assign menu = linklists[section.settings.navigation_menu] %}
+  {% if menu %}
+    <ul class="menu">
+      {% for link in menu.links %}
+        <li class="faq-sidebar-items {% if link.url == request.path %}active{% endif %}">
+          <a href="{{ link.url }}" class="menu-link">{{ link.title }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+  
+</div>
+      </div>   
+
+        
+    <div class="faqs_content">
+      {% if section.settings.heading!= blank %}
+      <h3 class="heading">{{ section.settings.heading }}</h3>{% endif %}
+      <div class="faqs_accordion">
+        {% for block in section.blocks %}
+          {% if block.type == 'faq' %}
+            {% if block.settings.faqs_title != blank %}
+              <div class="faq-item" data-block-id="{{ block.id }}">
+                <div class="faq-question">
+                  <span>{{ block.settings.faqs_title }}</span>
+                  <button class="toggle-icon" aria-label="Toggle answer">
+                    <svg  class="icon-plus"  "xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <line x1="12" y1="5" x2="12" y2="19" stroke="black" stroke-width="2"/>
+                      <line x1="5" y1="12" x2="19" y2="12" stroke="black" stroke-width="2"/>
+                    </svg>
+<svg      class="icon-minus hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <line x1="5" y1="12" x2="19" y2="12" stroke="black" stroke-width="2"/>
+</svg>
+
+                   
+                      <path d="M1 8h14"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="faq-answer hidden">
+                  {{ block.settings.faqs_desc }}
+                </div>
+              </div>
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+   .faq-answer a {
+    color: #0079ad!important;
+     font-weight: 700;
+    text-decoration: underline !important;
+}
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    faqItems.forEach(item => {
+      const question = item.querySelector('.faq-question');
+      const answer = item.querySelector('.faq-answer');
+      const iconPlus = item.querySelector('.icon-plus');
+      const iconMinus = item.querySelector('.icon-minus');
+
+      question.addEventListener('click', () => {
+        answer.classList.toggle('hidden');
+        iconPlus.classList.toggle('hidden');
+        iconMinus.classList.toggle('hidden');
+      });
+    });
+  });
+</script>
+
+{% schema %}
+  {
+      "name": "FAQS",
+     "settings": [{
+    "type":"text",
+    "id":"heading",
+    "label":"Add heading"
+  },    {
+      "type": "link_list",
+      "id": "navigation_menu",
+      "label": "Menu",
+      
+    },
+    {
+      "type": "text",
+      "id": "faqs_mobile_haeding",
+      "label": "Add Heading for mobile menu",
+      
+    },
+     ],
+    "blocks":[
+    {
+      "type":"faq",
+      "name":"Faqs Items",
+      "settings":[{
+     "type":"text",
+    "label":"Add Faqs Title",
+    "id":"faqs_title"
+      },
+        {
+           "type":"richtext",
+    "label":"Add Faqs Desription",
+    "id":"faqs_desc"
+        }]
+    }
+    ],
+     "presets": [
+  {
+    "name": "Faqs"
+  }
+]
+  }
+{% endschema %}

@@ -1,0 +1,90 @@
+  <div class="Container" id="top">
+    <header class="PageHeader">
+    <div class="SectionHeader SectionHeader--center">
+
+
+       {% if section.settings.cscreport_title %} <h1 class="SectionHeader__Heading Heading u-h1">{{ page.title }}</h1>{% endif %}
+
+              <div style="text-align: center;display: block;float: none;">
+            <a href="{{ section.settings.button_link }}">
+              {% if section.settings.cscreport_image %}
+                <img src="{{ section.settings.cscreport_image | image_url }}" style="width: {{ section.settings.cscreport_image_width }}px;" alt="CSC Reportimage">
+              {% endif %}  
+            </a>
+        </div>
+    </div>
+
+  <script>
+      const queryString = window.location.search;
+      //console.log(queryString);
+      const urlParams = new URLSearchParams(queryString);
+      const email = urlParams.get('email')
+      console.log(email);
+      
+      
+      
+      const oderNum = urlParams.get('order')
+      console.log(oderNum);
+  </script>
+</header>
+
+
+<div class="PageContent subPageContent">
+    <div class="magazineWrap">
+      <iframe id="magazineIframe" src="{{ section.settings.cscreport_url }}"  seamless="seamless" scrolling="no" frameborder="0" allowtransparency="true" allowfullscreen="true"></iframe>
+  </div>
+</div>
+</div>
+
+<link rel="stylesheet" href="{{ 'flip_book.css' | asset_url }}">
+
+
+
+{% schema %}
+{
+  "name": "CSC Report Embed",
+  "settings": [
+    {
+      "type": "text",
+      "id": "cscreport_url",
+      "label": "CSC Report URL"
+    },
+        {
+      "type": "checkbox",
+      "id": "cscreport_title",
+      "label": "Have the title on the CSC Report",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "CSC Report Button Upload"
+    },
+    {
+      "type": "image_picker",
+      "id": "cscreport_image",
+      "label": "Upload Image"
+    },
+    {
+      "type": "text",
+      "id": "button_link",
+      "label": "Button URL",
+      "default": "https://"
+    },
+{
+  "type": "range",
+  "id": "cscreport_image_width",
+  "label": "Image Width (px)",
+  "min": 100,
+  "max": 500,
+  "step": 10,
+  "default": 200
+}
+
+  ],
+  "presets": [
+    {
+      "name": "CSC Repor Embed"
+    }
+  ]
+}
+{% endschema %}

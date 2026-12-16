@@ -1,0 +1,271 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "show_large": false,
+        "show_title": true
+      }
+    },
+    "retail_stores_faqs_EJ6eUG": {
+      "type": "retail_stores_faqs",
+      "blocks": {
+        "faq_yteCcF": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Who is authorized to shop the Coast Guard Exchange?",
+            "faqs_desc": "<ul><li><strong>Active Duty Military & Dependents</strong>: Includes <strong>Army, Air Force, Navy, Marine Corps, and Coast Guard</strong> members on active duty, and <strong>military academies' cadets and midshipmen</strong>, along with their <strong>dependents.</strong></li><li><strong>NOAA & PHS Personnel</strong>: <strong>National Oceanic and Atmospheric Administration (NOAA)</strong> and <strong>Public Health Service (PHS) commissioned officers</strong> on extended active duty or retired, and their <strong>dependents.</strong></li><li><strong>Veterans</strong>: <strong>Veterans with service-connected disabilities</strong> are eligible. <strong>All honorably discharged veterans</strong> can shop <strong>online only</strong>.</li><li><strong>Reservists & Retirees</strong>: <strong>Members of the Reserves</strong>, <strong>Medal of Honor recipients</strong>, and their <strong>dependents</strong>. Also includes <strong>Military Services and their Reserve components' retirees</strong> and their <strong>dependents</strong>.</li><li><strong>Other Military Affiliates</strong>: <strong>Delayed entry personnel</strong>, <strong>contract surgeons</strong> employed by the Surgeon General, <strong>foreign armed forces personnel</strong> visiting U.S. installations on official business, and <strong>U.S. Armed Forces official organizations</strong> composed of active military duty personnel.</li><li><strong>U.S. Armed Forces Exchanges' Associates</strong> in CONUS, Alaska, Hawaii, and Puerto Rico.    </li><li><strong>DHS/DOD civilian Associates on TDY</strong> and Coast Guard, Army, Navy, and Air Force Academy <strong>applicants</strong> if occupying Government quarters.    ◦ <strong>Civilian students and faculty members at service schools</strong>.    ◦ <strong>Government civilian Associates and full-time Red Cross staff</strong>, and their dependents, residing on military installations in CONUS, Alaska, Hawaii, and Puerto Rico.    </li><li><strong>Military Exchange systems' retired Associates</strong> with 20+ years of service and their <strong>dependents</strong>.   </li><li><strong>Coast Guard, DOD, and DHS Civilian Employees</strong>.    </li><li><strong>Active Coast Guard Auxiliary Members</strong>.</li></ul><p><a href=\"https://shopcgx.com/pages/cgx-authorized-patrons\" title=\"https://shopcgx.com/pages/cgx-authorized-patrons\">View The Full List Here</a><br/><br/><br/></p>"
+          }
+        },
+        "faq_qrGTD3": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "How do I register to shop online?",
+            "faqs_desc": "<p>Shoppers have the option to browse the website without logging in; to make a purchase, they must log in. Don't have an account? Click this link to create a new <a href=\"https://shopcgx.com/account/login?return_url=%2Faccount\"> Account</a> or use the link at the top of this page. Sign up today!</p>"
+          }
+        },
+        "faq_VX6rh3": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "How can I contact ShopCGX.com with a question about my verification?",
+            "faqs_desc": "<ul><li><a href=\"tel:18005720230\" title=\"tel:18005720230\">1-800-572-0230</a></li><li><a href=\"mailto:shopcgx@cgexchange.org\" title=\"mailto:shopcgx@cgexchange.org\">shopcgx@cgexchange.org</a>, or chat on the website. </li><li>Visit our <a href=\"/pages/contact-us\" title=\"Contact Us\">Contact Us page</a></li></ul>"
+          }
+        },
+        "faq_yXg6Ua": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Can I browse before I log-in to shop?",
+            "faqs_desc": "<p>Yes. You’re welcome to explore the wide selection of products and top brands available at ShopCGX.com without logging in. When you’re ready to view Exchange pricing or complete a purchase, you’ll be prompted to log in or create an account.</p>"
+          }
+        },
+        "faq_zAQMmq": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Do I have to pay sales tax on my order with Coast Guard Exchange?",
+            "faqs_desc": "<p>No, you do not have to pay sales tax when shopping at the Coast Guard Exchange (CGX), either in-store or online at ShopCGX.com. All eligible patrons enjoy tax-free shopping as a core benefit of the exchange system.</p>"
+          }
+        },
+        "faq_ftNhpc": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Can an online order be shipped to my local Exchange?",
+            "faqs_desc": "<p>At this time, this is not possible.  </p>"
+          }
+        },
+        "faq_LmxPpH": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "What is the general return policy?",
+            "faqs_desc": "<p>Most items can be returned within 30 days of purchase for a refund.  Refunds are issued to the original payment method. A $7.95 return shipping fee applies to all returns. Price match/adjustment is only valid 14 days from date of purchase.</p>"
+          }
+        },
+        "faq_AND3i7": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "What should I do if my LG or Samsung TV is damaged upon delivery?",
+            "faqs_desc": "<p>Refuse shipment if the box is visibly damaged and contact <strong>shopCGX@cgexchange.org</strong> within 24 hours. Keep all packaging and paperwork for inspection.</p>"
+          }
+        },
+        "faq_gm9dKg": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "What if my TV has concealed damage (no box damage but screen/frame is damaged)?",
+            "faqs_desc": "<p>Contact shopCGX@cgexchange.org within 24 hours to initiate a return. Keep all packaging and documents.</p>"
+          }
+        },
+        "faq_pFEjKF": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Are defective electronics returnable?",
+            "faqs_desc": "<p>No. Please contact the manufacturer directly for service, setup, or product defects.</p>"
+          }
+        },
+        "faq_Y47dbr": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Are iPods, iPads, computers, or tablets returnable?",
+            "faqs_desc": "<p>Only if returned unopened and factory sealed. Otherwise, contact the manufacturer for support.</p>"
+          }
+        },
+        "faq_ybGWT8": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Can I return video games or software?",
+            "faqs_desc": "<p>Only if unopened and factory sealed. If defective, they may be exchanged for the same item only.</p>"
+          }
+        },
+        "faq_3UKELU": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Can I return diamond jewelry?",
+            "faqs_desc": "<p>Yes, but it will be subject to an appraisal before a refund is issued.</p>"
+          }
+        },
+            "faq_2026": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Holiday Store Policies Returns",
+            "faqs_desc": "<p>Purchases made between November 15, 2026, and December 24, 2026, may be returned through January 31, 2027.Due to the high volume of orders, processing and shipping times are currently longer than the standard 3–5 business days.</p>"
+          }
+        },
+        "faq_XMLt9B": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Are pre-loved luxury handbags returnable?",
+            "faqs_desc": "<p>No. Pre-loved luxury handbags are Final Sale and cannot be returned.</p>"
+          }
+        },
+        "faq_rGbger": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Are food items returnable?",
+            "faqs_desc": "<p>No. All food items purchased on shopCGX.com are non-returnable.</p>"
+          }
+        },
+        "faq_eyVpqH": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "How do I return apparel or uniforms?",
+            "faqs_desc": "<p>Uniforms may be returned within 30 days, in-store or by mail. Keep your receipt, packaging, and manuals.</p>"
+          }
+        },
+        "faq_TfjkNT": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "What apparel items are non-returnable?",
+            "faqs_desc": "<p>Washed or altered items, those without tags, items returned after 30 days, or those that are soiled, dusty, or have odors. Special Order items are also non-returnable.</p>"
+          }
+        },
+        "faq_GWdEqg": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "What happens if my return doesn’t meet the policy?",
+            "faqs_desc": "<p>It will not be eligible for a refund and will not be returned to you.</p>"
+          }
+        },
+        "faq_rkrDca": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "What if I don’t have a receipt?",
+            "faqs_desc": "<p>You will receive a CGX Credit Slip for the item’s current value, valid for 1 year.</p>"
+          }
+        },
+        "faq_XHB6n9": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Who receives the refund or credit?",
+            "faqs_desc": "<p>The refund or credit is always issued to the original ordering customer, not the gift recipient.</p>"
+          }
+        },
+        "faq_jCywmL": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "How do I contact Shop CGX Customer Support?",
+            "faqs_desc": "<p>You can contact ShopCGX Customer Service by phone at <a href=\"tel:1-800-572-0230\" title=\"tel:1-800-572-0230\">1-800-572-0230</a>. Their hours are:</p><ul><li>Monday - Thursday: 8:00 a.m. - 6:00 p.m. ET</li><li>Friday: 8:00 a.m. - 4:30 p.m. ET</li><li>Saturday: 9:00 a.m. - 2:00 p.m. ET</li><li>Sunday & Holidays: Closed</li></ul><p>You can also reach them by email at <a href=\"mailto:shopCGX@cgexchange.org\" title=\"mailto:shopCGX@cgexchange.org\">shopCGX@cgexchange.org</a> or through the chat feature on their website. For questions about a specific store, you should contact that location directly. You can find a <a href=\"/pages/locations\" title=\"CGX Store Locations\">complete list of store locations</a>, phone numbers, and hours on the ShopCGX website.</p>"
+          }
+        },
+        "faq_UjpwtG": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "What is the validation process for shopping on ShopCGX.com?",
+            "faqs_desc": "<p>ShopCGX.com is an authorized exchange for U.S. Coast Guard personnel and their families. To access and purchase items on our site, you must be a validated member of our community. The validation process depends on your affiliation.</p><p>- All customers are required to enter:</p><ul><li>First name</li><li>Last name</li><li>Last 4 of SSN</li><li>DOB</li></ul><p></p><ul><li><strong>Active Duty, Retiree, and Veteran:</strong> To validate your account, you will need to provide your full name, date of birth, and the last four digits of your Social Security Number (SSN).</li><li><strong>Coast Guard Auxiliary:</strong> You will need to provide your full name, date of birth, and your 10-digit Auxiliary ID number.</li><li><strong>Department of Homeland Security (DHS):</strong> You will need to provide your full name, date of birth, and your PIV Expiration date</li></ul>"
+          }
+        },
+        "faq_VJEL7C": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "When will my order ship?",
+            "faqs_desc": "<p>Order processing times vary depending on the items you've purchased.</p><ul><li><strong>Non-Vanguard orders:</strong> These orders typically take <strong>3-5 business days</strong> to process before they ship.</li><li><strong>Vanguard orders:</strong> Vanguard items require up to <strong>14 days</strong> for processing before they ship, as noted on the product page.</li><li><strong>Vanguard shoulder boards</strong> require up to <strong>2-4 weeks</strong> as noted on the website</li></ul><p>Once your order ships, you will receive an email confirmation with tracking details.</p>"
+          }
+        },
+        "faq_U7hHrr": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "How can I check the status of my order?",
+            "faqs_desc": "<p>After your order has been placed, you can log in to your <a href=\"https://shopcgx.com/account/login?return_url=%2Faccount\"><strong>ShopCGX account</strong></a> at any time to check the status and track your package.</p>"
+          }
+        },
+        "faq_VnfxhD": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Do you have a return policy?",
+            "faqs_desc": "<p>Yes! The <a href=\"https://shopcgx.com/pages/returns\"><span style=\"text-decoration:underline\">Coast Guard Exchange (CGX) has a return policy</span></a> for items purchased at a physical store or through its e-commerce site, ShopCGX.com. In general, most items can be returned within 30 days of purchase for a refund. However, there are some exceptions:</p><ul><li><strong>Electronics:</strong> Most electronics must be returned within 14 days and must be in their original, unopened packaging with a receipt. For some specific items like video games, computer software, and certain Apple products, returns are only accepted if the item is in the original, unopened, factory-sealed packaging. If an electronic item is defective, you should contact the manufacturer directly.</li><li><strong>Non-Returnable Items:</strong> Certain items are considered final sale and cannot be returned, including:</li><li>Gift cards</li><li>Pre-loved luxury handbags</li><li>Food items</li><li>Face masks and coverings</li><li>Personalized items</li><li><strong>Apparel:</strong> Items that have been washed, altered, or have tags removed are not returnable. Items that are soiled, dusty, or have an odor are also not eligible for a return.</li><li><strong>Return Shipping Fee:</strong> For online returns, a $7.95 return shipping fee will be deducted from your refund. Exchanges are not permitted.</li></ul><p>If you are returning an item without a receipt, a CGX Credit Slip will be issued for the item's current price, valid for one year.</p><p> <strong>Any order returned that does not comply with the return policy will not be eligible for a refund and will not be sent back to the customer.</strong></p>"
+          }
+        },
+        "faq_gYNCXx": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Do you sell children's products?",
+            "faqs_desc": "<p>Yes! ShopCGX.com offers a variety of products for children. These include:</p><ul><li><a href=\"/collections/test-kids-apparel-1\" title=\"Kids Apparel\"><strong>Apparel and Footwear</strong></a><strong>:</strong> A selection of clothing and shoes for different age groups.</li><li><a href=\"/collections/test-kids-toys\" title=\"Kids Toys\"><strong>Toys</strong></a><strong>:</strong> A range of toys including plush toys, activity sets, puzzles, and electronics.</li><li><a href=\"/collections/test-kids-accessories\" title=\"Kids Accessories\"><strong>Baby Toiletries and Accessories</strong></a><strong>:</strong> Products like shampoo, body wash, and other baby care items.<br/><br/></li></ul>"
+          }
+        },
+        "faq_WjinCb": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Can I use my Military Star Rewards online?",
+            "faqs_desc": "<p>No, at this time we do not accept Military Star Rewards online,  they can only be used in store.</p>"
+          }
+        },
+        "faq_WPkTwD": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Can CGX gift cards be used online?",
+            "faqs_desc": "<p>No, at this time  CGX gift cards  can only be used in store.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_yteCcF",
+        "faq_qrGTD3",
+        "faq_VX6rh3",
+        "faq_yXg6Ua",
+        "faq_zAQMmq",
+        "faq_ftNhpc",
+        "faq_LmxPpH",
+        "faq_AND3i7",
+        "faq_gm9dKg",
+        "faq_pFEjKF",
+        "faq_Y47dbr",
+        "faq_ybGWT8",
+        "faq_3UKELU",
+        "faq_2026",
+        "faq_XMLt9B",
+        "faq_rGbger",
+        "faq_eyVpqH",
+        "faq_TfjkNT",
+        "faq_GWdEqg",
+        "faq_rkrDca",
+        "faq_XHB6n9",
+        "faq_jCywmL",
+        "faq_UjpwtG",
+        "faq_VJEL7C",
+        "faq_U7hHrr",
+        "faq_VnfxhD",
+        "faq_gYNCXx",
+        "faq_WjinCb",
+        "faq_WPkTwD"
+      ],
+      "name": "Faqs",
+      "settings": {
+        "heading": "E-commerce",
+        "navigation_menu": "faqs-menu",
+        "faqs_mobile_haeding": "More in CGX Info"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "retail_stores_faqs_EJ6eUG"
+  ]
+}

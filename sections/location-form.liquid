@@ -1,0 +1,483 @@
+<div class="location-form-container">
+  <h2 class="form-title">{{ page.title | default: 'Location Details Submission' }}</h2>
+
+  {% form 'customer' %}
+    
+    <input type="hidden" name="contact[tags]" value="location_submission">
+    <input type="hidden" name="contact[email]" value="locations-test-{{ "now" | date: "%M%S" }}@cgexchange.org">
+    <textarea name="contact[note]" id="CustomerNote" style="display:none !important;"></textarea>
+
+    <!-- Honeypot Field (Hidden from humans, honey for bots) -->
+    <div style="display: none !important;" aria-hidden="true">
+      <label for="MiddleName">Middle Name</label>
+      <input type="text" id="MiddleName" name="contact[middle_name]" autocomplete="off" tabindex="-1">
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="LocationName">Name</label>
+        <input type="text" id="LocationName" required>
+      </div>
+      <div class="form-group">
+        <label for="PhoneNumber">Phone Number</label>
+        <input type="tel" id="PhoneNumber" placeholder="(555) 555-5555" maxlength="14">
+      </div>
+      <div class="form-group full-width">
+        <label for="StreetAddress1">Street Address 1</label>
+        <input type="text" id="StreetAddress1" required>
+      </div>
+      <div class="form-group full-width">
+        <label for="StreetAddress2">Street Address 2</label>
+        <input type="text" id="StreetAddress2">
+      </div>
+      
+      <div class="form-group">
+        <label for="City">City</label>
+        <input type="text" id="City" required style="padding:14px">
+      </div>
+      <div class="form-group">
+        <label for="State">State / Territory</label>
+        <select id="State" required class="form-select">
+          <option value="" disabled selected>Select a State</option>
+          <option value="AL">Alabama</option>
+          <option value="AK">Alaska</option>
+          <option value="AZ">Arizona</option>
+          <option value="AR">Arkansas</option>
+          <option value="CA">California</option>
+          <option value="CO">Colorado</option>
+          <option value="CT">Connecticut</option>
+          <option value="DE">Delaware</option>
+          <option value="FL">Florida</option>
+          <option value="GA">Georgia</option>
+          <option value="HI">Hawaii</option>
+          <option value="ID">Idaho</option>
+          <option value="IL">Illinois</option>
+          <option value="IN">Indiana</option>
+          <option value="IA">Iowa</option>
+          <option value="KS">Kansas</option>
+          <option value="KY">Kentucky</option>
+          <option value="LA">Louisiana</option>
+          <option value="ME">Maine</option>
+          <option value="MD">Maryland</option>
+          <option value="MA">Massachusetts</option>
+          <option value="MI">Michigan</option>
+          <option value="MN">Minnesota</option>
+          <option value="MS">Mississippi</option>
+          <option value="MO">Missouri</option>
+          <option value="MT">Montana</option>
+          <option value="NE">Nebraska</option>
+          <option value="NV">Nevada</option>
+          <option value="NH">New Hampshire</option>
+          <option value="NJ">New Jersey</option>
+          <option value="NM">New Mexico</option>
+          <option value="NY">New York</option>
+          <option value="NC">North Carolina</option>
+          <option value="ND">North Dakota</option>
+          <option value="OH">Ohio</option>
+          <option value="OK">Oklahoma</option>
+          <option value="OR">Oregon</option>
+          <option value="PA">Pennsylvania</option>
+          <option value="RI">Rhode Island</option>
+          <option value="SC">South Carolina</option>
+          <option value="SD">South Dakota</option>
+          <option value="TN">Tennessee</option>
+          <option value="TX">Texas</option>
+          <option value="UT">Utah</option>
+          <option value="VT">Vermont</option>
+          <option value="VA">Virginia</option>
+          <option value="WA">Washington</option>
+          <option value="WV">West Virginia</option>
+          <option value="WI">Wisconsin</option>
+          <option value="WY">Wyoming</option>
+          <option value="PR">Puerto Rico</option>
+          <option value="VI">US Virgin Islands</option>
+        </select>
+      </div>
+      <div class="form-group full-width">
+        <label for="ZipCode">Zip Code</label>
+        <input type="text" id="ZipCode" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="12345" required style="width: calc(50% - 10px);">
+      </div>
+    </div>
+
+    <hr class="form-divider">
+
+    <div class="hours-container">
+      <h3 class="section-title">Hours of Operation</h3>
+      
+      <div class="hours-row">
+        <span class="hours-day-label">Monday - Friday</span>
+        <div class="hours-picker">
+          <select id="HoursMonFriOpen" required>
+            <option value="" disabled selected>Open</option>
+            {% for i in (5..12) %}<option value="{{ i }}">{{ i }}</option>{% endfor %}
+          </select>
+          <span class="hours-to">to</span>
+          <select id="HoursMonFriClose" required>
+            <option value="" disabled selected>Close</option>
+            {% for i in (13..24) %}<option value="{{ i }}">{{ i }}</option>{% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="hours-row">
+        <span class="hours-day-label">Saturday</span>
+        <div class="hours-picker">
+          <select id="HoursSatOpen" required>
+            <option value="" disabled selected>Open</option>
+            <option value="Closed">Closed</option>
+            {% for i in (5..12) %}<option value="{{ i }}">{{ i }}</option>{% endfor %}
+          </select>
+          <span class="hours-to">to</span>
+          <select id="HoursSatClose" required>
+            <option value="" disabled selected>Close</option>
+            {% for i in (13..24) %}<option value="{{ i }}">{{ i }}</option>{% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="hours-row">
+        <span class="hours-day-label">Sunday</span>
+        <div class="hours-picker">
+          <select id="HoursSunOpen" required>
+            <option value="" disabled selected>Open</option>
+            <option value="Closed">Closed</option>
+            {% for i in (5..12) %}<option value="{{ i }}">{{ i }}</option>{% endfor %}
+          </select>
+          <span class="hours-to">to</span>
+          <select id="HoursSunClose" required>
+            <option value="" disabled selected>Close</option>
+            {% for i in (13..24) %}<option value="{{ i }}">{{ i }}</option>{% endfor %}
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <hr class="form-divider">
+
+    <div class="elements-section">
+      <h3 class="section-title">Location Elements</h3>
+      
+      {% assign elements = "Closed on Veteran's Day?, MWR Tickets, 24/7 CGXpress, Gas Station, Tire Program, ATM, Coffee Station, Cold Snap Ice Cream, Barber, Firearms, Hunting & Fishing Licenses, Propane, Ice, stanley, KillianParis, Oakley, DrMartens, Lacoste, Laundry, Store on base" | split: ", " %}
+      
+      <div class="elements-grid">
+        {% for item in elements %}
+          <div class="element-row">
+            <span class="element-name">{{ item }}</span>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="element_{{ forloop.index }}" data-label="{{ item }}" value="Yes">
+                <span>Yes</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="element_{{ forloop.index }}" data-label="{{ item }}" value="No" checked>
+                <span>No</span>
+              </label>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <hr class="form-divider">
+
+    <div class="form-group full-width">
+      <label for="AdditionalNotes">Additional Notes / Explanations</label>
+      <textarea id="AdditionalNotes" rows="4"></textarea>
+    </div>
+
+    <div class="submit-container">
+      <button type="submit" class="submit-button">
+        Submit Location Details
+      </button>
+    </div>
+
+  {% endform %}
+</div>
+
+<style>
+  .location-form-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .form-title {
+    font-size: 24px;
+    color: #222222;
+    margin-bottom: 24px;
+    font-weight: 700;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+  .form-group.full-width {
+    grid-column: span 2;
+  }
+  .form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #444444;
+    margin-bottom: 6px;
+  }
+  .form-group input[type="text"],
+  .form-group input[type="tel"],
+  .form-group select,
+  .form-group textarea,
+  .hours-picker select {
+    padding: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 16px;
+    background: #fff;
+    color: #333;
+    font-family: inherit;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .form-group select,
+  .hours-picker select {
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23444444' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px;
+    padding-right: 30px;
+  }
+  .hours-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .hours-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .hours-day-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333333;
+  }
+  .hours-picker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hours-picker select {
+    width: 110px;
+  }
+  .hours-picker select:disabled {
+    background-color: #f5f5f5;
+    color: #999999;
+    cursor: not-allowed;
+    background-image: none;
+    padding-right: 10px;
+  }
+  .hours-to {
+    font-size: 14px;
+    color: #666666;
+  }
+  .form-divider {
+    border: 0;
+    border-top: 1px solid #e5e5e5;
+    margin: 30px 0;
+  }
+  .section-title {
+    font-size: 18px;
+    color: #222222;
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+  .elements-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 40px;
+  }
+  .element-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .element-name {
+    font-size: 14px;
+    color: #333333;
+  }
+  .radio-group {
+    display: flex;
+    gap: 16px;
+  }
+  .radio-label {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    cursor: pointer;
+    color: #555;
+  }
+  .radio-label input {
+    margin-right: 6px;
+  }
+  .submit-container {
+    margin-top: 24px;
+  }
+  .submit-button {
+    background: #0066cc;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('form[action*="/contact"]');
+    const phoneInput = document.getElementById('PhoneNumber');
+    const zipInput = document.getElementById('ZipCode');
+    
+    // Time Dropdown Elements
+    const satOpen = document.getElementById('HoursSatOpen');
+    const satClose = document.getElementById('HoursSatClose');
+    const sunOpen = document.getElementById('HoursSunOpen');
+    const sunClose = document.getElementById('HoursSunClose');
+
+    if (!form) return;
+
+    // 1. Phone Masking Hook
+    if (phoneInput) {
+      phoneInput.addEventListener('input', function(e) {
+        let input = e.target.value.replace(/\D/g, '');
+        let size = input.length;
+        if (size === 0) {
+          e.target.value = input;
+        } else if (size < 4) {
+          e.target.value = '(' + input;
+        } else if (size < 7) {
+          e.target.value = '(' + input.substring(0, 3) + ') ' + input.substring(3, 6);
+        } else {
+          e.target.value = '(' + input.substring(0, 3) + ') ' + input.substring(3, 6) + '-' + input.substring(6, 10);
+        }
+      });
+    }
+
+    // 2. Zip Code Validation Hook
+    if (zipInput) {
+      zipInput.addEventListener('input', function(e) {
+        e.target.value = e.target.value.replace(/\D/g, '').substring(0, 5);
+      });
+    }
+
+    // 3. Weekend Interceptors (Disables Closing Dropdowns if "Closed" is chosen)
+    function handleWeekendToggle(openEl, closeEl) {
+      if (!openEl || !closeEl) return;
+      openEl.addEventListener('change', function() {
+        if (this.value === 'Closed') {
+          closeEl.value = '';
+          closeEl.disabled = true;
+          closeEl.removeAttribute('required');
+        } else {
+          closeEl.disabled = false;
+          closeEl.setAttribute('required', 'required');
+        }
+      });
+    }
+    handleWeekendToggle(satOpen, satClose);
+    handleWeekendToggle(sunOpen, sunClose);
+
+    // 4. Data Compiler
+    form.addEventListener('submit', function(e) {
+      // HONEYPOT TRAP CHECK: If the fake field is filled out, reject immediately
+      const honeypot = document.getElementById('MiddleName');
+      if (honeypot && honeypot.value.trim() !== "") {
+        e.preventDefault();
+        console.warn("Spam bot submission caught and neutralized.");
+        return;
+      }
+
+      let compiledData = "";
+
+      const coreFields = [
+        { label: 'Name', id: 'LocationName' },
+        { label: 'Phone Number', id: 'PhoneNumber' },
+        { label: 'Street Address 1', id: 'StreetAddress1' },
+        { label: 'Street Address 2', id: 'StreetAddress2' },
+        { label: 'City', id: 'City' },
+        { label: 'State', id: 'State' },
+        { label: 'Zip Code', id: 'ZipCode' }
+      ];
+
+      coreFields.forEach(function(field) {
+        const input = document.getElementById(field.id);
+        if (input && input.value.trim() !== "") {
+          compiledData += field.label + ":  " + input.value.trim() + "\n";
+        }
+      });
+
+      // Append Structured Hours of Operation
+      const mfOpen = document.getElementById('HoursMonFriOpen');
+      const mfClose = document.getElementById('HoursMonFriClose');
+      if (mfOpen && mfClose && mfOpen.value && mfClose.value) {
+        compiledData += "Hours of Operation:  M-F " + mfOpen.value + "-" + mfClose.value + "\n";
+      }
+
+      if (satOpen && satOpen.value === 'Closed') {
+        compiledData += "Saturday Hours:  Closed\n";
+      } else if (satOpen && satClose && satOpen.value && satClose.value) {
+        compiledData += "Saturday Hours:  " + satOpen.value + "-" + satClose.value + "\n";
+      }
+
+      if (sunOpen && sunOpen.value === 'Closed') {
+        compiledData += "Sunday Hours:  Closed\n";
+      } else if (sunOpen && sunClose && sunOpen.value && sunClose.value) {
+        compiledData += "Sunday Hours:  " + sunOpen.value + "-" + sunClose.value + "\n";
+      }
+
+      compiledData += "\n";
+
+      const selectedRadios = form.querySelectorAll('input[type="radio"]:checked');
+      selectedRadios.forEach(function(radio) {
+        const label = radio.getAttribute('data-label');
+        if (label) {
+          compiledData += label + ":  " + radio.value + "\n";
+        }
+      });
+
+      const notes = document.getElementById('AdditionalNotes');
+      if (notes && notes.value.trim() !== "") {
+        compiledData += "\nAdditional Notes:\n" + notes.value.trim() + "\n";
+      }
+
+      const hiddenNoteField = document.getElementById('CustomerNote');
+      if (hiddenNoteField) {
+        hiddenNoteField.value = compiledData;
+      }
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Location Form",
+  "tag": "section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Location Form"
+    }
+  ]
+}
+{% endschema %}

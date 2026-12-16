@@ -1,0 +1,241 @@
+{%- comment -%}
+  Collection banner (top hero image), driven by collection metafields (namespace: custom) by default.
+  Enable "Override Metafields with Customizer Settings" in the section settings to drive it from the
+  theme editor instead, same pattern as sections/collection-border.liquid.
+
+  The collection_heading / collection_intro text block lives in its own section,
+  sections/collection-info-below.liquid, so it can be positioned independently on the page.
+{%- endcomment -%}
+
+{% assign banner_enabled = collection.metafields.custom.display_banner.value %}
+{% assign banner_full_width = collection.metafields.custom.banner_full_width.value %}
+{% assign banner_image = collection.metafields.custom.collection_banner.value %}
+{% assign banner_image_mobile = collection.metafields.custom.mobile_banner.value %}
+{% assign overlay_heading = collection.metafields.custom.banner_heading.value %}
+{% assign overlay_tagline = collection.metafields.custom.collection_tagline.value %}
+{% assign banner_alt = collection.metafields.custom.banner_alt.value %}
+
+{% comment %} banner_text is a rich text metafield, so it needs metafield_tag on the raw metafield (not .value) to render as HTML. {% endcomment %}
+{% assign overlay_text = blank %}
+{% assign banner_text_metafield = collection.metafields.custom.banner_text %}
+{% if banner_text_metafield %}
+  {% assign overlay_text = banner_text_metafield | metafield_tag %}
+{% endif %}
+
+{% if section.settings.override_metafields %}
+  {% assign banner_enabled = section.settings.banner_enabled %}
+  {% assign banner_full_width = section.settings.banner_full_width %}
+  {% assign banner_image = section.settings.banner_image %}
+  {% assign banner_image_mobile = section.settings.banner_image_mobile %}
+  {% assign overlay_heading = section.settings.overlay_heading %}
+  {% assign overlay_tagline = section.settings.overlay_tagline %}
+  {% assign overlay_text = section.settings.overlay_text | newline_to_br %}
+  {% assign banner_alt = blank %}
+{% endif %}
+
+{% comment %} Banners are background images, so the alt text goes on role="img" + aria-label. {% endcomment %}
+{% assign banner_alt_desktop = banner_alt | default: banner_image.alt | default: collection.title %}
+{% assign banner_alt_mobile = banner_alt | default: banner_image_mobile.alt | default: banner_alt_desktop %}
+
+{% assign has_overlay_content = false %}
+{% if overlay_heading != blank or overlay_tagline != blank or overlay_text != blank %}
+  {% assign has_overlay_content = true %}
+{% endif %}
+
+{% if banner_enabled and banner_image %}
+  <div class="CollectionBanner {% unless banner_full_width %}Container{% endunless %}">
+    {% if banner_image_mobile %}
+      <div class="CollectionBanner__Image CollectionBanner__Image--mobile Image--lazyLoad Image--fadeIn hidden-tablet-and-up"
+           role="img" aria-label="{{ banner_alt_mobile | escape }}"
+           data-optimumx="1.2"
+           style="--aspect-ratio: {{ banner_image_mobile.aspect_ratio }};"
+           data-bgset="{{ banner_image_mobile | img_url: 'x600' }} 600w, {{ banner_image_mobile | img_url: '750x' }} 750w, {{ banner_image_mobile | img_url: '1000x' }} 1000w">
+      </div>
+      <noscript>
+        <div class="CollectionBanner__Image CollectionBanner__Image--mobile hidden-tablet-and-up" style="background-image: url({{ banner_image_mobile | img_url: '750x' }})"></div>
+      </noscript>
+    {% endif %}
+
+    <div class="CollectionBanner__Image {% if banner_image_mobile %}hidden-phone{% endif %} Image--lazyLoad Image--fadeIn"
+         role="img" aria-label="{{ banner_alt_desktop | escape }}"
+         data-optimumx="1.2"
+         style="--aspect-ratio: {{ banner_image.aspect_ratio }};"
+         data-bgset="{{ banner_image | img_url: 'x600' }} 600w, {{ banner_image | img_url: '800x' }} 800w, {{ banner_image | img_url: '1200x' }} 1200w, {{ banner_image | img_url: '1600x' }} 1600w, {{ banner_image | img_url: '1920x' }} 1920w">
+    </div>
+    <noscript>
+      <div class="CollectionBanner__Image" style="background-image: url({{ banner_image | img_url: '1200x' }})"></div>
+    </noscript>
+
+    {% if has_overlay_content %}
+      <div class="CollectionBanner__Overlay"></div>
+      <div class="CollectionBanner__ContentWrapper">
+        <div class="Container CollectionBanner__Inner">
+          <div class="CollectionBanner__Content">
+            {% if overlay_heading != blank %}
+              <h2 class="CollectionBanner__Heading">{{ overlay_heading }}</h2>
+            {% endif %}
+            {% if overlay_tagline != blank %}
+              <p class="CollectionBanner__Tagline">{{ overlay_tagline }}</p>
+            {% endif %}
+            {% if overlay_text != blank %}
+              <div class="CollectionBanner__Text">{{ overlay_text }}</div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+  <style>
+    .CollectionBanner {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .CollectionBanner__Image {
+      background-size: cover;
+      background-position: center;
+      padding-bottom: calc(100% / var(--aspect-ratio, 3));
+    }
+
+    .CollectionBanner__Overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0) 85%);
+      pointer-events: none;
+    }
+
+    .CollectionBanner__ContentWrapper {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    .CollectionBanner__Inner {
+      width: 100%;
+      max-width: 1320px;
+    }
+
+    .CollectionBanner__Content {
+      max-width: 460px;
+      margin-left: 20px;
+      color: #fff;
+    }
+
+    .CollectionBanner__Heading {
+      margin: 0 0 12px;
+      font-size: 40px;
+      line-height: 1.1;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .CollectionBanner__Tagline {
+      margin: 0 0 16px;
+      padding-bottom: 12px;
+      border-bottom: 3px solid #fff;
+      display: inline-block;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .CollectionBanner__Text {
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    @media screen and (max-width: 749px) {
+      .CollectionBanner__Content {
+        max-width: none;
+      }
+
+      .CollectionBanner__Heading {
+        font-size: 26px;
+      }
+    }
+  </style>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Collection Banner",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Banner Image"
+    },
+    {
+      "type": "paragraph",
+      "content": "By default this section reads the display_banner, banner_full_width, collection_banner and mobile_banner metafields (namespace: custom). Turn on the override below to control it from this editor instead."
+    },
+    {
+      "type": "checkbox",
+      "id": "override_metafields",
+      "label": "Override Metafields with Customizer Settings",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "banner_enabled",
+      "label": "Enable Banner",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "banner_full_width",
+      "label": "Banner 100% Width",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_image",
+      "label": "Banner Image (Desktop)",
+      "info": "1600 x 500px .jpg recommended"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_image_mobile",
+      "label": "Banner Image (Mobile)",
+      "info": "750 x 750px .jpg recommended. If none is set, desktop image is used and cropped."
+    },
+    {
+      "type": "header",
+      "content": "Text Overlaid on Banner Image"
+    },
+    {
+      "type": "paragraph",
+      "content": "Driven by banner_heading, collection_tagline and banner_text metafields (namespace: custom)."
+    },
+    {
+      "type": "text",
+      "id": "overlay_heading",
+      "label": "Overlay heading"
+    },
+    {
+      "type": "text",
+      "id": "overlay_tagline",
+      "label": "Overlay tagline"
+    },
+    {
+      "type": "textarea",
+      "id": "overlay_text",
+      "label": "Overlay text"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Banner"
+    }
+  ]
+}
+{% endschema %}

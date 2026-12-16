@@ -1,0 +1,79 @@
+<h2>TOP 5 VOSB FREQUENTLY ASKED QUESTIONS</h2>
+
+
+<div id="faq-root" data-faqs='[
+  {% for block in section.blocks %}
+    {
+      "question": {{ block.settings.question | json }},
+      "answer": {{ block.settings.answer | strip_newlines | json | escape }}
+    }{% unless forloop.last %},{% endunless %}
+  {% endfor %}
+]'></div>
+<link rel="stylesheet" href="{{ 'vets_benefits.css' | asset_url }}">
+
+<style>
+#shopify-section-{{ section.id }}{
+    width: 35%;
+    margin: 0 auto;
+    height: 495px;
+    padding: 0 10px;
+}
+
+@media screen and (max-width: 1200px) {
+
+  #shopify-section-{{ section.id }}{
+    width: auto;
+    height: 600px;
+}
+
+    .Rte img {
+        max-width: 100%;
+    }
+
+    .vetWrap {
+    width: 100%;
+    }
+
+}
+
+
+  </style>
+
+{% schema %}
+{
+  "name": "Veterans Accordion",
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "Veterans Accordion",
+      "blocks": [
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Who is eligible for veteran benefits?",
+            "answer": "Veterans who served in the active military and meet specific service criteria."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

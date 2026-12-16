@@ -1,0 +1,140 @@
+<style>
+  @font-face {
+  font-family: Montserrat;
+  font-weight: 500;
+  font-style: normal;
+  font-display: fallback;
+  src: url("//shopcgx.com/cdn/fonts/montserrat/montserrat_n5.07ef3781d9c78c8b93c98419da7ad4fbeebb6635.woff2") format("woff2"),
+       url("//shopcgx.com/cdn/fonts/montserrat/montserrat_n5.adf9b4bd8b0e4f55a0b203cdd84512667e0d5e4d.woff") format("woff");
+}
+
+  @font-face {
+  font-family: Montserrat;
+  font-weight: 400;
+  font-style: normal;
+  font-display: fallback;
+  src: url("//shopcgx.com/cdn/fonts/montserrat/montserrat_n4.81949fa0ac9fd2021e16436151e8eaa539321637.woff2") format("woff2"),
+       url("//shopcgx.com/cdn/fonts/montserrat/montserrat_n4.a6c632ca7b62da89c3594789ba828388aac693fe.woff") format("woff");
+}
+
+
+  @font-face {
+  font-family: Montserrat;
+  font-weight: 700;
+  font-style: normal;
+  font-display: fallback;
+  src: url("//shopcgx.com/cdn/fonts/montserrat/montserrat_n7.3c434e22befd5c18a6b4afadb1e3d77c128c7939.woff2") format("woff2"),
+       url("//shopcgx.com/cdn/fonts/montserrat/montserrat_n7.5d9fa6e2cae713c8fb539a9876489d86207fe957.woff") format("woff");
+}
+
+  @font-face {
+  font-family: Montserrat;
+  font-weight: 400;
+  font-style: italic;
+  font-display: fallback;
+  src: url("//shopcgx.com/cdn/fonts/montserrat/montserrat_i4.5a4ea298b4789e064f62a29aafc18d41f09ae59b.woff2") format("woff2"),
+       url("//shopcgx.com/cdn/fonts/montserrat/montserrat_i4.072b5869c5e0ed5b9d2021e4c2af132e16681ad2.woff") format("woff");
+}
+
+  @font-face {
+  font-family: Montserrat;
+  font-weight: 700;
+  font-style: italic;
+  font-display: fallback;
+  src: url("//shopcgx.com/cdn/fonts/montserrat/montserrat_i7.a0d4a463df4f146567d871890ffb3c80408e7732.woff2") format("woff2"),
+       url("//shopcgx.com/cdn/fonts/montserrat/montserrat_i7.f6ec9f2a0681acc6f8152c40921d2a4d2e1a2c78.woff") format("woff");
+}
+
+
+  :root {
+    --heading-font-family : Montserrat, sans-serif;
+    --heading-font-weight : 500;
+    --heading-font-style  : normal;
+
+    --text-font-family : Montserrat, sans-serif;
+    --text-font-weight : 400;
+    --text-font-style  : normal;
+
+    --base-text-font-size   : 13px;
+    --default-text-font-size: 14px;--background          : #ffffff;
+    --background-rgb      : 255, 255, 255;
+    --light-background    : #ffffff;
+    --light-background-rgb: 255, 255, 255;
+    --heading-color       : #1c1b1b;
+    --text-color          : #1c1b1b;
+    --text-color-rgb      : 28, 27, 27;
+    --text-color-light    : #6a6a6a;
+    --text-color-light-rgb: 106, 106, 106;
+    --link-color          : #6a6a6a;
+    --link-color-rgb      : 106, 106, 106;
+    --border-color        : #dddddd;
+    --border-color-rgb    : 221, 221, 221;
+
+    --button-background    : #0079ae;
+    --button-background-rgb: 0, 121, 174;
+    --button-text-color    : #ffffff;
+
+    --header-background       : #ffffff;
+    --header-heading-color    : #0078ad;
+    --header-light-text-color : #6a6a6a;
+    --header-border-color     : #d9ebf3;
+
+    --footer-background    : #ffffff;
+    --footer-text-color    : #6a6a6a;
+    --footer-heading-color : #1c1b1b;
+    --footer-border-color  : #e9e9e9;
+
+    --navigation-background      : #1c1b1b;
+    --navigation-background-rgb  : 28, 27, 27;
+    --navigation-text-color      : #ffffff;
+    --navigation-text-color-light: rgba(255, 255, 255, 0.5);
+    --navigation-border-color    : rgba(255, 255, 255, 0.25);
+
+    --newsletter-popup-background     : #1c1b1b;
+    --newsletter-popup-text-color     : #ffffff;
+    --newsletter-popup-text-color-rgb : 255, 255, 255;
+
+    --secondary-elements-background       : #1c1b1b;
+    --secondary-elements-background-rgb   : 28, 27, 27;
+    --secondary-elements-text-color       : #ffffff;
+    --secondary-elements-text-color-light : rgba(255, 255, 255, 0.5);
+    --secondary-elements-border-color     : rgba(255, 255, 255, 0.25);
+
+    --product-sale-price-color    : #e42721;
+    --product-sale-price-color-rgb: 228, 39, 33;
+    --product-star-rating: #f6a429;
+
+    /* Shopify related variables */
+    --payment-terms-background-color: #ffffff;
+
+    /* Products */
+
+    --horizontal-spacing-four-products-per-row: 40px;
+        --horizontal-spacing-two-products-per-row : 40px;
+
+    --vertical-spacing-four-products-per-row: 60px;
+        --vertical-spacing-two-products-per-row : 75px;
+
+    /* Animation */
+    --drawer-transition-timing: cubic-bezier(0.645, 0.045, 0.355, 1);
+    --header-base-height: 80px; /* We set a default for browsers that do not support CSS variables */
+
+    /* Cursors */
+    --cursor-zoom-in-svg    : url(//shopcgx.com/cdn/shop/t/554/assets/cursor-zoom-in.svg?v=164860166348435769051774363027);
+    --cursor-zoom-in-2x-svg : url(//shopcgx.com/cdn/shop/t/554/assets/cursor-zoom-in-2x.svg?v=153478107559136418301774363026);
+  }
+</style>
+
+<script>
+  // IE11 does not have support for CSS variables, so we have to polyfill them
+  if (!(((window || {}).CSS || {}).supports && window.CSS.supports('(--a: 0)'))) {
+    const script = document.createElement('script');
+    script.type = 'text/javascript';
+    script.src = 'https://cdn.jsdelivr.net/npm/css-vars-ponyfill@2';
+    script.onload = function() {
+      cssVars({});
+    };
+
+    document.getElementsByTagName('head')[0].appendChild(script);
+  }
+</script>

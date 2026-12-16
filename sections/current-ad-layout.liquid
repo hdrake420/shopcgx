@@ -1,0 +1,413 @@
+<div class="Container" id="top">
+  <header class="PageHeader">
+    <div class="SectionHeader SectionHeader--center">
+      {% if section.settings.show_title %}
+        <h1 class="SectionHeader__Heading Heading u-h1">{{ page.title }}</h1>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="ad-wrapper{% if section.settings.center_single_button %} has-centered-button{% endif %}">
+    
+    {% comment %} --- AD 1 --- {% endcomment %}
+    {% if section.settings.image_1 != blank %}
+      <div class="ad-item">
+        <div class="ad-image-container{% if section.settings.popup_link_1 != blank %} has-popup{% endif %}" {% if section.settings.popup_link_1 != blank %}onclick="openAdModal('{{ section.settings.popup_link_1 }}')"{% endif %}>
+          <img src="{{ section.settings.image_1 | image_url: width: 800 }}" alt="{{ section.settings.image_alt_1 | default: section.settings.image_1.alt | default: 'Ad 1' | escape }}" class="ad-image">
+        </div>
+        
+        {% unless section.settings.center_single_button %}
+          {% if section.settings.button_text_1 != blank and section.settings.button_link_1 != blank %}
+            <div class="ad-button-container">
+              <a href="{{ section.settings.button_link_1 }}" class="ad-btn">{{ section.settings.button_text_1 }}</a>
+            </div>
+          {% endif %}
+        {% endunless %}
+      </div>
+    {% endif %}
+
+    {% comment %} --- AD 2 --- {% endcomment %}
+    {% if section.settings.image_2 != blank %}
+      <div class="ad-item">
+        <div class="ad-image-container{% if section.settings.popup_link_2 != blank %} has-popup{% endif %}" {% if section.settings.popup_link_2 != blank %}onclick="openAdModal('{{ section.settings.popup_link_2 }}')"{% endif %}>
+          <img src="{{ section.settings.image_2 | image_url: width: 800 }}" alt="{{ section.settings.image_alt_2 | default: section.settings.image_2.alt | default: 'Ad 2' | escape }}" class="ad-image">
+        </div>
+        
+        {% if section.settings.button_text_2 != blank and section.settings.button_link_2 != blank %}
+          <div class="ad-button-container">
+            <a href="{{ section.settings.button_link_2 }}" class="ad-btn2">{{ section.settings.button_text_2 }}</a>
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% comment %} --- AD 3 --- {% endcomment %}
+    {% if section.settings.image_3 != blank %}
+      <div class="ad-item">
+        <div class="ad-image-container{% if section.settings.popup_link_3 != blank %} has-popup{% endif %}" {% if section.settings.popup_link_3 != blank %}onclick="openAdModal('{{ section.settings.popup_link_3 }}')"{% endif %}>
+          <img src="{{ section.settings.image_3 | image_url: width: 800 }}" alt="{{ section.settings.image_alt_3 | default: section.settings.image_3.alt | default: 'Ad 3' | escape }}" class="ad-image">
+        </div>
+        
+        {% if section.settings.button_text_3 != blank and section.settings.button_link_3 != blank %}
+          <div class="ad-button-container">
+            <a href="{{ section.settings.button_link_3 }}" class="ad-btn3">{{ section.settings.button_text_3 }}</a>
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+  </div>
+
+  {% comment %} --- CENTERED SINGLE BUTTON (COPY OF BUTTON 1) --- {% endcomment %}
+  {% if section.settings.center_single_button and section.settings.button_text_1 != blank and section.settings.button_link_1 != blank %}
+    <div class="ad-centered-button-container">
+      <a href="{{ section.settings.button_link_1 }}" class="ad-btn">{{ section.settings.button_text_1 }}</a>
+    </div>
+  {% endif %}
+</div>
+
+{% comment %} --- POPUP MODAL HTML --- {% endcomment %}
+<div id="adModal" class="ad-modal">
+  <div class="ad-modal-content">
+    <span class="ad-modal-close" onclick="closeAdModal()">&times;</span>
+    <div class="ad-modal-iframe-wrapper">
+      <iframe id="adIframe" src="" seamless="seamless" scrolling="auto" frameborder="0" allowtransparency="true" allowfullscreen="true"></iframe>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Desktop Layout: Up to 3 ads side-by-side in a single row */
+  .ad-wrapper {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px;
+    margin: 40px auto;
+    max-width: 1200px;
+    padding: 0 20px;
+  }
+  .ad-wrapper.has-centered-button {
+    margin-bottom: 30px;
+  }
+  .ad-item {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 450px;
+    text-align: center;
+  }
+  .ad-image-container {
+    transition: transform 0.3s ease;
+  }
+  .ad-image-container.has-popup {
+    cursor: pointer;
+  }
+  .ad-image-container:hover {
+    transform: scale(1.02);
+  }
+  .ad-image {
+    width: 100%;
+    max-height: 850px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    border-radius: 4px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  .ad-button-container {
+    margin-top: 25px;
+  }
+  .ad-centered-button-container {
+    text-align: center;
+    margin: 0 auto 40px;
+    padding: 0 20px;
+  }
+  .ad-btn, .ad-btn2, .ad-btn3 {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: {{ section.settings.button_text_bg }};
+    color: {{ section.settings.button_text_color }} !important;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 14px;
+    border-radius: {{ section.settings.button_radius }}px;
+    transition: background-color 0.3s;
+    font-weight: 700;
+  }
+  .ad-btn2 {
+    background-color: {{ section.settings.button_text_bg2 }};
+    color: {{ section.settings.button_text_color2 }} !important;
+  }
+  .ad-btn3 {
+    background-color: {{ section.settings.button_text_bg3 }};
+    color: {{ section.settings.button_text_color3 }} !important;
+  }
+  .ad-btn:hover, .ad-btn2:hover, .ad-btn3:hover {
+    background-color: #333;
+    color: #fff !important;
+  }
+  
+  /* Modal Styles */
+  .ad-modal {
+    display: none; 
+    position: fixed; 
+    z-index: 99999; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0,0,0,0.85);
+    backdrop-filter: blur(4px);
+  }
+  .ad-modal-content {
+    position: relative;
+    background-color: #fff;
+    margin: 5vh auto;
+    padding: 0;
+    width: 90%;
+    max-width: 1000px;
+    height: 85vh;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .ad-modal-close {
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    color: #333;
+    font-size: 35px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 10;
+    line-height: 1;
+    background: #fff;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  }
+  .ad-modal-close:hover {
+    color: #000;
+  }
+  .ad-modal-iframe-wrapper {
+    width: 100%;
+    height: 100%;
+    padding-top: 40px;
+    background: #fff;
+  }
+  #adIframe {
+    width: 100%;
+    height: 100%;
+  }
+  
+  /* Mobile Responsiveness: Single column */
+  @media screen and (max-width: 768px) {
+    .ad-wrapper {
+      flex-direction: column;
+      align-items: center;
+      gap: 35px;
+    }
+    .ad-item {
+      flex: none;
+      width: 100%;
+      max-width: 500px;
+    }
+  }
+</style>
+
+<script>
+  function openAdModal(url) {
+    if (!url) return;
+    var modal = document.getElementById("adModal");
+    var iframe = document.getElementById("adIframe");
+    iframe.src = url;
+    modal.style.display = "block";
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeAdModal() {
+    var modal = document.getElementById("adModal");
+    var iframe = document.getElementById("adIframe");
+    modal.style.display = "none";
+    iframe.src = "";
+    document.body.style.overflow = "auto";
+  }
+
+  window.onclick = function(event) {
+    var modal = document.getElementById("adModal");
+    if (event.target == modal) {
+      closeAdModal();
+    }
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Current Ads Layout",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_title",
+      "label": "Show Page Title",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "center_single_button",
+      "label": "Center Ad 1 Button Below All Ads",
+      "info": "Hides the button under Ad 1 and displays a centered copy of it beneath all three images.",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Ad 1 Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Ad 1 Image"
+    },
+    {
+      "type": "text",
+      "id": "image_alt_1",
+      "label": "Ad 1 Alt Text",
+      "info": "Leave blank to use the image's built-in alt text."
+    },
+    {
+      "type": "url",
+      "id": "popup_link_1",
+      "label": "Ad 1 Popup Link",
+      "info": "The URL or Flipbook link that opens in the popup when the image is clicked."
+    },
+    {
+      "type": "text",
+      "id": "button_text_1",
+      "label": "Ad 1 Button Text",
+      "info": "Leave blank to hide the button."
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button 1 Text Color",
+      "default": "#FFF"
+    },
+    {
+      "type": "color",
+      "id": "button_text_bg",
+      "label": "Button 1 Background Color",
+      "default": "#FF0000"
+    },
+    {
+      "type": "url",
+      "id": "button_link_1",
+      "label": "Ad 1 Button Link (Collection/Page)"
+    },
+    {
+      "type": "header",
+      "content": "Ad 2 Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Ad 2 Image"
+    },
+    {
+      "type": "text",
+      "id": "image_alt_2",
+      "label": "Ad 2 Alt Text",
+      "info": "Leave blank to use the image's built-in alt text."
+    },
+    {
+      "type": "url",
+      "id": "popup_link_2",
+      "label": "Ad 2 Popup Link",
+      "info": "The URL or Flipbook link that opens in the popup when the image is clicked."
+    },
+    {
+      "type": "text",
+      "id": "button_text_2",
+      "label": "Ad 2 Button Text",
+      "info": "Leave blank to hide the button."
+    },
+    {
+      "type": "color",
+      "id": "button_text_color2",
+      "label": "Button 2 Text Color",
+      "default": "#FFF"
+    },
+    {
+      "type": "color",
+      "id": "button_text_bg2",
+      "label": "Button 2 Background Color",
+      "default": "#FF0000"
+    },
+    {
+      "type": "url",
+      "id": "button_link_2",
+      "label": "Ad 2 Button Link (Collection/Page)"
+    },
+    {
+      "type": "header",
+      "content": "Ad 3 Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Ad 3 Image"
+    },
+    {
+      "type": "text",
+      "id": "image_alt_3",
+      "label": "Ad 3 Alt Text",
+      "info": "Leave blank to use the image's built-in alt text."
+    },
+    {
+      "type": "url",
+      "id": "popup_link_3",
+      "label": "Ad 3 Popup Link",
+      "info": "The URL or Flipbook link that opens in the popup when the image is clicked."
+    },
+    {
+      "type": "text",
+      "id": "button_text_3",
+      "label": "Ad 3 Button Text",
+      "info": "Leave blank to hide the button."
+    },
+    {
+      "type": "color",
+      "id": "button_text_color3",
+      "label": "Button 3 Text Color",
+      "default": "#FFF"
+    },
+    {
+      "type": "color",
+      "id": "button_text_bg3",
+      "label": "Button 3 Background Color",
+      "default": "#FF0000"
+    },
+    {
+      "type": "url",
+      "id": "button_link_3",
+      "label": "Ad 3 Button Link (Collection/Page)"
+    },
+    {
+      "type": "range",
+      "id": "button_radius",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "This controls all button edge corners",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Current Ads Layout"
+    }
+  ]
+}
+{% endschema %}

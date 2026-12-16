@@ -1,0 +1,25 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "cgx_map_pjyFrF": {
+      "type": "cgx-map",
+      "settings": {
+        "map_address": "{{ metaobject.street_address_line_1.value }} {{ metaobject.street_address_line_2.value }} {{ metaobject.city.value }} {{ metaobject.state.value }} {{ metaobject.zip_code.value }}",
+        "api_key": "AIzaSyAdV3azBYoGZRnDtkpjY_5rIbYw-OV5K_c",
+        "zoom": 14,
+        "map_style": "standard"
+      }
+    }
+  },
+  "order": [
+    "cgx_map_pjyFrF"
+  ]
+}

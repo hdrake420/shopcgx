@@ -1,0 +1,156 @@
+<div class="page-width">
+  <div class="link-builder-container">
+    <header class="section-header">
+      <h1 class="section-header__title">Marketing Link Generator</h1>
+      <p>Fill in the fields below to create a perfectly formatted URL for emails or social media.</p>
+    </header>
+
+    <div class="builder-card">
+      <div class="input-group">
+        <label for="baseUrl">Step 1: Destination URL</label>
+        <input type="text" id="baseUrl" placeholder="https://shopcgx.com/a/search/sale" oninput="generateLink()">
+        <small>Paste the link to the collection or search page here.</small>
+      </div>
+
+      <div class="input-group">
+        <label for="filter">Step 2: Brand Filter (Optional)</label>
+        <input type="text" id="filter" placeholder="Filter Name" oninput="generateLink()">
+      </div>
+
+      <hr class="builder-divider">
+
+      <div class="utm-grid">
+        <div class="input-group">
+          <label for="utm_source">UTM Source</label>
+          <input type="text" id="utm_source" placeholder="constantcontact" oninput="generateLink()">
+        </div>
+        <div class="input-group">
+          <label for="utm_medium">UTM Medium</label>
+          <input type="text" id="utm_medium" placeholder="email" oninput="generateLink()">
+        </div>
+        <div class="input-group">
+          <label for="utm_campaign">UTM Campaign</label>
+          <input type="text" id="utm_campaign" placeholder="Campaign Name" oninput="generateLink()">
+        </div>
+        <div class="input-group">
+          <label for="utm_content">UTM Content</label>
+          <input type="text" id="utm_content" placeholder="Optional" oninput="generateLink()">
+        </div>
+      </div>
+
+<div class="result-box">
+  <label>Generated Link:</label>
+  <div id="finalLink" class="link-display">Enter a URL above...</div>
+  
+  <div style="display: flex; gap: 10px;">
+    <button type="button" class="btn btn--primary" id="copyBtn" onclick="copyToClipboard()" >Copy to Clipboard</button>
+    <button type="button" class="btn btn--secondary" onclick="clearForm()" style="">Clear</button>
+  </div>
+</div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .link-builder-container { max-width: 800px; margin: 40px auto; padding: 20px; }
+  .builder-card { background: #fff; border: 1px solid #dfe3e8; border-radius: 8px; padding: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+  .input-group { margin-bottom: 20px; }
+  .input-group label { display: block; font-weight: bold; margin-bottom: 8px; font-size: 1.4rem; }
+  .input-group input { width: 100%; padding: 12px; border: 1px solid #c9cccf; border-radius: 4px; }
+  .utm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .builder-divider { margin: 30px 0; border: 0; border-top: 1px solid #e1e3e5; }
+  .result-box { background: #f4f6f8; padding: 20px; border-radius: 4px; margin-top: 20px; border: 1px solid #008060; }
+  .link-display { 
+    background: white; 
+    padding: 15px; 
+    border: 1px solid #c9cccf; 
+    border-radius: 4px; 
+    margin: 10px 0; 
+    word-break: break-all; 
+    font-family: monospace; 
+    min-height: 20px;
+    color: #202223;
+  }
+  .btn--primary {     margin-top: 10px;
+    cursor: pointer;
+    padding: 10px;
+    background: #0079ae;
+    color: #fff;
+    font-weight: 700; }
+.btn--secondary{
+ border: #0079ae thin solid;
+    width: 20%;
+    padding: 0;
+    margin: 0;
+    height: 46px;
+    margin-top: 10px;
+}
+   
+</style>
+
+<script>
+  function generateLink() {
+    let base = document.getElementById('baseUrl').value.trim();
+    const linkDisplay = document.getElementById('finalLink');
+    
+    if (!base) {
+      linkDisplay.innerText = "Enter a URL above...";
+      return;
+    }
+
+    try {
+      if (!base.startsWith('http')) base = 'https://' + base;
+      
+      // AUTO-CORRECT: Convert /collections/ to /a/search/ if a filter is present
+      let filter = document.getElementById('filter').value.trim();
+      if (filter && base.includes('/collections/')) {
+          base = base.replace('/collections/', '/a/search/');
+      }
+
+      let urlObj = new URL(base);
+      
+      // Handle the Filter (Brand) 
+      if (filter) {
+          // Replace literal plus signs with spaces first to prevent double-encoding
+          filter = filter.replace(/\+/g, ' '); 
+          urlObj.searchParams.set('filter_brand', filter);
+      }
+
+      // Handle UTMs
+      const params = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+      params.forEach(param => {
+        const val = document.getElementById(param).value.trim();
+        if (val) urlObj.searchParams.set(param, val);
+      });
+
+      // Format: ensure spaces become '+' for Shopify's search engine
+      let finalString = urlObj.toString().replace(/%20/g, '+');
+      
+      linkDisplay.innerText = finalString;
+    } catch (e) {
+      linkDisplay.innerText = "Invalid URL format.";
+    }
+  }
+
+  function clearForm() {
+    document.getElementById('baseUrl').value = '';
+    document.getElementById('filter').value = '';
+    document.getElementById('utm_source').value = '';
+    document.getElementById('utm_medium').value = '';
+    document.getElementById('utm_campaign').value = '';
+    document.getElementById('utm_content').value = '';
+    document.getElementById('finalLink').innerText = "Enter a URL above...";
+  }
+
+  function copyToClipboard() {
+    const text = document.getElementById('finalLink').innerText;
+    if(text.includes("...")) return;
+    
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById('copyBtn');
+      const oldText = btn.innerText;
+      btn.innerText = "✓ Copied!";
+      setTimeout(() => { btn.innerText = oldText; }, 2000);
+    });
+  }
+</script>

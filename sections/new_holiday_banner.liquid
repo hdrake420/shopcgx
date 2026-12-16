@@ -1,0 +1,120 @@
+<section class="Section Section--spacingNormal" data-section-id="{{ section.id }}">
+  <div class="Container">
+    <header class="PageHeader">
+      <div class="SectionHeader SectionHeader--center">
+        <h1 class="SectionHeader__Heading Heading u-h1">{{ page.title }}</h1>
+        {%- if page.content != blank -%}
+          <div class="SectionHeader__Description Rte">
+            {{ page.content }}
+          </div>
+        {%- endif -%}
+      </div>
+    </header>
+
+    <div class="HolidayBanners">
+      <div class="iconRow">
+        <a href="/collections/holiday-gift-guide-for-him">
+          <img src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/225x225_For_Him_100526.jpg?v=1790708323" alt="Gift Guide For Him" loading="lazy" width="225" height="225">
+        </a>
+        <a href="/collections/holiday-gift-guide-for-her">
+          <img src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/225x225_For_Her_100526_7193f0c6-5b07-4a9e-9d92-78a09368c33e.jpg?v=1790708323" alt="Gift Guide For Her" loading="lazy" width="225" height="225">
+        </a>
+        <a href="/collections/holiday-gift-guide-for-kids">
+          <img src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/225x225_For_Kids_100526.jpg?v=1790708323" alt="Gift Guide For Kids" loading="lazy" width="225" height="225">
+        </a>
+        <a href="/collections/holiday-gift-guide-for-pets">
+          <img src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/225x225_For_Pets_100526.jpg?v=1790708323" alt="Gift Guide For Pets" loading="lazy" width="225" height="225">
+        </a>
+           <a href="/collections/holiday-gift-guide-for-home">
+          <img src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/225x225_For_Home_100526.jpg?v=1790708323" alt="Gift Guide For Home" loading="lazy" width="225" height="225">
+        </a>
+      </div>
+
+      <div class="iconRow">
+     
+        <a href="/collections/holiday-gift-guide-for-techies">
+          <img src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/225x225_For_Techies_100526.jpg?v=1790708323" alt="Gift Guide For Techies" loading="lazy" width="225" height="225">
+        </a>
+        <a href="/collections/holiday-gift-guide-for-your-coastie">
+          <img src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/225x225_For_your_Coastie_100526.jpg?v=1790708323" alt="Gift Guide For Your Coastie" loading="lazy" width="225" height="225">
+        </a>
+        <a href="/collections/holiday-gift-guide-stocking-stuffers">
+          <img src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/225x225_Stocking_Stuffers_100526.jpg?v=1790708323" alt="Gift Guide Stocking Stuffers" loading="lazy" width="225" height="225">
+        </a>
+
+
+           <a href="/collections/for-the-love-of-gifts-under-25">
+          <img src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/225x225_Gifts_under_25_100526.jpg?v=1790708323" alt="Gift Guide For Techies" loading="lazy" width="225" height="225">
+        </a>
+        <a href="/collections/for-the-love-of-gifts-under-50">
+          <img src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/225x225_Gifts_under_50_100526.jpg?v=1790708323" alt="Gift Guide For Your Coastie" loading="lazy" width="225" height="225">
+        </a>
+        <a href="/collections/for-the-love-of-gifts-under-100">
+          <img src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/225x225_Gifts_under_100_100526.jpg?v=1790708323" alt="Gift Guide Stocking Stuffers" loading="lazy" width="225" height="225">
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.HolidayBanners {
+  margin: 30px auto;
+  max-width: 1600px;
+}
+
+.iconRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 0;
+}
+
+.iconRow a {
+  display: inline-block;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.iconRow a:hover {
+  transform: translateY(-3px);
+  opacity: 0.9;
+}
+
+.iconRow img {
+  width: 225px;
+  height: 225px;
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-width: 991px) {
+  .iconRow {
+    gap: 16px;
+  }
+  .iconRow img {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .iconRow {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .iconRow img {
+    width: 100%;
+    height: auto;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Holiday Banner Page",
+  "settings": []
+}
+{% endschema %}

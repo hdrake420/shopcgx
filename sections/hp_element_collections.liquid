@@ -1,0 +1,552 @@
+{{ 'hp_nord_elements.css' | asset_url | stylesheet_tag }}
+ 
+<section id="section-{{ section.id }}" class="nord-promo-section nord-carousel-bg w-full px-4">
+  <div class="nord-grid-container w-full" style="--desktop-cols: {{ section.blocks.size }};">
+    {% for block in section.blocks %}
+       {% assign main_width = block.settings.main_img_size | default: '600' | plus: 0 %}
+      {% if block.type == 'promo_card' %}
+        
+        {%- comment -%} BLOCK-LEVEL BACKGROUND OVERRIDE {%- endcomment -%}
+        {% if block.settings.bg_replace and block.settings.main_image_replacement != blank %}
+          <style>
+            #block-{{ block.id }} .nord-card-inner {
+              background: url('{{ block.settings.main_image_replacement | image_url: width: 600 }}') center / cover no-repeat !important;
+            }
+          </style>
+        {% endif %}
+
+        {%- comment -%} ROOT FLEX WRAPPER {%- endcomment -%}
+        {% if block.settings.link != blank %}
+          <a href="{{ block.settings.link }}" id="block-{{ block.id }}" class="group relative overflow-hidden nord-background nord-style-wrapper flex flex-col h-full block cursor-pointer" style="text-decoration: none;" {{ block.shopify_attributes }}>
+        {% else %}
+          <div id="block-{{ block.id }}" class="group relative overflow-hidden nord-background nord-style-wrapper flex flex-col h-full" {{ block.shopify_attributes }}>
+        {% endif %}
+          
+          {%- comment -%} TOP SECTION: IMAGE & OVERLAYS {%- endcomment -%}
+          <div class="nord-card nord-card-inner relative w-full {% if block.settings.enable_bottom_content %}flex-grow{% else %}h-full{% endif %}">
+            
+            {%- comment -%} MAIN PRODUCT IMAGE ELEMENT BLOCK {%- endcomment -%}
+            {% if block.settings.main_image != blank or block.settings.selected_product != blank %}
+              <div class="nord-img-align-wrapper" style="z-index: 1; --img-row: 1; --img-col-start: 1; --img-col-span: 6;">
+                <div class="nord-img-box w-full flex {% if block.settings.main_img_align == 'left' %}nord-align-left{% elsif block.settings.main_img_align == 'right' %}nord-align-right{% else %}nord-align-center{% endif %} items-center" style=" padding: 2px;">
+
+          {%- comment -%} UNIFIED ALT TEXT LOGIC {%- endcomment -%}
+          {%- if block.settings.main_img_alt != blank -%}
+            {%- assign img_alt = block.settings.main_img_alt | escape -%}
+          {%- elsif block.settings.selected_product != blank -%}
+            {%- assign img_alt = block.settings.selected_product.title | split: '-' | first | strip | escape -%}
+          {%- elsif block.settings.main_image != blank -%}
+            {%- assign img_alt = block.settings.main_image.alt | escape -%}
+          {%- else -%}
+            {%- assign img_alt = "" -%}
+          {%- endif -%}
+  
+ {%- comment -%} CLIPPING MASK WRAPPER {%- endcomment -%}
+      <div style="border-radius: {{ section.settings.all_border_radius_Btn | default: '0' }}px {{ section.settings.all_border_radius_Btn | default: '0' }}px 0 0; overflow: hidden; position: relative; width: 100%; transform: translateZ(0); -webkit-mask-image: -webkit-radial-gradient(white, black);">
+            
+            {%- comment -%} DYNAMIC IMAGE OVERRIDE {%- endcomment -%}
+            {% if block.settings.main_image != blank %}
+              
+              {% if block.settings.link == blank %}
+                <a href="{{ block.settings.main_image_link | default: '#' }}" class="block w-full">
+              {% endif %}
+              
+              <img 
+                src="{{ block.settings.main_image | image_url: width: main_width }}" 
+                alt="{{ img_alt }}"
+                class="max-w-full h-auto object-contain nord-zoom-target block"
+                style="width: 100%; display: block;"
+              >
+              
+              {% if block.settings.link == blank %}
+                </a>
+              {% endif %}
+
+            {% elsif block.settings.selected_product != blank and block.settings.selected_product.featured_image != blank %}
+            
+              {% if block.settings.link == blank %}
+                <a href="{{ block.settings.main_image_link | default: '#' }}" class="block w-full">
+              {% endif %}
+              
+              <img 
+                src="{{ block.settings.selected_product.featured_image | image_url: width: main_width }}" 
+                alt="{{ img_alt }}"
+                class="max-w-full h-auto object-contain nord-zoom-target block"
+                style="width: 100%; display: block;"
+              >
+              
+              {% if block.settings.link == blank %}
+                </a>
+              {% endif %}
+
+            {% else %}
+              {{ 'product-1' | placeholder_svg_tag: 'w-full h-auto object-cover bg-gray-200 nord-zoom-target block' }}
+            {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endif %}
+          </div> {%- comment -%} CLOSE TOP SECTION {%- endcomment -%}
+
+          {%- comment -%} BOTTOM SECTION: NEW TEXT BLOCK (BELOW IMAGE) {%- endcomment -%}
+          {% if block.settings.enable_bottom_content %}
+            <div class="nord-bottom-block bg-white w-full relative z-10 shrink-0 border-t border-gray-100" style=" {% if block.settings.transparent_bg == true %}background-color: transparent {% else %}background-color: {{ block.settings.bottom_bg_color | default: '#ffffff' }}; {% endif %}padding:10px 0; border-radius: 0 0 {{ section.settings.all_border_radius_Btn | default: 16 }}px {{ section.settings.all_border_radius_Btn | default: 16 }}px;margin: 0 2px 2px;">
+              <div class="p-4 md:p-6 text-left w-full">
+                
+                {% if block.settings.bottom_header != blank %}
+                  <h3 class="font-galyon text-[1.5rem] md:text-[2rem] font-bold leading-tight mb-2" style="color: {{ block.settings.bottom_text_color | default: '#1a1a1a' }};">
+                    {{ block.settings.bottom_header }}
+                  </h3>
+                {% endif %}
+                
+                {% if block.settings.bottom_text != blank %}
+                  <p class="font-sans text-sm md:text-base leading-snug mb-5" style="color: {{ block.settings.bottom_text_color | default: '#1a1a1a' }};">
+                    {{ block.settings.bottom_text }}
+                  </p>
+                {% endif %}
+                
+                <div class="flex flex-wrap items-center gap-4 md:gap-6 mt-4">
+                  {% if block.settings.bottom_button_label != blank %}
+                    <object><a href="{{ block.settings.bottom_button_link | default: '#' }}" class="inline-flex items-center justify-center px-6 py-3 font-bold text-sm font-sans cursor-pointer pointer-events-auto rounded nord-btn" style="background-color: {{ block.settings.bottom_btn_bg | default: '#1a1a1a' }}; color: {{ block.settings.bottom_btn_text | default: '#ffffff' }}!important; text-decoration: none;border-radius:{{ block.settings.bottom_btn_radius | default: '0' }}px ">
+                      {{ block.settings.bottom_button_label }}
+                    </a></object>
+                  {% endif %}
+                  
+                  {% if block.settings.bottom_link_label != blank %}
+                    <object><a href="{{ block.settings.bottom_link_url | default: '#' }}" class="inline-flex font-bold text-sm font-sans cursor-pointer underline pointer-events-auto" style="color: {{ block.settings.bottom_text_color | default: '#1a1a1a' }}; text-underline-offset: 4px; text-decoration-thickness: 2px;">
+                      {{ block.settings.bottom_link_label }}
+                    </a></object>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          {% endif %}
+
+        {%- comment -%} CLOSE ROOT FLEX WRAPPER {%- endcomment -%}
+        {% if block.settings.link != blank %}
+          </a>
+        {% else %}
+          </div>
+        {% endif %}
+
+      {% endif %}
+
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+  /* Dynamic Section Background */
+  #shopify-section-{{ section.id }} {
+    padding: 10px;
+    {% if section.settings.BG_type == 'image' and section.settings.BG_image != blank %}
+      background-image: url('{{ section.settings.BG_image | image_url: width: 2000 }}');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    {% elsif section.settings.BG_type == 'solid' %}
+      background-color: {{ section.settings.BG_solid }};
+    {% else %}
+      background: {{ section.settings.BG_gradient }};
+    {% endif %}
+  }
+
+  #shopify-section-{{ section.id }} .nord-promo-section .nord-card {
+  position: relative !important; 
+  overflow: hidden !important;   
+  aspect-ratio: 7 / 8.7; 
+  box-sizing: border-box;
+  width: 100% !important; 
+  max-width: 100% !important;
+margin: 0 auto {{ section.settings.under_img_gap| default: 10 }}px !important; 
+}
+
+  /* Dynamic Style Wrapper Background & Borders */
+  #section-{{ section.id }} .nord-style-wrapper {
+    border: {{ section.settings.all_border_thickness_btn | default: 2 }}px solid {{ section.settings.all_border_color | default: '#FF0000' }};
+    border-radius: {{ section.settings.all_border_radius_Btn | default: 16 }}px; 
+    
+    {% if section.settings.all_BG_type == 'image' and section.settings.all_BG_image != blank %}
+      background-image: url('{{ section.settings.all_BG_image | image_url: width: 800 }}');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+
+    {% endif %}
+  }
+
+  /* Dynamic Drop Shadows */
+
+  #section-{{ section.id }} .nord-price-text span {
+    font-size: {{ section.settings.sc1_reg_price_size | default: 16 }}px;
+    font-weight: {{ section.settings.sc1_reg_price_wt | default: 400 }};
+  }
+
+  #section-{{ section.id }} .text-lg span {
+    font-size: {{ section.settings.sc1_reg_price_size | default: 16 }}px;
+    font-weight: {{ section.settings.sc1_reg_price_wt | default: 400 }};
+  }
+
+  #section-{{ section.id }} .text-sm {
+    font-size: {{ section.settings.sc1_desc_size | default: 14 }}px;
+    font-weight: {{ section.settings.sc1_desc_wt | default: 400 }};
+  }
+
+  /* Block-Specific Dynamic Calculations */
+  {% for block in section.blocks %}
+    {% if block.type == 'promo_card' %}
+      #block-{{ block.id }} .nord-prcnt-off {
+        line-height: 1.4em;
+        font-size: calc({{ block.settings.discount_size | default: 48 }}px * 0.35) !important;
+        font-weight: 200;
+      }
+
+       #shopify-section-{{ section.id }} .nord-promo-section .nord-card {
+          
+       }
+
+    #block-{{ block.id }} .mb-2 {
+        font-weight:700;
+        display: block;
+        font-size: 2em;
+        margin-block-start: 1em;
+        margin-block-end: 1em;
+        margin-inline-start: 0px;
+        margin-inline-end: 0px;
+        unicode-bidi: isolate;
+        text-wrap: balance;
+        margin:0;
+    }
+
+    #block-{{ block.id }} .nord-btn {
+    all: unset;
+    -webkit-align-items: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    box-sizing: border-box;
+    cursor: pointer;
+    gap: 8px;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    position: relative;
+    touch-action: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    z-index: 0;
+    background: #191a1b;
+    border-color: #191a1b;
+    color: #ffffff;
+    line-height: 1.25rem;
+    min-width: calc(2.5 * ((2 * (8px + 2px)) + 1.25rem));
+    padding: 8px 16px;
+    -webkit-flex-direction: row;
+    -ms-flex-direction: row;
+    flex-direction: row;
+    font-size: 0.875rem;
+    font-weight: 700;
+    }
+
+      @media (max-width: 1200px) {
+        {% assign discount_reduction = block.settings.discount_size | default: 48 | divided_by: 3 %}
+        {% assign mobile_discount_base = block.settings.discount_size | default: 48 | minus: discount_reduction | round %}
+        
+        #block-{{ block.id }} .nord-discount-header-{{ block.id }} {
+          font-size: {{ mobile_discount_base }}px !important;
+        }
+
+        #block-{{ block.id }} .nord-prcnt-off {
+          font-size: calc({{ mobile_discount_base }}px * 0.45) !important;
+        }
+
+        #block-{{ block.id }} .nord-bg-color {
+          background-color: {{ block.settings.desc_BG_color | default: '#FFF' }};
+        }
+      }
+    {% endif %}
+  {% endfor %}
+
+  /* Mathematical Scaling Media Queries */
+  @media (max-width: 1370px) {
+    #section-{{ section.id }} .nord-hdr {
+      {% assign reduction_ipad = section.settings.sc1_price_size | default: 32 | divided_by: 4 %}
+      {% assign ipad_size = section.settings.sc1_price_size | default: 32 | minus: reduction_ipad %}
+      font-size: {{ ipad_size | round }}px;
+    }
+    
+    #section-{{ section.id }} .nord-price-text {
+      {% assign reduction = section.settings.sc1_price_size | default: 32 | divided_by: 3 %}
+      {% assign mobile_size = section.settings.sc1_price_size | default: 32 | minus: reduction %}
+      font-size: {{ mobile_size | round }}px;
+    }
+         #section-{{ section.id }} .mb-2{
+            font-size: 1.5em;
+        }
+
+    #section-{{ section.id }}  .nord-promo-section .nord-zoom-target {
+    width: 100% !important;
+  }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Promo Cards (Dynamic)",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "header",
+      "content": "All Sections"
+    },
+   
+    {
+      "type": "paragraph",
+      "content": "* Main Background Color *"
+    },
+    {
+      "type": "select",
+      "id": "BG_type",
+      "label": "Background Type",
+      "options": [
+        { "value": "image", "label": "Image" },
+        { "value": "solid", "label": "Solid" },
+        { "value": "gradient", "label": "Gradient" }
+      ],
+      "default": "solid"
+    },
+    {
+      "type": "image_picker",
+      "id": "BG_image",
+      "label": "Background Image",
+      "info": "Used if Background Type is set to 'Image'"
+    },
+    {
+      "type": "color",
+      "id": "BG_solid",
+      "label": "Solid BG Color",
+      "default": "#1e1e1e"
+    },
+    {
+      "type": "color_background",
+      "id": "BG_gradient",
+      "label": "Gradient Background",
+      "default": "linear-gradient(#1e1e1e, #121212)"
+    },
+    {
+      "type": "paragraph",
+      "content": "* Border Elements *"
+    },
+    {
+      "type": "range",
+      "id": "all_border_thickness_btn",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "label": "Border thickness",
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "all_border_radius_Btn",
+      "min": 0,
+      "max": 25,
+      "step": 1,
+      "unit": "px",
+      "label": "Card border radius",
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "all_border_color",
+      "label": "Border Line Color",
+      "default": "#FF0000"
+    },
+      { "type": "header", "content": "Under image gap" },
+      {
+          "type": "range",
+          "id": "under_img_gap",
+           "min": 0,
+          "max": 20,
+           "step": 1,
+           "unit": "px",
+          "label": "Gap Under main image",
+          "default": 10
+    },
+    {
+      "type": "header",
+      "content": "All Content (Global Styling)"
+    },
+    {
+      "type": "paragraph",
+      "content": "* Description Elements *"
+    },
+    {
+      "type": "range",
+      "id": "sc1_desc_size",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Description text size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "sc1_desc_wt",
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "label": "Description Weight",
+      "default": 400
+    }
+  ],
+  "blocks": [
+    {
+      "type": "promo_card",
+      "name": "Promo Card",
+      "settings": [
+        { "type": "header", "content": "Data Source & Link" },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Card Link",
+          "info": "If none is set, card will remain non-clickable."
+        },
+        {
+          "type": "product",
+          "id": "selected_product",
+          "label": "Select Product (Dynamic Data)",
+          "info": "Manual overrides below will take priority."
+        },
+        { "type": "header", "content": "Main Product Image" },
+        {
+          "type": "image_picker",
+          "id": "main_image",
+          "label": "Manual Image Override",
+          "info": "Leave blank to automatically use the selected product's featured image. Suggest dimensions( 1160X1450px)"
+        },
+        {
+          "type": "text",
+          "id": "main_img_size",
+          "label": "Main image size (px)",
+          "info": "Enter the render width in pixels (e.g., 1200).",
+          "default": "600"
+        },
+        {
+          "type": "text",
+          "id": "main_img_alt",
+          "label": "Main image alt tag",
+          "info": "Add alt tag for main image."
+        },
+        {
+          "type": "url",
+          "id": "main_image_link",
+          "label": "Main image Link"
+        },
+        { "type": "header", "content": "Background Replacement" },
+        {
+          "type": "checkbox",
+          "id": "bg_replace",
+          "label": "Replace main BG image",
+          "default": false
+        },
+        {
+          "type": "image_picker",
+          "id": "main_image_replacement",
+          "label": "Replace BG image",
+          "info": "Overrides background image for this card."
+        },
+        { "type": "header", "content": "Bottom Content Section" },
+        {
+          "type": "checkbox",
+          "id": "enable_bottom_content",
+          "label": "Enable Bottom Content Section",
+          "info": "Displays below the main card image to create a stacked layout.",
+          "default": true
+        },
+        {
+          "type": "color",
+          "id": "bottom_bg_color",
+          "label": "Bottom Section Background Color",
+          "default": "#1A1A1A"
+        },
+        {
+          "type": "text",
+          "id": "bottom_header",
+          "label": "Bottom Header Text", 
+           "default": "Header here"
+        },
+        {
+          "type": "textarea",
+          "id": "bottom_text",
+          "label": "Bottom Paragraph Text", 
+          "default": "Add more content here"
+        },
+        {
+          "type": "color",
+          "id": "bottom_text_color",
+          "label": "Text Color",
+          "default": "#FFF"
+        },
+        {
+          "type": "text",
+          "id": "bottom_button_label",
+          "label": "Button Label",
+          "default": "Shop Now"
+        },
+        {
+          "type": "url",
+          "id": "bottom_button_link",
+          "label": "Button Link"
+        },
+        {
+          "type": "color",
+          "id": "bottom_btn_bg",
+          "label": "Button Background Color",
+          "default": "#EC0909"
+        },
+           {
+          "type": "checkbox",
+          "id": "transparent_bg",
+          "label": "Make the background transparent",
+          "info": "turn off the background color",
+          "default": false
+        },
+        {
+          "type": "color",
+          "id": "bottom_btn_text",
+          "label": "Button Text Color",
+          "default": "#ffffff"
+        },
+         {
+          "type": "range",
+          "id": "bottom_btn_radius",
+           "min": 0,
+          "max": 20,
+           "step": 1,
+           "unit": "px",
+          "label": "Button Radius",
+          "default": 0
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "category": "_CGX Blocks",
+      "name": "4 HP elements",
+      "blocks": [
+        { "type": "promo_card" },
+        { "type": "promo_card" },
+        { "type": "promo_card" },
+        { "type": "promo_card" }
+      ]
+    }
+  ]
+}
+{% endschema %}

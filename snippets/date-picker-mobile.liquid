@@ -1,0 +1,53 @@
+<div class="phoneForm">
+  <div class="Form__Item">
+    <input
+      class="Form__Input"
+      id="{{ datePickerId }}-mobile"
+      type="text"
+      name="{{ datePickerName }}"
+      placeholder="YYYY-MM-DD"
+      maxlength="10"
+      oninput="formatDateInput(this)"
+    />
+    <label
+      id="{{ datePickerFor | append: 'Label-mobile' }}"
+      for="{{ datePickerId }}-mobile"
+      class="Form__FloatingLabel mobileLabel"
+    >
+      {{ datePickerLabel }}
+    </label>
+  </div>
+</div>
+
+<style>
+  .phoneForm2{
+    display:none;
+  }
+   .desktopForm{
+       display:block;
+    }
+
+   .mobileLabel{
+      opacity: 1;
+      top: -9px;
+      opacity: 1;
+      background: #FFF
+    }
+
+  @media screen and (max-width: 750px) {
+  .phoneForm{
+   display:block;
+  }
+
+    .mobileLabel{
+      opacity: 1;
+      top: -9px;
+      opacity: 1;
+      background: #FFF
+    }
+
+    .desktopForm{
+       display:none;
+    }
+  }
+</style>

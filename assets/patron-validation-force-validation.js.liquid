@@ -1,0 +1,7 @@
+{% assign validation_page = settings.patron_validation_page_url %}
+
+const validationPage = "{{ validation_page }}";
+const stringHelpers = window.CgxShopifyCompatibility.StringHelpers;
+if (!stringHelpers.endsWith(window.location.href, validationPage)) {
+    window.location.replace(validationPage);
+}

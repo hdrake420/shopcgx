@@ -1,0 +1,251 @@
+
+/* Utility class to apply anywhere */
+.font-galyon {
+  font-family: 'Galyon', sans-serif !important;
+}
+
+/* ==========================================================================
+   MOBILE BASE LAYOUT (Default State)
+   ========================================================================== */
+.nord-promo-section {
+  display: flex !important; 
+  justify-content: center !important; 
+  width: 100% !important; 
+  min-width: 100% !important; 
+  box-sizing: border-box !important; 
+  margin: 10px auto;
+}
+
+.nord-promo-section .nord-grid-container {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 20px !important;                 
+  width: 100% !important;
+  max-width: 680px !important;          
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+}
+
+.nord-promo-section .nord-bold-desc {
+  font-weight: 700 !important;
+}
+
+.nord-promo-section .nord-caps-desc {
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   HARDWARE-ACCELERATED HOVER ANIMATION ENGINE
+   ========================================================================== */
+.nord-promo-section .nord-zoom-target {
+  transform: scale(1);
+  will-change: transform;
+  transition: transform 1000ms cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+  max-height: 100%;
+}
+
+.nord-promo-section .nord-card:hover .nord-zoom-target {
+  transform: scale(1.06) !important;
+}
+
+/* ==========================================================================
+   DESKTOP MEDIA QUERY OVERRIDE (Triggers at 768px Width and Above)
+   ========================================================================== */
+@media (min-width: 768px) {
+  .nord-promo-section .nord-grid-container {
+    grid-template-columns: repeat(var(--desktop-cols, 2), minmax(0, 690px)) !important;    
+    max-width: max-content !important;
+   
+  }
+  .nord-promo-section .nord-card {
+    max-width: 100% !important;
+    margin: 0 !important; 
+  }
+}
+
+/* ==========================================================================
+   GLOBAL STYLE FRAMING PARAMETERS (3 Row x 6 Column Card Overlay Grid)
+   ========================================================================== */
+.nord-promo-section .nord-img-align-wrapper {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); 
+  grid-template-rows: repeat(3, 1fr);    
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.nord-promo-section .nord-img-box {
+  pointer-events: auto;
+  grid-row: var(--img-row);
+  grid-column-end: span var(--img-col-span);
+  align-self: center;
+}
+
+.nord-promo-section .nord-text-align-wrapper {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); 
+  grid-template-rows: repeat(3, 1fr); 
+  pointer-events: none;
+}
+
+.nord-promo-section .nord-logo-align-wrapper {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); 
+  grid-template-rows: repeat(3, 1fr);    
+  pointer-events: none;
+  padding: 1.25rem; 
+  box-sizing: border-box;
+}
+
+.nord-promo-section .nord-content-box {
+  pointer-events: auto;               
+  grid-row: var(--row-pos);
+  grid-column-start: var(--col-start);
+  grid-column-end: span var(--col-span);
+  width: 100%; 
+  align-self: center; 
+  padding: .7rem 1.5rem;
+  box-sizing: border-box;
+}
+
+.nord-promo-section .nord-logo-box {
+  pointer-events: auto;
+  grid-row: var(--logo-row);
+  grid-column-start: var(--logo-col-start);
+  grid-column-end: span var(--logo-col-span);
+  justify-self: center; 
+  align-self: center;
+}
+
+.nord-promo-section .nord-logo-box img {
+  display: block;
+  max-width: 100%; 
+  height: auto;
+}
+
+/* ==========================================================================
+   TYPOGRAPHY & DISPLAY GRAPHICS CONSTRAINTS
+   ========================================================================== */
+.nord-promo-section .nord-price-text {
+  margin: 0;
+  line-height: 2.7rem;
+}
+
+.nord-promo-section .nord-img-width {
+  width: 150px;
+}
+
+.nord-promo-section .text-sm {
+  line-height: 20px;
+}
+
+.nord-promo-section .text-right {
+  text-align: right;
+}
+
+.nord-promo-section .text-center {
+  text-align: center;
+}
+
+.nord-promo-section .text-left {
+  text-align: left;
+  margin:10px
+}
+
+.nord-promo-section .nord-disclaimer {
+  padding: 10px 10px 0 !important;
+  line-height: 1.2rem;
+}
+
+.nord-promo-section .nord-half-width {
+  width: 50%;
+}
+
+.nord-promo-section .nord-align-left {
+  margin: unset;
+}
+
+.nord-promo-section .nord-align-center {
+  margin: 0 auto;
+}
+
+.nord-promo-section .nord-align-right {
+  margin: unset;
+  margin-left: auto;
+  margin-right: 0;
+}
+
+/* ==========================================================================
+   IPAD & MOBILE RESPONSIVE OVERRIDES
+   ========================================================================== */
+@media (max-width: 1370px) {
+  .nord-promo-section .nord-hdr {
+    font-size: 2.3rem !important;
+  }
+
+  .nord-promo-section .nord-disclaimer {
+    padding: 10px 10px 0 !important;
+    line-height: 14px;
+    margin-top: 15px;
+    font-size: 10px !important;
+  }
+
+  .nord-promo-section .nord-half-width {
+    width: 100%;
+  }
+
+  .nord-promo-section .text-sm {
+    font-size: 15px;
+  }
+
+  .nord-promo-section .nord-mobile-nudge {
+    transform: translateY(calc(var(--nudge-val) * 0.7)) !important;
+  }
+
+  .nord-promo-section .nord-mobile-nudge img {
+    width: 250px !important;
+  }
+
+  /* BULLETPROOF CENTERED MOBILE IMAGE OVERRIDES */
+  .nord-promo-section .nord-img-align-wrapper {
+    grid-column-end: span 6 !important;
+    width: 100% !important;
+  }
+
+  .nord-promo-section .nord-img-box {
+    justify-content: center !important; 
+    text-align: center !important;
+    width: 100% !important;
+  }
+
+  .nord-promo-section .nord-img-box a {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+  }
+
+  .nord-promo-section .nord-zoom-target {
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    display: block !important;
+    object-position: center !important;
+    float: none !important;
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1200px) {
+  .nord-grid-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr) !important;
+         --desktop-cols: 2!important;
+  }
+}

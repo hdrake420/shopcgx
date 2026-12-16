@@ -1,0 +1,874 @@
+{% capture section_settings %}
+{
+  "apiKey": {{ section.settings.api_key | json }},
+  "mapAddress": {{ section.settings.map_address | json }},
+  "zoom": {{ section.settings.zoom }},
+  "markerColor": {% if section.settings.map_style == 'standard' or section.settings.map_style == 'silver' or section.settings.map_style == 'retro' %}"#000000"{% else %}"#ffffff"{% endif %}
+}
+{% endcapture %}
+<style type="text/css">
+  .FeaturedMap__Info .u-h1 {
+    color: #0079ae !important;
+    margin-bottom: 2em;
+  }
+  .CGXMap__Heading {
+    margin-bottom: 0.5em !important;
+    color: #0079ae !important;
+  }
+  .FeaturedMap__Address, .FeaturedMap__Phone, .FeaturedMap__Hours, .FeaturedMap__Features {
+    margin-bottom: 2.5em !important;
+  }
+  .FeaturedMap__Notes {
+    margin-bottom: 0;
+  }
+  .Store-Features-Container {
+    display: flex;
+    flex-flow: row wrap;
+    margin-top: 1em !important;
+    & .Store-Feature {
+      width: 120px;
+      height: 120px;
+      margin: 1em !important;
+    }
+  }
+@media screen and (min-width: 641px) {
+  .FeaturedMap {
+    flex-direction: row !important;
+    height: auto;
+    min-height: 550px;
+  }
+  .FeaturedMap__Info {
+    width: 45% !important;
+    padding: 0 !important;
+  }
+  .FeaturedMap__MapContainer {
+    height: auto !important;
+  }
+}
+@media screen and (max-width: 640px) {
+  .FeaturedMap__Info .u-h1 {
+    text-align: center !important;
+  }
+  .Store-Feature {
+    width: 80px !important;
+    height: 80px !important;
+  }
+}
+ .Store-Feature + p  {  font-size: 16px;
+    font-weight: 500;
+    /* padding-left: 28px; */
+    text-align: center;
+    width: 120px;
+                 }
+  .store-features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+;
+}
+.store-feature {
+  text-align: center;
+}
+.store-feature p {
+  font-weight: 600;
+  margin: 0px !important;
+  text-align:center;
+}
+  .store-feature {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+</style>
+<section class="Section Section--spacingNormal" id="section-{{ section.id }}" data-section-type="map" data-section-id="{{ section.id }}" data-section-settings='{{ section_settings | escape }}'>
+  <div class="Container">
+    <div class="FeaturedMap">
+      <div class="FeaturedMap__Info">
+          <h2 class="FeaturedMap__Store Heading u-h1">CGX {{ metaobject.store_name.value | escape }}</h2>
+          <div class="FeaturedMap__Address Rte">
+            <p class="Heading u-h2 CGXMap__Heading">Address</p>
+            <p>{{ metaobject.street_address_line_1.value }}<br>{% if metaobject.street_address_line_2 != blank %}{{ metaobject.street_address_line_2.value }}<br>{% endif %}{{ metaobject.city.value }}, {{ metaobject.state.value }} {{ metaobject.zip_code.value }}</p>
+          </div>
+          <div class="FeaturedMap__Phone Rte">
+            <p class="Heading u-h2 CGXMap__Heading">Phone Number</p>
+            <a href="tel:{{ metaobject.phone_number.value | remove: '(' | remove: ')' | remove: '-' | remove: ' ' }}">{{ metaobject.phone_number.value }}</a>
+          </div>
+          <div class="FeaturedMap__Hours Rte">
+            <p class="Heading u-h2 CGXMap__Heading">Store Hours</p>
+            <p>{{ metaobject.store_hours.value | newline_to_br }}</p>
+          </div>
+         {%- assign link_url = metaobject.hyperlink_url.value -%}
+        {%- assign link_image = metaobject.hyperlink_img.value -%}
+        {%- assign link_label = metaobject.hyperlink_label.value | default: link_url -%}
+        {%- if link_url != blank -%}
+          <style>
+            .FeaturedMap__Link { margin-top: 20px; margin-bottom: 40px; }
+            .FeaturedMap__Link p { margin: 0; }
+            .FeaturedMap__Link.Rte a.FeaturedMap__LinkAnchor, .FeaturedMap__Link.Rte a.FeaturedMap__LinkAnchor:hover, .FeaturedMap__Link.Rte a.FeaturedMap__LinkAnchor:focus { color: #1c7fb6 !important; text-decoration: underline !important; text-underline-offset: 3px; }
+            .FeaturedMap__LinkImage { display: block; width: 100%; max-width: 300px !important;margin: 0 !important; height: auto; object-fit: contain; }
+          </style>
+          <div class="FeaturedMap__Link Rte">
+            <a href="{{ link_url | escape }}" class="FeaturedMap__LinkAnchor" target="_blank" rel="noopener">
+              {%- if link_image != blank -%}
+                {{ link_image | image_url: width: 440 | image_tag: class: 'FeaturedMap__LinkImage', alt: link_label, loading: 'lazy' }}
+              {%- else -%}
+                <span class="u-h2">{{ link_label | escape }}</span>
+              {%- endif -%}
+            </a>
+          </div>
+        {%- endif -%}
+        <div class="FeaturedMap__Features Rte">
+            <p class="Heading u-h2 CGXMap__Heading">Store Features</p>
+            <div class="Store-Features-Container">
+              {% comment %}
+              {% if metaobject.closed_on_veterans_day.value == true %}
+                <img class="Store-Feature" src="" alt="Closed on Veterans Day">
+              {% endif %}
+              {% endcomment %}
+           <div class="store-features-grid">
+  {% if metaobject.cgxpress.value == true %}
+    <div class="store-feature">
+      <img class="Store-Feature" src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/250x250_CGXpress.png?v=1738588204" alt="24/7 CGXpress">
+    </div>
+  {% endif %}
+  {% if metaobject.gas.value == true %}
+    <div class="store-feature">
+      <img class="Store-Feature" src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/250x250_Gas_Station.png?v=1738588204" alt="Gas Station">
+    </div>
+  {% endif %}
+  {% if metaobject.mwr_tickets.value == true %}
+    <div class="store-feature">
+      <img class="Store-Feature" src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/250x250_MWR_Tickets.png?v=1738588205" alt="MWR Discount Tickets">
+    </div>
+  {% endif %}
+  {% if metaobject.tire_program.value == true %}
+    <div class="store-feature">
+      <img class="Store-Feature" src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/250x250_Tire_Program.png?v=1738588204" alt="Tire Program">
+    </div>
+  {% endif %}
+  {% if metaobject.atm.value == true %}
+    <div class="store-feature">
+      <img class="Store-Feature" src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/250x250_ATM_Machine.png?v=1738588204" alt="ATM">
+    </div>
+  {% endif %}
+  {% if metaobject.coffee_station.value == true %}
+    <div class="store-feature">
+      <img class="Store-Feature" src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/250x250_Coffee_Station.png?v=1738588204" alt="Coffee Station">
+    </div>
+  {% endif %}
+  {% if metaobject.cold_snap_ice_cream.value == true %}
+    <div class="store-feature">
+      <img class="Store-Feature" src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/250x250_ColdSnap_Ice_Cream.png?v=1738588204" alt="ColdSnap™ Ice Cream">
+    </div>
+  {% endif %}
+  {% if metaobject.barber.value == true %}
+    <div class="store-feature">
+      <img class="Store-Feature" src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/250x250_Barbershop.png?v=1738588205" alt="Barber Shop">
+    </div>
+  {% endif %}
+  {% if metaobject.firearms.value == true %}
+    <div class="store-feature">
+      <img class="Store-Feature" src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/250x250_Firearms.png?v=1738588204" alt="Firearms">
+    </div>
+  {% endif %}
+  {% if metaobject.hunting_fishing_licenses.value == true %}
+    <div class="store-feature">
+      <img class="Store-Feature" src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/250x250_Licenses.png?v=1738588204" alt="Fishing & Hunting Licenses">
+    </div>
+  {% endif %}
+  {% if metaobject.propane.value == true %}
+    <div class="store-feature">
+      <img class="Store-Feature" src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/250x250_Propane.png?v=1738588204" alt="Propane">
+    </div>
+  {% endif %}
+  {% if metaobject.ice.value == true %}
+    <div class="store-feature">
+      <img class="Store-Feature" src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/250x250_Ice.png?v=1738588204" alt="Ice">
+    </div>
+  {% endif %}
+  {% if metaobject.stanley.value == true %}
+    <div class="store-feature">
+     <a href="/collections/stanley" ><img class="Store-Feature" src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/250x250_Stanley.png?v=1746636287" alt="Stanley"></a>
+    </div>
+  {% endif %}
+  {% if metaobject.killianparis.value == true %}
+    <div class="store-feature">
+      <a href="/collections/kilian-paris" > <img class="Store-Feature" src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/250x250_Kilian_Paris.png?v=1746636241" alt="Killian Paris"></a>
+    </div>
+  {% endif %}
+  {% if metaobject.oakley.value == true %}
+    <div class="store-feature">
+       <a href="/collections/oakley" > <img class="Store-Feature" src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/250x250_Oakley.png?v=1746636193" alt="Oakley"></a>
+    </div>
+  {% endif %}
+  {% if metaobject.drmartens.value == true %}
+    <div class="store-feature">
+       <a href="/collections/dr-martens" ><img class="Store-Feature" src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/250x250_Dr_Martens.png?v=1746636144" alt="Dr Martens"></a>
+    </div>
+  {% endif %}
+  {% if metaobject.lacoste.value == true %}
+    <div class="store-feature">
+      <a href="/collections/lacoste" > <img class="Store-Feature" src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/250x250_LaCoste.png?v=1746636091" alt="Lacoste"> </a>
+    </div>
+  {% endif %}
+    {% if metaobject.Laundry.value == true %}
+    <div class="store-feature">
+      laundry
+      <a href="/collections/lacoste" > <img class="Store-Feature" src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/250x250_LaCoste.png?v=1746636091" alt="Lacoste"> </a>
+    </div>
+  {% endif %}
+</div>
+            </div>
+          </div>
+        {% if metaobject.store_notes.value != nil %}
+          <div class="FeaturedMap__Notes Rte">
+            <p class="Heading u-h2 CGXMap__Heading">Store Notes</p>
+            <p>{{ metaobject.store_notes.value }}</p>
+              {% if metaobject.store_on_base.value == true %}
+                <p>This store is on the base and a valid Military or State ID required to enter</p>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+      <div class="FeaturedMap__MapContainer Image--lazyLoad Image--fadeIn" {% if section.settings.image %}data-bg="{{ section.settings.image | img_url: '1500x' }}"{% endif %}>
+        {% unless section.settings.image %}
+          <div class="PlaceholderBackground PlaceholderSvg--dark">
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'PlaceholderBackground__Svg' }}
+          </div>
+        {% endunless %}
+        <div class="FeaturedMap__GMap"></div>
+        <div class="FeaturedMap__DirectionsLink"><p><a class="Button Button--primary Button--full" href="https://www.google.com/maps/dir/?api=1&destination={{ metaobject.street_address_line_1.value | url_encode }}+{% if metaobject.street_address_line_2 != blank %}{{ metaobject.street_address_line_2.value | url_encode }}+{% endif %}{{ metaobject.city.value | url_encode }}+{{ metaobject.state.value | url_encode }}+{{ metaobject.zip_code.value | url_encode }}" target="_blank">Get Directions</a></p></div>
+      </div>
+    </div>
+  </div>
+  {%- if settings.light_background == settings.background -%}
+    <style>
+      .FeaturedMap__Info {
+        padding: 0 0 40px 0;
+      }
+      @media screen and (min-width: 641px) {
+        .FeaturedMap__Info {
+          padding-left: 40px;
+        }
+      }
+    </style>
+  {%- endif -%}
+  <script type="application/json" data-gmap-style>
+    {%- case section.settings.map_style -%}
+      {%- when 'standard' -%}
+        []
+      {%- when 'silver' -%}
+        [
+          {
+            "elementType": "geometry",
+            "stylers": [{"color": "#f5f5f5"}]
+          },
+          {
+            "elementType": "labels.icon",
+            "stylers": [{"visibility": "off"}]
+          },
+          {
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#616161"}]
+          },
+          {
+            "elementType": "labels.text.stroke",
+            "stylers": [{"color": "#f5f5f5"}]
+          },
+          {
+            "featureType": "administrative.land_parcel",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#bdbdbd"}]
+          },
+          {
+            "featureType": "poi",
+            "elementType": "geometry",
+            "stylers": [{"color": "#eeeeee"}]
+          },
+          {
+            "featureType": "poi",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#757575"}]
+          },
+          {
+            "featureType": "poi.park",
+            "elementType": "geometry",
+            "stylers": [{"color": "#e5e5e5"}]
+          },
+          {
+            "featureType": "poi.park",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#9e9e9e"}]
+          },
+          {
+            "featureType": "road",
+            "elementType": "geometry",
+            "stylers": [{"color": "#ffffff"}]
+          },
+          {
+            "featureType": "road.arterial",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#757575"}]
+          },
+          {
+            "featureType": "road.highway",
+            "elementType": "geometry",
+            "stylers": [{"color": "#dadada"}]
+          },
+          {
+            "featureType": "road.highway",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#616161"}]
+          },
+          {
+            "featureType": "road.local",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#9e9e9e"}]
+          },
+          {
+            "featureType": "transit.line",
+            "elementType": "geometry",
+            "stylers": [{"color": "#e5e5e5"}]
+          },
+          {
+            "featureType": "transit.station",
+            "elementType": "geometry",
+            "stylers": [{"color": "#eeeeee"}]
+          },
+          {
+            "featureType": "water",
+            "elementType": "geometry",
+            "stylers": [{"color": "#c9c9c9"}]
+          },
+          {
+            "featureType": "water",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#9e9e9e"}]
+          }
+        ]
+      {%- when 'retro' -%}
+        [
+          {
+            "elementType": "geometry",
+            "stylers": [{"color": "#ebe3cd"}]
+          },
+          {
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#523735"}]
+          },
+          {
+            "elementType": "labels.text.stroke",
+            "stylers": [{"color": "#f5f1e6"}]
+          },
+          {
+            "featureType": "administrative",
+            "elementType": "geometry.stroke",
+            "stylers": [{"color": "#c9b2a6"}]
+          },
+          {
+            "featureType": "administrative.land_parcel",
+            "elementType": "geometry.stroke",
+            "stylers": [{"color": "#dcd2be"}]
+          },
+          {
+            "featureType": "administrative.land_parcel",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#ae9e90"}]
+          },
+          {
+            "featureType": "landscape.natural",
+            "elementType": "geometry",
+            "stylers": [{"color": "#dfd2ae"}]
+          },
+          {
+            "featureType": "poi",
+            "elementType": "geometry",
+            "stylers": [{"color": "#dfd2ae"}]
+          },
+          {
+            "featureType": "poi",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#93817c"}]
+          },
+          {
+            "featureType": "poi.park",
+            "elementType": "geometry.fill",
+            "stylers": [{"color": "#a5b076"}]
+          },
+          {
+            "featureType": "poi.park",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#447530"}]
+          },
+          {
+            "featureType": "road",
+            "elementType": "geometry",
+            "stylers": [{"color": "#f5f1e6"}]
+          },
+          {
+            "featureType": "road.arterial",
+            "elementType": "geometry",
+            "stylers": [{"color": "#fdfcf8"}]
+          },
+          {
+            "featureType": "road.highway",
+            "elementType": "geometry",
+            "stylers": [{"color": "#f8c967"}]
+          },
+          {
+            "featureType": "road.highway",
+            "elementType": "geometry.stroke",
+            "stylers": [{"color": "#e9bc62"}]
+          },
+          {
+            "featureType": "road.highway.controlled_access",
+            "elementType": "geometry",
+            "stylers": [{"color": "#e98d58"}]
+          },
+          {
+            "featureType": "road.highway.controlled_access",
+            "elementType": "geometry.stroke",
+            "stylers": [{"color": "#db8555"}]
+          },
+          {
+            "featureType": "road.local",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#806b63"}]
+          },
+          {
+            "featureType": "transit.line",
+            "elementType": "geometry",
+            "stylers": [{"color": "#dfd2ae"}]
+          },
+          {
+            "featureType": "transit.line",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#8f7d77"}]
+          },
+          {
+            "featureType": "transit.line",
+            "elementType": "labels.text.stroke",
+            "stylers": [{"color": "#ebe3cd"}]
+          },
+          {
+            "featureType": "transit.station",
+            "elementType": "geometry",
+            "stylers": [{"color": "#dfd2ae"}]
+          },
+          {
+            "featureType": "water",
+            "elementType": "geometry.fill",
+            "stylers": [{"color": "#b9d3c2"}]
+          },
+          {
+            "featureType": "water",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#92998d"}]
+          }
+        ]
+      {%- when 'dark' -%}
+        [
+          {
+          "elementType": "geometry",
+          "stylers": [{"color": "#212121"}]
+          },
+          {
+            "elementType": "labels.icon",
+            "stylers": [{"visibility": "off"}]
+          },
+          {
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#757575"}]
+          },
+          {
+            "elementType": "labels.text.stroke",
+            "stylers": [{"color": "#212121"}]
+          },
+          {
+            "featureType": "administrative",
+            "elementType": "geometry",
+            "stylers": [{"color": "#757575"}]
+          },
+          {
+            "featureType": "administrative.country",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#9e9e9e"}]
+          },
+          {
+            "featureType": "administrative.land_parcel",
+            "stylers": [{"visibility": "off"}]
+          },
+          {
+            "featureType": "administrative.locality",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#bdbdbd"}]
+          },
+          {
+            "featureType": "poi",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#757575"}]
+          },
+          {
+            "featureType": "poi.park",
+            "elementType": "geometry",
+            "stylers": [{"color": "#181818"}]
+          },
+          {
+            "featureType": "poi.park",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#616161"}]
+          },
+          {
+            "featureType": "poi.park",
+            "elementType": "labels.text.stroke",
+            "stylers": [{"color": "#1b1b1b"}]
+          },
+          {
+            "featureType": "road",
+            "elementType": "geometry.fill",
+            "stylers": [{"color": "#2c2c2c"}]
+          },
+          {
+            "featureType": "road",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#8a8a8a"}]
+          },
+          {
+            "featureType": "road.arterial",
+            "elementType": "geometry",
+            "stylers": [{"color": "#373737"}]
+          },
+          {
+            "featureType": "road.highway",
+            "elementType": "geometry",
+            "stylers": [{"color": "#3c3c3c"}]
+          },
+          {
+            "featureType": "road.highway.controlled_access",
+            "elementType": "geometry",
+            "stylers": [{"color": "#4e4e4e"}]
+          },
+          {
+            "featureType": "road.local",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#616161"}]
+          },
+          {
+            "featureType": "transit",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#757575"}]
+          },
+          {
+            "featureType": "water",
+            "elementType": "geometry",
+            "stylers": [{"color": "#000000"}]
+          },
+          {
+            "featureType": "water",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#3d3d3d"}]
+          }
+        ]
+      {%- when 'night' -%}
+        [
+          {
+            "elementType": "geometry",
+            "stylers": [{"color": "#242f3e"}]
+          },
+          {
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#746855"}]
+          },
+          {
+            "elementType": "labels.text.stroke",
+            "stylers": [{"color": "#242f3e"}]
+          },
+          {
+            "featureType": "administrative.locality",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#d59563"}]
+          },
+          {
+            "featureType": "poi",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#d59563"}]
+          },
+          {
+            "featureType": "poi.park",
+            "elementType": "geometry",
+            "stylers": [{"color": "#263c3f"}]
+          },
+          {
+            "featureType": "poi.park",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#6b9a76"}]
+          },
+          {
+            "featureType": "road",
+            "elementType": "geometry",
+            "stylers": [{"color": "#38414e"}]
+          },
+          {
+            "featureType": "road",
+            "elementType": "geometry.stroke",
+            "stylers": [{"color": "#212a37"}]
+          },
+          {
+            "featureType": "road",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#9ca5b3"}]
+          },
+          {
+            "featureType": "road.highway",
+            "elementType": "geometry",
+            "stylers": [{"color": "#746855"}]
+          },
+          {
+            "featureType": "road.highway",
+            "elementType": "geometry.stroke",
+            "stylers": [{"color": "#1f2835"}]
+          },
+          {
+            "featureType": "road.highway",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#f3d19c"}]
+          },
+          {
+            "featureType": "transit",
+            "elementType": "geometry",
+            "stylers": [{"color": "#2f3948"}]
+          },
+          {
+            "featureType": "transit.station",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#d59563"}]
+          },
+          {
+            "featureType": "water",
+            "elementType": "geometry",
+            "stylers": [{"color": "#17263c"}]
+          },
+          {
+            "featureType": "water",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#515c6d"}]
+          },
+          {
+            "featureType": "water",
+            "elementType": "labels.text.stroke",
+            "stylers": [{"color": "#17263c"}]
+          }
+        ]
+      {%- when 'aubergine' -%}
+        [
+          {
+            "elementType": "geometry",
+            "stylers": [{"color": "#1d2c4d"}]
+          },
+          {
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#8ec3b9"}]
+          },
+          {
+            "elementType": "labels.text.stroke",
+            "stylers": [{"color": "#1a3646"}]
+          },
+          {
+            "featureType": "administrative.country",
+            "elementType": "geometry.stroke",
+            "stylers": [{"color": "#4b6878"}]
+          },
+          {
+            "featureType": "administrative.land_parcel",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#64779e"}]
+          },
+          {
+            "featureType": "administrative.province",
+            "elementType": "geometry.stroke",
+            "stylers": [{"color": "#4b6878"}]
+          },
+          {
+            "featureType": "landscape.man_made",
+            "elementType": "geometry.stroke",
+            "stylers": [{"color": "#334e87"}]
+          },
+          {
+            "featureType": "landscape.natural",
+            "elementType": "geometry",
+            "stylers": [{"color": "#023e58"}]
+          },
+          {
+            "featureType": "poi",
+            "elementType": "geometry",
+            "stylers": [{"color": "#283d6a"}]
+          },
+          {
+            "featureType": "poi",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#6f9ba5"}]
+          },
+          {
+            "featureType": "poi",
+            "elementType": "labels.text.stroke",
+            "stylers": [{"color": "#1d2c4d"}]
+          },
+          {
+            "featureType": "poi.park",
+            "elementType": "geometry.fill",
+            "stylers": [{"color": "#023e58"}]
+          },
+          {
+            "featureType": "poi.park",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#3C7680"}]
+          },
+          {
+            "featureType": "road",
+            "elementType": "geometry",
+            "stylers": [{"color": "#304a7d"}]
+          },
+          {
+            "featureType": "road",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#98a5be"}]
+          },
+          {
+            "featureType": "road",
+            "elementType": "labels.text.stroke",
+            "stylers": [{"color": "#1d2c4d"}]
+          },
+          {
+            "featureType": "road.highway",
+            "elementType": "geometry",
+            "stylers": [{"color": "#2c6675"}]
+          },
+          {
+            "featureType": "road.highway",
+            "elementType": "geometry.stroke",
+            "stylers": [{"color": "#255763"}]
+          },
+          {
+            "featureType": "road.highway",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#b0d5ce"}]
+          },
+          {
+            "featureType": "road.highway",
+            "elementType": "labels.text.stroke",
+            "stylers": [{"color": "#023e58"}]
+          },
+          {
+            "featureType": "transit",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#98a5be"}]
+          },
+          {
+            "featureType": "transit",
+            "elementType": "labels.text.stroke",
+            "stylers": [{"color": "#1d2c4d"}]
+          },
+          {
+            "featureType": "transit.line",
+            "elementType": "geometry.fill",
+            "stylers": [{"color": "#283d6a"}]
+          },
+          {
+            "featureType": "transit.station",
+            "elementType": "geometry",
+            "stylers": [{"color": "#3a4762"}]
+          },
+          {
+            "featureType": "water",
+            "elementType": "geometry",
+            "stylers": [{"color": "#0e1626"}]
+          },
+          {
+            "featureType": "water",
+            "elementType": "labels.text.fill",
+            "stylers": [{"color": "#4e6d70"}]
+          }
+        ]
+    {%- endcase -%}
+  </script>
+</section>
+{% schema %}
+{
+  "name": "CGX Map",
+  "class": "shopify-section__featured-map shopify-section--bordered",
+  "settings": [
+    {
+      "type": "text",
+      "id": "map_address",
+      "label": "Map address",
+      "info": "Google Maps will find the exact location",
+      "default": "80 Spadina Ave, Toronto"
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "text",
+      "id": "api_key",
+      "label": "Google Maps API key",
+      "info": "You’ll need to register a [Google Maps API Key](https://help.shopify.com/manual/using-themes/troubleshooting/map-section-api-key) to display the map."
+    },
+    {
+      "type": "range",
+      "id": "zoom",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "label": "Map zoom",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "map_style",
+      "label": "Map style",
+      "options": [
+        {
+          "value": "standard",
+          "label": "Standard"
+        },
+        {
+          "value": "silver",
+          "label": "Silver"
+        },
+        {
+          "value": "retro",
+          "label": "Retro"
+        },
+        {
+          "value": "dark",
+          "label": "Dark"
+        },
+        {
+          "value": "night",
+          "label": "Night"
+        },
+        {
+          "value": "aubergine",
+          "label": "Aubergine"
+        }
+      ],
+      "default": "silver"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Displayed if the map isn’t loaded"
+    }
+  ],
+  "presets": [
+    {
+      "category": "Store information",
+      "name": "Map",
+      "settings": {}
+    }
+  ]
+}
+{% endschema %}

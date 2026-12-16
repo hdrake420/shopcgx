@@ -1,0 +1,91 @@
+  <div class="Container" id="top">
+    <header class="PageHeader">
+    <div class="SectionHeader SectionHeader--center">
+
+
+       {% if section.settings.flipBook_title %} <h1 class="SectionHeader__Heading Heading u-h1">{{ page.title }}</h1>{% endif %}
+
+              <div style="text-align: center;display: block;float: none;">
+            <a href="{{ section.settings.button_link }}">
+              {% if section.settings.flipbook_image %}
+                <img src="{{ section.settings.flipbook_image | image_url }}" style="width: {{ section.settings.flipbook_image_width }}px;" alt="Flipbook image">
+              {% endif %}  
+            </a>
+        </div>
+    </div>
+
+  <script>
+      const queryString = window.location.search;
+      //console.log(queryString);
+      const urlParams = new URLSearchParams(queryString);
+      const email = urlParams.get('email')
+      console.log(email);
+      
+      
+      
+      const oderNum = urlParams.get('order')
+      console.log(oderNum);
+  </script>
+</header>
+
+
+<div class="PageContent subPageContent">
+    <div class="magazineWrap">
+      <iframe id="magazineIframe" src="{{ section.settings.flipbook_url }}"  seamless="seamless" scrolling="no" frameborder="0" allowtransparency="true" allowfullscreen="true"></iframe>
+  </div>
+</div>
+</div>
+
+<link rel="stylesheet" href="{{ 'flip_book.css' | asset_url }}">
+
+
+
+{% schema %}
+{
+  "name": "Flipbook Embed",
+  "settings": [
+    {
+      "type": "text",
+      "id": "flipbook_url",
+      "label": "Flipbook URL",
+      "default": "https://online.fliphtml5.com/ckhs/ajkh/"
+    },
+        {
+      "type": "checkbox",
+      "id": "flipBook_title",
+      "label": "Have the title on the Flipbook Page",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Flipbook Button Upload"
+    },
+    {
+      "type": "image_picker",
+      "id": "flipbook_image",
+      "label": "Upload Image"
+    },
+    {
+      "type": "text",
+      "id": "button_link",
+      "label": "Button URL",
+      "default": "https://"
+    },
+{
+  "type": "range",
+  "id": "flipbook_image_width",
+  "label": "Image Width (px)",
+  "min": 100,
+  "max": 500,
+  "step": 10,
+  "default": 200
+}
+
+  ],
+  "presets": [
+    {
+      "name": "Stategic Plan Embed"
+    }
+  ]
+}
+{% endschema %}

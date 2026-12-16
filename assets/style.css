@@ -1,0 +1,337 @@
+.faq-box.active {
+  color: #fff;
+  
+
+  padding: 6px 14px;
+  background: #60bde7;
+}
+li.faq-box{
+      list-style-type: none;
+}
+.mobile-only{
+  display: none;
+}
+.hidden {
+  display: none;
+}
+.faq-box {
+  /* margin:15px 0; */
+  padding: 6px 14px;
+}
+.faq-box a {
+  font-weight: 500;
+  font-size: 16px;
+  color: #000;
+}
+.faqs_list {
+  margin: 40px auto;
+  max-width: 920px;
+}
+.faqs_menu_items {
+  width: 25%;
+}
+.faqs_content {
+  width: 75%;
+}
+
+.faq-item {
+  margin-bottom: 10px;
+}
+.faqs_content .heading {
+  color: #fff;
+  background: var(--button-background);
+  padding: 10px 16px;
+
+  font-weight: 500;
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  background-color: #e8edf7;
+  cursor: pointer;
+  padding: 10px 14px;
+}
+
+.faq-answer {
+ padding:12px;
+  color: #333;
+}
+
+.hidden {
+  display: none;
+}
+
+.toggle-icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.toggle-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.faqs_items {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.faqs_menu_items {
+  width: 25%;
+ 
+}
+/* do not set a line height here, set one per section id if you do*/
+ .Linklist__Item{
+        line-height: .7;
+    margin-bottom:12px;
+  }
+ .MegaMenu  {
+   background: #F7FCFE;
+ 
+  display:flex;
+  .MegaMenu__Inner{
+  width: 80%;
+    /* display: flex;
+    flex-wrap: wrap; */
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 0 10px;
+    margin: 0;
+    max-width: unset;
+    align-items: start;
+    justify-content: start;
+    /* height: calc(100vh - 10px); */
+    flex-direction: column;
+    .MegaMenu__Title.Heading {
+     font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0;
+     margin: 20px 0px;
+    }
+    .MegaMenu__Item {
+    margin: 0px 13px;
+    }
+  }
+ .admin-menu-custom{
+ width: 1400px;
+    margin: 0 auto;
+    display:flex;
+    
+  }
+   .MegaMenu__Inner-side{
+       width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0 10px;
+    margin: 0;
+    max-width: unset;
+    align-items: start;
+    justify-content: start;
+    height: calc(100vh - 10px);
+    flex-direction: column;
+   }
+    .MegaMenu__Push--shrink, .MegaMenu__Push{
+      width:100% !important;
+    }
+}
+.home-goods .MegaMenu__Inner{
+  flex-direction: row;
+   width: 100% important;
+}
+.sports-\&-outdoors .MegaMenu__Inner{
+  flex-direction: row;
+}
+.admin-menu-fashion{
+  
+} 
+.faq_menu_item {
+  background-color: #d4eaf7; /* Light blue background */
+  text-align: center;
+  padding: 20px;
+  border-radius: 2px;
+  font-weight: bold;
+  font-size: 18px;
+}
+.faqs_content {
+  width: 75%;
+}
+
+.faqs_items .faq_menu_item a {
+  text-decoration: none;
+  color: #0078ad !important;
+  display: block;
+}
+.faqs_content .heading {
+  color: #fff;
+  background: var(--button-background);
+     padding: 8px 12px;
+  
+  font-weight: 500;
+}
+
+
+.faq-box {
+  /* margin:15px 0; */
+  padding: 6px 14px;
+}
+.faq-box a {
+  font-weight: 500;
+  font-size: 16px;
+  color: #000;
+}
+.faqs_list {
+  margin: 40px auto;
+  max-width: 920px;
+  padding: 60px 0;
+}
+.faq-wrapper {
+  display: flex;
+  justify-content: center;
+  gap:30px;
+}
+.faqs-accordion-header{
+         font-size: 16px;
+    padding: 10px 12px;
+    cursor: pointer;
+    font-weight: 600;
+    background-color: #eee;
+    color: #444;
+}
+.faq-sidebar-items.active{
+color: var(--button-background);
+  font-weight: 600;
+   
+}
+.faqs-accordion-content {
+  display: none;
+ 
+
+}
+.faqs-accordion-content .menu{
+      padding: 15px 9px;
+}
+.faqs-accordion-content.show {
+  display: block;
+}
+.faq-sidebar-items{
+  list-style-type: none;
+   font-size: 15px;
+  padding: :12px 0;
+}
+/* BreadCrumbs CSS */
+.template-collection .breadcrumbs{
+      max-width: 1628px;
+    margin: 0 auto;
+}
+.Breadcrumbs__Link{
+  padding: 10px 12px;
+  text-decoration:underline!important;
+}
+.Breadcrumbs{
+	margin:12px 0;
+}
+.Breadcrumbs__Current{
+  padding: 10px 12px;
+}
+
+.js .features--show-element-staggering .ProductList--grid .ProductItem{
+  visibility:visible;
+}
+@media(max-width:767px){
+  .faq-wrapper{
+    flex-direction: column;
+                   padding: 0px 20px;
+  }
+  .faqs_list{
+    padding: 0px 0;
+    margin:50px 0;
+
+  }
+  .faqs_menu_items{
+    width:100%;
+  }
+  .faqs_content{
+    width:100%;
+    margin-top:10px;
+  }
+  .faqs_items{
+    grid-template-columns: repeat(1, 1fr);
+  }
+   .desktop-only {
+    display: none;
+  }
+  .mobile-only {
+    display: block;
+  }
+  .faq-wrapper{
+        gap: 10px;
+  }
+}
+
+
+@media(min-width:767px) and (max-width:992px){
+  
+.faq-wrapper{
+   padding: 0 20px;
+}
+   
+
+
+}
+@media (min-width: 1800px) { 
+.home-goods .MegaMenu__Inner{
+  flex-direction: column;
+   width: 100% important;
+}
+  .fashion  .MegaMenu__Inner{
+  flex-direction: row;
+   width: 100% important;
+}
+}
+
+@media (min-width: 1920px) {
+   flex-direction: unset;
+}
+@media (min-width: 2560px) {
+  flex-direction: unset;
+}
+
+.Linklist .Linklist__Item{
+
+    line-height: 14px;
+
+    margin-bottom: 20px;
+
+}
+
+.Linklist__Item>.Link{
+text-transform: capitalize !important;
+}
+
+.SidebarMenu.Drawer.Drawer--small.Drawer--fromLeft {
+    height: 100%;
+    background: #0079ae;
+    color: #fff;
+}
+
+.SidebarMenu .Drawer__Content::before{
+    background-image: unset;
+}
+.SidebarMenu .Drawer__Footer::before{
+background-image: unset;
+}
+
+.CollectionInner.unx-display-none-container {
+    display: block !important;
+}
+
+ 

@@ -1,0 +1,251 @@
+/* Utility class to apply anywhere */
+.font-galyon {
+  font-family: 'Galyon', sans-serif !important;
+}
+
+/* ==========================================================================
+   MOBILE BASE LAYOUT (Default State)
+   ========================================================================== */
+.promo-card-section {
+  display: flex !important; 
+  justify-content: center !important; 
+  width: 100% !important; 
+  min-width: 100% !important; 
+  box-sizing: border-box !important; 
+  margin: 10px auto;
+}
+
+.promo-card-section .inner-grid-container {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 20px !important;                 
+  width: 100% !important;
+  max-width: 680px !important;          
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+}
+
+.promo-card-section .allbirds-card {
+  position: relative !important; 
+  overflow: hidden !important;   
+  aspect-ratio: 10.5 / 9; 
+  box-sizing: border-box;
+  width: 100% !important; 
+  max-width: 100% !important;
+  margin: 0 auto !important; 
+}
+
+.promo-card-section .boldDesc {
+  font-weight: 700 !important;
+}
+
+.promo-card-section .caps_desc {
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   HARDWARE-ACCELERATED HOVER ANIMATION ENGINE
+   ========================================================================== */
+.promo-card-section .card-zoom-target {
+  transform: scale(1);
+  will-change: transform;
+  transition: transform 1000ms cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+  max-height: 100%;
+}
+
+.promo-card-section .allbirds-card:hover .card-zoom-target {
+  transform: scale(1.06) !important;
+}
+
+/* ==========================================================================
+   DESKTOP MEDIA QUERY OVERRIDE (Triggers at 768px Width and Above)
+   ========================================================================== */
+@media (min-width: 768px) {
+  .promo-card-section .inner-grid-container {
+    grid-template-columns: repeat(var(--desktop-cols, 3), minmax(0, 690px)) !important;    
+    max-width: max-content !important;
+  }
+  .promo-card-section .allbirds-card {
+    max-width: 100% !important;
+    margin: 0 !important; 
+  }
+}
+
+/* ==========================================================================
+   GLOBAL STYLE FRAMING PARAMETERS (3 Row x 6 Column Card Overlay Grid)
+   ========================================================================== */
+.promo-card-section .img-alignment-wrapper {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); 
+  grid-template-rows: repeat(3, 1fr);    
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.promo-card-section .main-img-box {
+  pointer-events: auto;
+  grid-row: var(--img-row);
+  grid-column-end: span var(--img-col-span);
+  align-self: center;
+}
+
+.promo-card-section .text-alignment-wrapper {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); 
+  grid-template-rows: repeat(3, 1fr); 
+  pointer-events: none;
+}
+
+.promo-card-section .logo-alignment-wrapper {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); 
+  grid-template-rows: repeat(3, 1fr);    
+  pointer-events: none;
+  padding: 1.25rem; 
+  box-sizing: border-box;
+}
+
+.promo-card-section .content-box {
+  pointer-events: auto;               
+  grid-row: var(--row-pos);
+  grid-column-start: var(--col-start);
+  grid-column-end: span var(--col-span);
+  width: 100%; 
+  align-self: center; 
+  padding: .7rem 1.5rem;
+  box-sizing: border-box;
+}
+
+.promo-card-section .logo-box {
+  pointer-events: auto;
+  grid-row: var(--logo-row);
+  grid-column-start: var(--logo-col-start);
+  grid-column-end: span var(--logo-col-span);
+  justify-self: center; 
+  align-self: center;
+}
+
+.promo-card-section .logo-box img {
+  display: block;
+  max-width: 100%; 
+  height: auto;
+}
+
+/* ==========================================================================
+   TYPOGRAPHY & DISPLAY GRAPHICS CONSTRAINTS
+   ========================================================================== */
+.promo-card-section .price-tracker-text {
+  margin: 0;
+  line-height: 2.7rem;
+}
+
+.promo-card-section .img_width {
+  width: 150px;
+}
+
+.promo-card-section .text-sm {
+  line-height: 20px;
+}
+
+.promo-card-section .text-right {
+  text-align: right;
+}
+
+.promo-card-section .text-center {
+  text-align: center;
+}
+
+.promo-card-section .text-left {
+  text-align: left;
+}
+
+.promo-card-section .disc {
+  padding: 10px 10px 0 !important;
+  line-height: 1.2rem;
+}
+
+.promo-card-section .para_wdth {
+  width: 50%;
+}
+
+.promo-card-section .para_left {
+  margin: unset;
+}
+
+.promo-card-section .para_cntr {
+  margin: 0 auto;
+}
+
+.promo-card-section .para_right {
+  margin: unset;
+  margin-left: auto;
+  margin-right: 0;
+}
+
+/* ==========================================================================
+   IPAD & MOBILE RESPONSIVE OVERRIDES
+   ========================================================================== */
+@media (max-width: 1370px) {
+  .promo-card-section .hdr {
+    font-size: 2.3rem !important;
+  }
+
+  .promo-card-section .disc {
+    padding: 10px 10px 0 !important;
+    line-height: 14px;
+    margin-top: 15px;
+    font-size: 10px !important;
+  }
+
+  .promo-card-section .para_wdth {
+    width: 100%;
+  }
+
+  .promo-card-section .text-sm {
+    font-size: 15px;
+  }
+
+  .promo-card-section .mobile_nudge {
+    transform: translateY(calc(var(--nudge-val) * 0.7)) !important;
+  }
+
+  .promo-card-section .mobile_nudge img {
+    width: 250px !important;
+  }
+
+  /* BULLETPROOF CENTERED MOBILE IMAGE OVERRIDES */
+  .promo-card-section .img-alignment-wrapper {
+    grid-column-end: span 6 !important;
+    width: 100% !important;
+  }
+
+  .promo-card-section .main-img-box {
+    justify-content: center !important; 
+    text-align: center !important;
+    width: 100% !important;
+  }
+
+  .promo-card-section .main-img-box a {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+  }
+
+  .promo-card-section .card-zoom-target {
+    width: 65% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    display: block !important;
+    object-position: center !important;
+    float: none !important;
+  }
+}

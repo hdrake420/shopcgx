@@ -1,0 +1,87 @@
+{%- assign hero_image = page.metafields.custom.hero.value | default: page.metafields.custom.hero -%}
+
+<header class="PageHeader PageHeader--withBackground {% if section.settings.collection_image_size != 'normal' %}PageHeader--{{ section.settings.collection_image_size }}{% endif %}">
+  {%- if hero_image != blank -%}
+    <img 
+      src="{{ hero_image | image_url: width: 1800 }}" 
+      alt="{{ hero_image.alt | default: page.title | escape }}" 
+      class="SeabagBanner__Image"
+      loading="eager"
+      width="1800"
+      height="300"
+    />
+  {%- else -%}
+  
+  {%- endif -%}
+</header>
+
+<div class="HolidayBanners">
+  <div class="iconRow">
+    <section>
+      {%- if page.content != blank -%}
+        <div class="Rte PageContent">
+          {{ page.content }}
+        </div>
+      {%- endif -%}
+
+      <a title="Seabag male" href="/pages/male-seabag-checklist">
+        <button class="Form__Submit Button Button--primary starButton" type="button">Seabag male</button>
+      </a>
+      <a title="Seabag female" href="/pages/female-seabag-checklist">
+        <button class="Form__Submit Button Button--primary starButton" type="button">Seabag female</button>
+      </a>
+    </section>
+  </div>
+</div>
+
+<style>
+
+ .Rte p:last-child, .product__image {
+    padding: 20px 10px;
+}
+.iconRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 10px 0;
+}
+
+.iconRow img {
+  width: 225px;
+  height: 225px;
+  object-fit: contain;
+  flex-shrink: 1;
+  margin: 0 5px;
+}
+
+.Form__Submit {
+  width: 300px;
+  margin: 20px auto;
+}
+
+.PageContent {
+    margin-bottom: 24px;
+    margin-top: 0;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+  .iconRow {
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+  .iconRow img {
+    width: calc(50% - 110px);
+    height: auto;
+  }
+}
+
+@media (max-width: 1024px) {
+  .iconRow img {
+    width: 200px;
+    height: auto;
+  }
+}
+</style>

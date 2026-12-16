@@ -1,0 +1,181 @@
+{%- comment -%}
+  Black Friday 2026 landing page "4 Day Deals" row (templates/page.black-friday-2026.json).
+  Product cards read live price / compare-at price from the picked products. Like snippets/product-item.liquid,
+  prices only render for logged-in customers. The save badge is (compare_at - price) / compare_at, rounded down.
+{%- endcomment -%}
+
+{{ 'bf26-landing.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign s = section.settings
+  assign c = s.collection
+  assign cols = section.blocks.size
+  if s.tile_image != blank
+    assign cols = cols | plus: 1
+  endif
+  if cols < 1
+    assign cols = 5
+  endif
+-%}
+
+<section id="{{ s.anchor_id | default: 'bf26-four' | handleize }}" class="bf26 bf26-sec bf26-four" aria-labelledby="bf26-four-h-{{ section.id }}">
+  <div class="bf26-wrap">
+    <div class="bf26-head">
+      <div>
+        {%- if s.ribbon != blank -%}<span class="bf26-ribbon">{{ s.ribbon }}</span>{%- endif -%}
+        <h2 id="bf26-four-h-{{ section.id }}">{{ s.heading }}</h2>
+        {%- if s.text != blank -%}<p>{{ s.text }}</p>{%- endif -%}
+      </div>
+      {%- if s.link_label != blank and c != blank -%}
+        <a class="bf26-link" href="{{ c.url }}">{{ s.link_label }}</a>
+      {%- endif -%}
+    </div>
+
+    <div class="bf26-cards" style="--bf26-desktop-cols: {{ cols }};">
+      {%- if s.tile_image != blank -%}
+        {%- assign tile_alt = s.tile_alt | default: c.title -%}
+        <a class="bf26-card bf26-card--tile" href="{{ c.url | default: '#' }}">
+          {{ s.tile_image | image_url: width: 1080 | image_tag: alt: tile_alt, loading: 'lazy', widths: '270,360,540,720,1080', sizes: '(min-width: 981px) 200px, (min-width: 721px) 33vw, 50vw' }}
+        </a>
+      {%- endif -%}
+
+      {%- for block in section.blocks -%}
+        {%- assign p = block.settings.product -%}
+        {%- if p != blank -%}
+          {%- liquid
+            assign card_title = block.settings.title | default: p.title
+            assign card_alt = p.featured_image.alt | default: card_title
+            assign save_pct = 0
+            if p.compare_at_price > p.price
+              assign save_pct = p.compare_at_price | minus: p.price | times: 100 | divided_by: p.compare_at_price
+            endif
+          -%}
+          <a class="bf26-card" href="{{ p.url }}" {{ block.shopify_attributes }}>
+            {%- if save_pct > 0 and s.badge_prefix != blank -%}
+              <span class="bf26-save">{{ s.badge_prefix }} {{ save_pct }}%</span>
+            {%- endif -%}
+            <div class="bf26-card__ph">
+              {%- if p.featured_image != blank -%}
+                {{ p.featured_image | image_url: width: 480 | image_tag: alt: card_alt, loading: 'lazy', widths: '240,360,480', sizes: '(min-width: 981px) 200px, (min-width: 721px) 33vw, 50vw' }}
+              {%- endif -%}
+            </div>
+            <div class="bf26-card__info">
+              <span class="bf26-card__brand">{{ p.vendor }}</span>
+              <h3>{{ card_title }}</h3>
+              {%- if customer -%}
+                <div class="bf26-price">
+                  {%- if settings.currency_code_enabled -%}
+                    <span class="bf26-price__now">{{ p.price | money_with_currency }}</span>
+                    {%- if p.compare_at_price > p.price -%}<s>{{ p.compare_at_price | money_with_currency }}</s>{%- endif -%}
+                  {%- else -%}
+                    <span class="bf26-price__now">{{ p.price | money }}</span>
+                    {%- if p.compare_at_price > p.price -%}<s>{{ p.compare_at_price | money }}</s>{%- endif -%}
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            </div>
+          </a>
+        {%- elsif request.design_mode -%}
+          <div class="bf26-card" {{ block.shopify_attributes }}>
+            <div class="bf26-card__ph">Pick a product</div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (min-width: 981px) {
+    #{{ s.anchor_id | default: 'bf26-four' | handleize }} .bf26-cards { --bf26-cols: var(--bf26-desktop-cols); }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "BF26 4 Day Deals",
+  "tag": "div",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Anchor ID",
+      "info": "Hero buttons link to #bf26-four by default.",
+      "default": "bf26-four"
+    },
+    {
+      "type": "text",
+      "id": "ribbon",
+      "label": "Ribbon",
+      "default": "4 Days Only · Nov 25–29"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "4 Day Deals"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Subhead",
+      "default": "Our biggest deals on iPad, AirPods, Ring, Shokz and Turtlebox. Wednesday through Sunday only."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection",
+      "info": "Used by the header link and the tile."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Header link label",
+      "default": "Shop all 4 day deals"
+    },
+    {
+      "type": "image_picker",
+      "id": "tile_image",
+      "label": "Tile image (1080x1080)",
+      "info": "Optional. Shown before the products and links to the collection."
+    },
+    {
+      "type": "text",
+      "id": "tile_alt",
+      "label": "Tile alt text"
+    },
+    {
+      "type": "text",
+      "id": "badge_prefix",
+      "label": "Save badge prefix",
+      "info": "Badge shows when the product has a compare-at price. Leave empty to hide badges.",
+      "default": "Save"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Display title",
+          "info": "Optional. Brand is shown above, so this can drop the brand name."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BF26 4 Day Deals"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,26 @@
+.PageHeader--withBackground {
+  background-color: #fff!important;
+}
+
+.PageHeader__ImageWrapper {
+    background-position: top center;
+}
+
+@media screen and (min-width: 1800px) {
+.PageHeader--withBackground {
+    min-height: 400px;
+  }
+}
+
+  @media screen and (max-width: 640px) {
+    .PageHeader--withBackground {
+        min-height: 74px;
+    }
+}
+@media screen and (min-width: 641px)  and (max-width: 1024px) {
+    @supports (--css: variables) {
+        .PageHeader--withBackground {
+            min-height: 176px;
+        }
+    }
+}

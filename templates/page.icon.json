@@ -1,0 +1,43 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "icons-with-text",
+      "blocks": {
+        "b274358e-1840-4e61-9587-ebb655a459ce": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/vanguard_icons_shoulder_marks.png",
+            "icon-text": "test1",
+            "url": "link"
+          }
+        },
+        "fe0e88ec-5fe9-4567-8838-9afbf84b0c67": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/vanguard_icons_medals-ribbons-mounts.png",
+            "icon-text": "a new image",
+            "url": "filter"
+          }
+        }
+      },
+      "block_order": [
+        "b274358e-1840-4e61-9587-ebb655a459ce",
+        "fe0e88ec-5fe9-4567-8838-9afbf84b0c67"
+      ],
+      "custom_css": [],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

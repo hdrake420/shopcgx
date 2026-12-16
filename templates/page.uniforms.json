@@ -1,0 +1,154 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "show_large": false,
+        "show_title": true
+      }
+    },
+    "retail_stores_faqs_8LXcbV": {
+      "type": "retail_stores_faqs",
+      "blocks": {
+        "faq_MTmxki": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Why have some uniforms and sizes been out of stock for over a year?",
+            "faqs_desc": "<p>The Defense Logistics Agency (DLA) is the sole authorized supplier of Coast Guard Uniforms. DLA works only with USA manufacturers. There is a nationwide shortage of fabric supply, and these authorized manufacturers are unable to deliver the fabric needed to make most uniforms. This is impacting items such as ODU’s, Wash And Wear Pants, Dress Pants, SDBs, Windbreakers, Male and Female Ties, and Winter Dress Blue Shirts. DLA has not provided an expected “get well” date for the supply chain.</p>"
+          }
+        },
+        "faq_LyhFFf": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Why is there limited availability of Vanguard uniform items?",
+            "faqs_desc": "<p>The demand for the newly created Coast Guard insignias is much higher than anticipated. There is a high level of demand for these insignias, and there is only one certified metal insignia supplier for USCG insignia. As soon as stock is available, it is made available on shopCGX.com for purchase. Some insignia items are made to order and are not carried in stock .</p>"
+          }
+        },
+        "faq_VnRXF4": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Why is there a lack of PHS (Public Health Service) uniform items in general?",
+            "faqs_desc": "<p>Public Health Service (PHS) elected to not pay for uniform services at the Coast Guard and looked to NEX for uniform support. Customers seeking PHS uniforms should buy them at NEX.</p>"
+          }
+        },
+        "faq_ygc7MD": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "When will CGX restock out-of-stock ODU trousers?",
+            "faqs_desc": "<p>The ODU is exclusively supplied by the Defense Logistics Agency (DLA). DLA prioritizes fulfillment to TRACEN Cape May and Academy ahead of CGX. Most sizes of ODU pants and coats are on backorder and will only be shipped once DLA meets their safety-stock requirements. DLA provides no anticipated timeline to fill CGX stocks.</p>"
+          }
+        },
+        "faq_pUGbYh": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "When will Winter Dress Blue Shirts become available?",
+            "faqs_desc": "<p>There is no available source of fabric for the WDB shirts. CDTO is working to certify a new source of fabric for this item. Once the fabric is certified, the fabric must be produced and sent to a manufacturer to produce shirts. Once fabric is available, cut, sewn, and delivery of finished shirts is dependent on manufacturer’s open production time. Historically, this can take several months.</p>"
+          }
+        },
+        "faq_FCn9Pq": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Is the Coast Guard Sun Hat/Boonie available?",
+            "faqs_desc": "<p>There are two types of Boonie Hats available for purchase on shopCGX.com Both are supplied by Propper. Please search for SKU 10010862750 and 10010747919.</p>"
+          }
+        },
+        "faq_DfFAgt": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "What is the standard Coast Guard uniform of the day?",
+            "faqs_desc": "<p>Service Dress Blue (SDB), Tropical Blue (TB), or Operational Dress Uniform (ODU). Commands may adjust based on weather, ceremony, or operational needs.</p>"
+          }
+        },
+        "faq_AV6Pnt": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Can Coast Guard members wear civilian clothing while on duty?",
+            "faqs_desc": "<p>Only in specific circumstances, such as legal or marine safety duties, and with command authorization. Grooming standards still apply when in civilian attire.</p>"
+          }
+        },
+        "faq_bX9DJD": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Are optional uniform items allowed?",
+            "faqs_desc": "<p>Yes. Items like the wooly-pully sweater and Service Dress Blue skirt are optional. However, commands cannot require their wear, and some items may not be appropriate in all settings.</p>"
+          }
+        },
+        "faq_3zd3ih": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "What uniforms can retired or separated personnel wear?",
+            "faqs_desc": "<p>Retired members may wear the dress uniform from their retirement date or current authorized uniforms at military ceremonies or patriotic events. Separated war service members have similar allowances.</p>"
+          }
+        },
+        "faq_PFhz8b": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "What are the Coast Guard regulations for wearing name tapes",
+            "faqs_desc": "<p>The cloth nametapes will consist of a nylon/cotton poplin material matching the Operational Dress Uniform (ODU) in CG Blue 3362 and white block letters 5/8 + 1/16 inch high by 5/16 inch wide military block letters.. Tapes will be sewn on with matching blue thread 1/16 inch from the edge with a minimum of six stitches per inch. Sew-on stitching will not run through the embroidered lettering</p>"
+          }
+              },
+        "OOS": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "For a list of out of stock uniform items please check the link below",
+            "faqs_desc": "<p>The current list of out of stock uniform items: <a href='https://shopcgx.com/pages/uniform-updates'>Out of Stock Uniforms</a></p>"
+          }
+        },
+        "OO6": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "How can I sign up for notification of when my item is back in stock?",
+            "faqs_desc": "<ol><li>Go to the item you require</li><li>If it is a stand-alone item and is out of stock, it will have a notify me button on the page. Follow the steps to submit.</li><li>If it is an item that comes in sizes and your size is out-of-stock, go ahead and click your size even though it is crossed out. You will then see the notify me button. Follow the steps to submit.</li></ol>"
+
+          }
+        },
+    
+        "007": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "What are the items in the Seabag I would need to buy?",
+            "faqs_desc": "<p>You can find all items in the Seabag listed <a href='https://shopcgx.com/pages/seabag-main'>here</a></p>"
+
+          }
+        }
+      },
+      "block_order": [
+        "faq_MTmxki",
+        "faq_LyhFFf",
+        "faq_VnRXF4",
+        "faq_ygc7MD",
+        "faq_pUGbYh",
+        "faq_FCn9Pq",
+        "faq_DfFAgt",
+        "faq_AV6Pnt",
+        "faq_bX9DJD",
+        "faq_3zd3ih",
+        "faq_PFhz8b",
+        "OOS", 
+        "OO6",
+        "007"
+      ],
+      "name": "Faqs",
+      "settings": {
+        "heading": "Uniforms",
+        "navigation_menu": "faqs-menu",
+        "faqs_mobile_haeding": "More in CGX Info"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "retail_stores_faqs_8LXcbV"
+  ]
+}

@@ -1,0 +1,121 @@
+  <div class="Container" id="top">
+    <header class="PageHeader">
+    <div class="SectionHeader SectionHeader--center">
+
+       {% if section.settings.flipBook_title %} <h1 class="SectionHeader__Heading Heading u-h1">{{ page.title }}</h1>{% endif %}
+
+    
+
+          <div style="text-align: center;display: block;float: none;">
+            <a href="{{ section.settings.button_link }}">
+              {% if section.settings.flipbook_image %}
+                <img src="{{ section.settings.flipbook_image | image_url }}" style="width: {{ section.settings.flipbook_image_width }}px;" alt="Flipbook image">
+              {% endif %}  
+            </a>
+        </div>
+    </div>
+
+  <script>
+      const queryString = window.location.search;
+      //console.log(queryString);
+      const urlParams = new URLSearchParams(queryString);
+      const email = urlParams.get('email')
+      console.log(email);
+      
+      
+      
+      const oderNum = urlParams.get('order')
+      console.log(oderNum);
+  </script>
+</header>
+
+
+<div class="PageContent subPageContent">
+    <div class="magazineWrap">
+      <iframe id="magazineIframe" src="{{ section.settings.flipbook_url }}"  seamless="seamless" scrolling="no" frameborder="0" allowtransparency="true" allowfullscreen="true"></iframe>
+    </div>
+
+  <div style="text-align: center; margin-top: 20px; padding: 20px;">
+
+    <a href="{{ section.settings.flipbook_url }}" target="_blank" class="Heading u-h4">
+      <strong>CLICK TO VIEW BROCHURE &gt;</strong>
+    </a>
+
+<div style="text-align: center;">To order items in this brochure, contact your local Coast Guard Exchange manager.</div>
+<div style="text-align: center;">If you do not have a local Coast Guard Exchange, email your order forms to<span style="color: #0079ae;"> <strong><a style="color: #0079ae;" href="mailto:unitgear@cgexchange.org" target="_blank">unitgear@cgexchange.org</a>  </strong> </span>
+</div>
+<div style="text-align: center;">To order super boots, contact your local Coast Guard Exchange manager with size information. If you do not have a local Coast Guard Exchange, order them on <a title="Coast Guard Exchange - shopCGX.com" href="https://shopcgx.com/"><strong><span style="color: #0078ae;">shopCGX.com</span></strong></a>.</div>
+<h3 style="text-align: center;"> Click on links below to download Unit Gear order forms.</h3>
+<p style="text-align: center; color: #3366ff;"><a title="Unit Gear Full Color and One Color Order Form" href="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/SINGLE_COLOR.xlsx?v=1786461814"><strong>Full Color and One Color Order Forms</strong></a></p>
+<p style="text-align: center; color: #3366ff;"><a title="Unit Gear Polo Order Form" href="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/POLO.xlsx?v=1786461768"><strong>Polo Order Form</strong></a></p>
+<p style="text-align: center; color: #3366ff;"><a title="Outerwear and Beanie Order Form" href="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/FLEECE__BEANIE_0911263.xlsx?v=1789146502"><strong>Outerwear and Beanie Order Form</strong></a></p>
+<p style="text-align: center; color: #3366ff;"><a title="Unit Gear Hardlines/Gifts and Yeti Order Forms" href="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/HARDLINES.xlsx?v=1786461714"><strong>Hardlines/Gifts and Yeti Order Forms</strong></a></p>
+
+</div>
+</div>
+
+
+</div>
+
+<link rel="stylesheet" href="{{ 'flip_book.css' | asset_url }}">
+
+<style>
+
+hr{
+  margin-bottom:50px;
+}
+
+.magazineWrap {
+    margin: 0;
+}
+
+</style>
+
+{% schema %}
+{
+  "name": "Flipbook Embed",
+  "settings": [
+    {
+      "type": "text",
+      "id": "flipbook_url",
+      "label": "Flipbook URL",
+      "default": "https://online.fliphtml5.com/ckhs/ajkh/"
+    },
+    {
+      "type": "checkbox",
+      "id": "flipBook_title",
+      "label": "Have the title on the Flipbook Page",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Flipbook Button Upload"
+    },
+    {
+      "type": "image_picker",
+      "id": "flipbook_image",
+      "label": "Upload Image"
+    },
+    {
+      "type": "text",
+      "id": "button_link",
+      "label": "Button URL",
+      "default": "https://"
+    },
+    {
+      "type": "range",
+      "id": "flipbook_image_width",
+      "label": "Image Width (px)",
+      "min": 100,
+      "max": 500,
+      "step": 10,
+      "default": 200
+    }
+  ],
+  "presets": [
+    {
+      "name": "Unit Flip Embed"
+    }
+  ]
+}
+{% endschema %}

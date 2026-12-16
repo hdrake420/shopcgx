@@ -1,0 +1,188 @@
+{{ 'unit-gear-order.css' | asset_url | stylesheet_tag }}
+
+<section data-section-id="unit-gear-order" data-section-type="unit-gear-order">
+  <div class="Container">
+    <div class="PageContent PageContent--narrow">
+
+      {% comment %}
+      Modal message window 
+      {% endcomment %}
+      <div
+        id="modal-results"
+        class="Modal"
+        aria-hidden="true"
+        role="dialog"
+        data-scrollable>
+        <button
+          id="modal-results-close"
+          class="Modal__Close Modal__Close--outside"
+          data-action="close-modal">
+          {%- render 'icon' with 'close' -%}
+        </button>
+      
+        <header class="Modal__Header">
+          <h3 id="modal-results-header" class="Modal__Title Heading u-h2"></h3>
+        </header>
+      
+        <div id="modal-results-content-wrapper" class="Modal__Content">
+          <p id="modal-results-content"></p>
+        </div>
+      </div>
+
+      {% render 'unit-gear-order-info' %}
+      
+      <form name="myForm" id="capForm" onsubmit="return false">
+        <input id="templateType" type="hidden" name="templateType" value="ball-cap" />
+        <h2>2 POINTS OF CONTACT REQUIRED</h2>
+        <div class="form-group poc1name">
+          <label for="poc1name">1st POC: Full Name &nbsp;<span>*</span></label>
+          <input type="text" id="poc1name" name="poc1name">
+        </div>
+        <div class="form-group poc1phone">
+          <label for="poc1phone">1st POC: Phone Number&nbsp;<span>*</span></label>
+          <input type="text" id="poc1phone" name="poc1phone">
+        </div>
+        <div class="form-group email">
+          <label for="poc1email">1st POC: Email Address&nbsp;<span>*</span></label>
+          <input type="text" id="email" name="poc1email">
+        </div>
+        <div class="form-group poc2name">
+          <label for="poc2name">2nd POC: Full Name&nbsp;<span>*</span></label>
+          <input type="text" id="poc2name" name="poc2name">
+        </div>
+        <div class="form-group poc2phone">
+          <label for="poc2phone">2nd POC: Phone Number&nbsp;<span>*</span></label>
+          <input type="text" id="poc2phone" name="poc2phone">
+        </div>
+        <div class="form-group email">
+          <label for="poc2email">2nd POC: Email Address&nbsp;<span>*</span></label>
+          <input type="text" id="poc2email" name="poc2email">
+        </div>
+        <h5>SHIPPING ADDRESS</h5>
+        <div class="form-group shippRadio">
+          <label for="elm_112" class="ty-control-group__title cm-required "><b>Shipping Destination</b>&nbsp;<span>*</span></label>
+          <div class="radioLine">
+            <input class="ty-form-builder__radio radio" checked="checked" type="radio" name="shippingDest" value="Ship to local CGX" >
+            <label for="shippingDest" class="ty-form-builder__radio-label">Ship To Local CGX</label>
+      
+            <input class="ty-form-builder__radio radio" type="radio" name="shippingDest" value="Ship to Unit" required>
+            <label for="shippingDest" class="ty-form-builder__radio-label">Ship To Unit</label>
+          </div>
+        </div>
+        <div class="form-group unitStore">
+          <label for="unitStore">Unit Name | Exchange Location (Store #)&nbsp;<span>*</span></label>
+          <input type="text" id="unitStore" name="unitStore">
+        </div>
+        <div class="form-group unitStore">
+          <label for="unitAdd">Address&nbsp;<span>*</span></label>
+          <input type="text" id="unitAdd" name="unitAdd">
+        </div>
+        <div class="form-group unitStore">
+          <label for="unitCity">City | APO | FPO:&nbsp;<span>*</span></label>
+          <input type="text" id="unitCity" name="unitCity">
+        </div>
+        <div class="form-group unitStore">
+          <label for="unitSt">State | AP | AA | AE:&nbsp;<span>*</span></label>
+          <input type="text" id="unitSt" name="unitSt">
+        </div>
+        <div class="form-group unitStore">
+          <label for="unitZip">Zip | APO | FPO:&nbsp;<span>*</span></label>
+          <input type="text" id="unitZip" name="unitZip">
+        </div>
+        <h5>BILLING ADDRESS</h5>
+        <div class="form-group shippRadio">
+          <label for="elm_112" class="ty-control-group__title cm-required "><b>Same as Shipping Address</b>&nbsp;<span>*</span></label>
+          <div class="radioLine">
+            <input class="ty-form-builder__radio radio" checked="checked" type="radio" name="billAddSame" value="Yes" id="radio1">
+            <label name="billAddSame" class="ty-form-builder__radio-label">YES&nbsp;&nbsp;</label>
+      
+            <input class="ty-form-builder__radio radio" type="radio" name="billAddSame" value="No" id="radio2">
+            <label name="billAddSame" class="ty-form-builder__radio-label">NO&nbsp;&nbsp;</label>
+          </div>
+        </div>
+        <div class="form-group unitStore">
+          <label for="billAdd">Billing Address&nbsp;<span class="hide">*</span></label>
+          <input type="text" id="billAdd" name="billAdd">
+        </div>
+        <div class="form-group unitStore">
+          <label for="billCity">City | APO | FPO:&nbsp;<span class="hide">*</span></label>
+          <input type="text" id="billCity" name="billCity">
+        </div>
+        <div class="form-group unitStore">
+          <label for="billSt">State | AP | AA | AE:&nbsp;<span class="hide">*</span></label>
+          <input type="text" id="billSt" name="billSt">
+        </div>
+        <div class="form-group unitStore">
+          <label for="billZip">Zip | APO | FPO:&nbsp;<span class="hide">*</span></label>
+          <input type="text" id="billZip" name="billZip">
+        </div>
+        <hr class="ty-form-builder__separator">
+        <div class="ty-control-group">
+          <label for="elm_269" class="ty-control-group__title cm-required "><b>Color</b>&nbsp;<span>*</span></label>
+          <div class="radioLine">
+            <input class="ty-form-builder__radio radio" checked="checked" type="radio" name="color" value="Navy">
+            <label class="ty-form-builder__radio-label" for="color">Navy&nbsp;&nbsp;($16.99 ea.)</label>
+      
+            <input class="ty-form-builder__radio radio" type="radio" name="color" value="Coyote">
+            <label class="ty-form-builder__radio-label" for="color">Coyote&nbsp;&nbsp; ($22.99 ea.)</label>
+      
+            <input class="ty-form-builder__radio radio" type="radio" name="color" value="Red">
+            <label class="ty-form-builder__radio-label" for="color">Red ($22.99 ea.)&nbsp;&nbsp;</label>
+          </div>
+        </div>
+        <h5 class="ty-subheader">SIZE QUANTITIES REQUIRED (Unused fields should contain a value of "0")</h5>
+           <div class="form-group unitStore input__small">
+          <label for="sizeSM"># SMALL: 6-3/8 thru 6-3/4 (20" thru 21-1/4")&nbsp;<span>*</span></label>
+          <input type="number" id="sizeSM" name="sizeSM" step="1" min="0" value="0">
+        </div>
+        <div class="form-group unitStore input__small">
+          <label for="sizeMD"># MEDIUM: 6-7/8 thru 7-1/8 (21-5/8" thru 22-3/8")&nbsp;<span>*</span></label>
+          <input stype="number" id="sizeMD" name="sizeMD" step="1" min="0" value="0">
+        </div>
+        <div class="form-group unitStore input__small">
+          <label for="sizeLG"># LARGE: 7-1/4 thru 7-1/2 (22-3/4" thru 23-1/2")&nbsp;<span>*</span></label>
+          <input type="number" id="sizeLG" name="sizeLG" step="1" min="0" value="0">
+        </div>
+        <div class="form-group unitStore input__small">
+          <label for="sizeXLG"># X LARGE: 7-5/8 thru 8 (23-7/8" thru 25")&nbsp;<span>*</span></label>
+          <input type="number" id="sizeXLG" name="sizeXLG" step="1" min="0" value="0">
+        </div>
+        <hr class="ty-form-builder__separator">
+        <h5 class="ty-subheader">CUSTOM EMBROIDERY</h5>
+        <div class="form-group unitStore">
+          <label for="custom">UNIT lettering is limited to 17 CHARACTERS MAX - inclusive of spacing, periods and hyphens (Refer to example
+            above)&nbsp;<span>*</span></label>
+          <input type="text" id="custom" name="custom" maxlength="17">
+        </div>
+        <div class="form-group checkBox bottomCheck">
+          <div class="radioLine">
+            <label for="verify">I have verified the information above.&nbsp;<span>*</span></label>
+            <input id="verify" class="ty-form-builder__checkbox checkbox" type="checkbox" name="verify" value="Yes">
+          </div>
+        </div>
+      
+        <div class="form-group submit-btn">
+          <button id="unit-gear-submit" type="submit" class="Form__Submit Button Button--primary capButton">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script src="{{ 'unit-gear-order.js' | asset_url }}" defer></script>
+<script>
+  $(document).ready(function() {
+    $('#radio1').click(function() {
+      $('.hide').removeClass('show'); 
+    });
+    
+    $('#radio2').click(function() {
+      $('.hide').addClass('show').siblings().removeClass('hide');  
+    });
+
+    $("#modal-results-close").click(function() {
+      document.getElementById("modal-results").ariaHidden = true;
+      document.querySelector('.PageOverlay').classList.remove("is-visible");
+    });
+  }); 
+</script>

@@ -1,0 +1,90 @@
+{%- comment -%}
+  Collection heading/intro text block, driven by collection metafields (namespace: custom) by default.
+  Enable "Override Metafields with Customizer Settings" in the section settings to drive it from the
+  theme editor instead, same pattern as sections/collection-banner.liquid.
+
+  Split out from sections/collection-banner.liquid so it can be positioned independently on the page
+  (e.g. at the bottom, below the product grid), instead of always sitting under the banner image.
+{%- endcomment -%}
+
+{% assign below_heading = collection.metafields.custom.collection_heading.value %}
+
+{% assign below_intro = blank %}
+{% assign collection_intro_metafield = collection.metafields.custom.collection_intro %}
+{% if collection_intro_metafield %}
+  {% assign below_intro = collection_intro_metafield | metafield_tag %}
+{% endif %}
+
+{% if section.settings.override_metafields %}
+  {% assign below_heading = section.settings.below_heading %}
+  {% assign below_intro = section.settings.below_intro | newline_to_br %}
+{% endif %}
+
+{% if below_heading != blank or below_intro != blank %}
+  <div class="CollectionInfoBelow">
+    <div class="CollectionInfoBelow__Inner Container">
+      {% if below_heading != blank %}
+        <h2 class="CollectionInfoBelow__Heading Heading u-h1">{{ below_heading }}</h2>
+      {% endif %}
+      {% if below_intro != blank %}
+        <div class="CollectionInfoBelow__Intro Rte">{{ below_intro }}</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <style>
+    .CollectionInfoBelow {
+      background-color: #000;
+      color: #fff;
+    }
+
+    .CollectionInfoBelow__Inner {
+      max-width: 1200px;
+      text-align: center;
+      padding-top: 40px;
+      padding-bottom: 40px;
+    }
+
+    .CollectionInfoBelow__Heading {
+      color: #fff;
+    }
+
+    .CollectionInfoBelow__Intro {
+      color: #fff;
+      text-align: justify;
+    }
+  </style>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Collection Info Below",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "By default this section reads the collection_heading and collection_intro metafields (namespace: custom). Turn on the override below to control it from this editor instead."
+    },
+    {
+      "type": "checkbox",
+      "id": "override_metafields",
+      "label": "Override Metafields with Customizer Settings",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "below_heading",
+      "label": "Heading (H1)"
+    },
+    {
+      "type": "textarea",
+      "id": "below_intro",
+      "label": "Intro text"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Info Below"
+    }
+  ]
+}
+{% endschema %}

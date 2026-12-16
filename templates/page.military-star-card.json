@@ -1,0 +1,143 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "show_large": false,
+        "show_title": true
+      }
+    },
+    "retail_stores_faqs_48Nqz4": {
+      "type": "retail_stores_faqs",
+      "blocks": {
+        "faq_XNqBDi": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Who is eligible to use a Military Star Card?",
+            "faqs_desc": "<p>Active duty military members, retirees, National Guard and Reserve members, military family members, and certain Department of Defense civilians are eligible. Eligibility aligns with military exchange shopping privileges.</p>"
+          }
+        },
+        "faq_nXhLtx": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Where can the Military Star Card be used?",
+            "faqs_desc": "<p>It can be used at military exchanges (Army & Air Force Exchange, Navy Exchange, Marine Corps Exchange, and Coast Guard Exchange), ShopMyExchange.com, MyNavyExchange.com, ShopCGX.com, exchange gas stations, and some commissary locations (for fuel and qualifying purchases).</p>"
+          }
+        },
+        "faq_ypMgJt": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "What are the benefits of using a Military Star Card?",
+            "faqs_desc": "<p>Benefits include no annual fee, low interest rates, discounts at exchange gas stations, 10% off first day purchases, and special promotional offers. Free standard shipping when the purchase is made using the Military Star card as a form of payment on <em>shopmyexchange.com</em>, myNavyExchange.com and ShopCGX.com It also helps support morale, welfare, and recreation (MWR) programs.</p>"
+          }
+        },
+        "faq_YJmFRp": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Is there a rewards program with the Military Star Card?",
+            "faqs_desc": "<p>Yes. Cardholders earn 2 points for every $1 spent with the card. Every 2,000 points = $20 exchange rewards card. At this time we do not accept Military Star Rewards online,  they can only be used in store.</p>"
+          }
+        },
+        "faq_gWBGYz": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Can the Military Star Card be used at civilian stores or online retailers?",
+            "faqs_desc": "<p>No. The card is only valid at military exchanges and affiliated websites. It cannot be used at non-military retailers or for general online shopping.</p>"
+          }
+        },
+        "faq_K4WxXC": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Can I pay for uniform items with the Military Star Card?",
+            "faqs_desc": "<p>Yes. Eligible uniform purchases at participating exchanges and online (e.g., ShopCGX.com) can be charged to the card.</p>"
+          }
+        },
+        "faq_7hhEFY": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "What happens if I miss a payment or carry a balance?",
+            "faqs_desc": "<p>Interest is charged on unpaid balances, but rates are typically lower than most commercial credit cards. Delinquency may affect future use and credit history.</p>"
+          }
+        },
+        "faq_tULxeM": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Can new recruits or cadets get a Military Star Card?",
+            "faqs_desc": "<p>Yes, as long as they have exchange privileges. Approval is subject to credit evaluation.</p>"
+          }
+        },
+        "faq_eRa67M": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "How can I apply for a Military Star Card?",
+            "faqs_desc": "<p>You can apply online at <a href=\"https://www.myecp.com/\" target=\"_blank\" title=\"https://www.myecp.com/\">MyECP.com </a>or in person at any participating military exchange customer service desk.</p>"
+          }
+        },
+        "faq_mpCbit": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Who manages the Military Star Card program?",
+            "faqs_desc": "<p>The card is administered by the Army and Air Force Exchange Service (AAFES) on behalf of all participating military exchanges.</p>"
+          }
+        },
+        "faq_KhwWnz": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Can I use my Military Star Card to make a purchase?",
+            "faqs_desc": "<p>Yes, you can use your Military Star Card for payment.  To use your card, simply scroll to the bottom of the checkout page to continue as a guest. On the next page you will enter the FIRST 5 digits of your Military Star card to receive FREE SHIPPING. On the continue to payment page you will enter your Military Star Card number and information to complete your order.</p>"
+          }
+        },
+        "faq_t6kCGB": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "What can you use your Military Star Card for?",
+            "faqs_desc": "<p>The Military Star Card is a store credit card that can be used at all military exchanges and commissaries. This includes:</p><ul><li>Army & Air Force Exchange Service (AAFES)</li><li>Navy Exchange (NEX)</li><li>Marine Corps Exchange (MCX)</li><li>Coast Guard Exchange (CGX)</li><li>Online at websites like ShopMyExchange.com, MyNavyExchange.com, and ShopCGX.com</li><li>Exchange gas stations and Express locations</li><li>Exchange food courts and other mall vendors on base</li></ul>"
+          }
+        },
+        "faq_AR6er7": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Is the Military Star Card a good deal?",
+            "faqs_desc": "<p>Whether the Military Star Card is a \"good deal\" depends on your individual financial situation and how you use it.</p><p><strong>Potential benefits include:</strong></p><ul><li><strong>Low APR:</strong> The Military Star Card has a competitive APR compared to many other retail credit cards.</li><li><strong>No Fees:</strong> It typically has no annual, late, or over-limit fees.</li><li><strong>Rewards and Discounts:</strong> Cardholders receive exclusive benefits like 2% rewards on most purchases, a 5-cent discount per gallon at Exchange gas stations, and a 10% discount at participating Exchange restaurants.</li><li><strong>Interest-Free Plans:</strong> It offers 0% interest on military clothing purchases up to $1,000 and special promotional financing on large purchases like electronics or furniture.</li><li><strong>Building Credit:</strong> For young service members with little to no credit history, the card can be an effective tool for building credit responsibly.</li></ul>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_XNqBDi",
+        "faq_nXhLtx",
+        "faq_ypMgJt",
+        "faq_YJmFRp",
+        "faq_gWBGYz",
+        "faq_K4WxXC",
+        "faq_7hhEFY",
+        "faq_tULxeM",
+        "faq_eRa67M",
+        "faq_mpCbit",
+        "faq_KhwWnz",
+        "faq_t6kCGB",
+        "faq_AR6er7"
+      ],
+      "name": "Faqs",
+      "settings": {
+        "heading": "Military Star Card",
+        "navigation_menu": "faqs-menu",
+        "faqs_mobile_haeding": "More in CGX Info"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "retail_stores_faqs_48Nqz4"
+  ]
+}

@@ -1,0 +1,51 @@
+Hello from Section file
+
+{%  for block in section.blocks %}
+  {%- render block -%}
+  <img src="{{ block.settings.image | img_url:'master' }}" />
+<a href="{{ block.settings.url }}">{{ block.settings.icon-text }}</a>
+{% endfor %}
+
+{% schema %}
+  {
+    "name": "Icons with Text",
+    "settings":  [
+      
+    ],
+    "blocks":[
+      {
+       "type" : "image",
+        "name" : "image block",
+        "settings":[
+          {
+            "type" : "image_picker",
+            "label" : "Icon",
+            "id": "image"
+          },
+            {
+          "type" : "text",
+          "label": "Icon Text",
+          "id" : "icon-text"
+        }, 
+      {
+        "type" : "text",
+        "label" : "URL",
+        "id" : "url"
+        
+      }
+          
+        ]
+        
+      }
+   
+    ], 
+    "presets": [
+    {
+      "category": "Image",
+      "name": "Image with text block",
+      "settings": {}
+    }
+  ]
+  }
+{% endschema %}
+

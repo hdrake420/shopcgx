@@ -1,0 +1,205 @@
+{% comment %}
+  Section: Bulk Order Form
+  Wrapped in Patron Validation (Requires Logged-in 'U' Level User)
+{% endcomment %}
+
+{%- assign customer_privilege = customer.metafields.patron_validation.privilege_code -%}
+{%- assign is_valid_uniform = false -%}
+{%- if customer_privilege == 'U' -%}
+  {%- assign is_valid_uniform = true -%}
+{%- endif -%}
+
+{% if customer and is_valid_uniform %}
+
+  {{ 'seabag.css' | asset_url | stylesheet_tag }}
+
+  {% assign combined_handles = "," %}
+  {% assign total_items = 0 %}
+  {% assign max_items = 100 %}
+
+  <div class="bulk-order-container" id="bulk-order-form">
+    <h1 class="bulk-title">{{ page.title }}</h1>
+    
+    <div class="product-list">
+
+      {% comment %} --- LOOP 1: Female Seabag Collection --- {% endcomment %}
+      {% paginate collections['female-seabag-collection'].products by 250 %}
+        {% for product in collections['female-seabag-collection'].products %}
+          {% if total_items >= max_items %}{% break %}{% endif %}
+          
+          {% assign handle_check = "," | append: product.handle | append: "," %}
+          {% unless combined_handles contains handle_check %}
+            {% assign combined_handles = combined_handles | append: product.handle | append: "," %}
+            {% assign total_items = total_items | plus: 1 %}
+            
+            {% comment %} Render Product {% endcomment %}
+            {% assign current_variant = product.selected_or_first_available_variant | default: product.variants.first %}
+            {% assign clean_current_variant_title = current_variant.title | replace: ' / NO COLOR', '' | replace: 'NO COLOR / ', '' | replace: 'NO COLOR', '' | replace: ' / No Color', '' | replace: 'No Color / ', '' | replace: 'No Color', '' | replace: ' / No color', '' | replace: 'No color / ', '' | replace: 'No color', '' | replace: ' / no color', '' | replace: 'no color / ', '' | replace: 'no color', '' | strip %}
+            
+            <div class="product-item">
+              <div class="checkbox-col">
+                <input type="checkbox" class="item-checkbox" style="{% unless current_variant.available %}display:none;{% endunless %}" data-price="{{ current_variant.price }}" data-product-title="{{ product.title | escape }}" data-variant-title="{{ clean_current_variant_title | escape }}" value="{{ current_variant.id }}">
+              </div>
+              <div class="info-col">
+                 <a href="{{ product.url }}" target="_blank" class="product-title-link">{{ product.title }}</a>
+                 {% unless product.has_only_default_variant %}
+                   <div>
+                     <select class="variant-select" onchange="updateProductRow(this)">
+                       {% for variant in product.variants %}
+                         {% assign clean_variant_title = variant.title | replace: ' / NO COLOR', '' | replace: 'NO COLOR / ', '' | replace: 'NO COLOR', '' | replace: ' / No Color', '' | replace: 'No Color / ', '' | replace: 'No Color', '' | replace: ' / No color', '' | replace: 'No color / ', '' | replace: 'No color', '' | replace: ' / no color', '' | replace: 'no color / ', '' | replace: 'no color', '' | strip %}
+                         <option value="{{ variant.id }}" data-price="{{ variant.price }}" data-title="{{ clean_variant_title | escape }}" data-available="{{ variant.available }}" {% if variant.id == current_variant.id %}selected{% endif %}>
+                           {{ clean_variant_title }} {% unless variant.available %} (Out of Stock){% endunless %}
+                         </option>
+                       {% endfor %}
+                     </select>
+                   </div>
+                 {% endunless %}
+                 <div class="item-price" data-base-price="{{ current_variant.price }}">{{ current_variant.price | money }}</div>
+                 <div class="oos-notify-wrapper" style="margin-top: 12px;">
+                   {% for variant in product.variants %}
+                     {% unless variant.available %}
+                       <a href="{{ product.url }}?variant={{ variant.id }}" target="_blank" class="variant-notify variant-notify-{{ variant.id }} notifyButtonStyle btn button Button button-primary Button-primary button--primary Button--primary" style="{% if variant.id == current_variant.id %}display:inline-flex;{% else %}display:none;{% endif %} justify-content: center; align-items: center; text-decoration: none; padding: 10px 16px; font-size: 0.875rem;">
+                         Notify Me When Available
+                       </a>
+                     {% endunless %}
+                   {% endfor %}
+                 </div>
+              </div>
+              <div class="image-col">
+                {% if product.featured_image %}
+                  <img src="{{ product.featured_image | image_url: width: 120 }}" alt="{{ product.title | escape }}" loading="lazy" class="list-item-image">
+                {% endif %}
+              </div>
+            </div>
+
+          {% endunless %}
+        {% endfor %}
+      {% endpaginate %}
+
+      {% comment %} --- LOOP 2: Tagged Seabag Items (Minus Male) --- {% endcomment %}
+      {% paginate collections['all'].products by 250 %}
+        {% for product in collections['all'].products %}
+          {% if total_items >= max_items %}{% break %}{% endif %}
+          
+          {% assign product_tags = product.tags | join: ',' | downcase %}
+          {% assign product_title_downcase = product.title | downcase %}
+          
+          {% if product_tags contains 'seabag' %}
+            {% unless product_title_downcase contains 'male' or product_title_downcase contains 'mens' or product_title_downcase contains "men's" %}
+              
+              {% assign handle_check = "," | append: product.handle | append: "," %}
+              {% unless combined_handles contains handle_check %}
+                {% assign combined_handles = combined_handles | append: product.handle | append: "," %}
+                {% assign total_items = total_items | plus: 1 %}
+                
+                {% comment %} Render Product {% endcomment %}
+                {% assign current_variant = product.selected_or_first_available_variant | default: product.variants.first %}
+                {% assign clean_current_variant_title = current_variant.title | replace: ' / NO COLOR', '' | replace: 'NO COLOR / ', '' | replace: 'NO COLOR', '' | replace: ' / No Color', '' | replace: 'No Color / ', '' | replace: 'No Color', '' | replace: ' / No color', '' | replace: 'No color / ', '' | replace: 'No color', '' | replace: ' / no color', '' | replace: 'no color / ', '' | replace: 'no color', '' | strip %}
+                
+                <div class="product-item">
+                  <div class="checkbox-col">
+                    <input type="checkbox" class="item-checkbox" style="{% unless current_variant.available %}display:none;{% endunless %}" data-price="{{ current_variant.price }}" data-product-title="{{ product.title | escape }}" data-variant-title="{{ clean_current_variant_title | escape }}" value="{{ current_variant.id }}">
+                  </div>
+                  <div class="info-col">
+                     <a href="{{ product.url }}" target="_blank" class="product-title-link">{{ product.title }}</a>
+                     {% unless product.has_only_default_variant %}
+                       <div>
+                         <select class="variant-select" onchange="updateProductRow(this)">
+                           {% for variant in product.variants %}
+                             {% assign clean_variant_title = variant.title | replace: ' / NO COLOR', '' | replace: 'NO COLOR / ', '' | replace: 'NO COLOR', '' | replace: ' / No Color', '' | replace: 'No Color / ', '' | replace: 'No Color', '' | replace: ' / No color', '' | replace: 'No color / ', '' | replace: 'No color', '' | replace: ' / no color', '' | replace: 'no color / ', '' | replace: 'no color', '' | strip %}
+                             <option value="{{ variant.id }}" data-price="{{ variant.price }}" data-title="{{ clean_variant_title | escape }}" data-available="{{ variant.available }}" {% if variant.id == current_variant.id %}selected{% endif %}>
+                               {{ clean_variant_title }} {% unless variant.available %} (Out of Stock){% endunless %}
+                             </option>
+                           {% endfor %}
+                         </select>
+                       </div>
+                     {% endunless %}
+                     <div class="item-price" data-base-price="{{ current_variant.price }}">{{ current_variant.price | money }}</div>
+                     <div class="oos-notify-wrapper" style="margin-top: 12px;">
+                       {% for variant in product.variants %}
+                         {% unless variant.available %}
+                           <a href="{{ product.url }}?variant={{ variant.id }}" target="_blank" class="variant-notify variant-notify-{{ variant.id }} notifyButtonStyle btn button Button button-primary Button-primary button--primary Button--primary" style="{% if variant.id == current_variant.id %}display:inline-flex;{% else %}display:none;{% endif %} justify-content: center; align-items: center; text-decoration: none; padding: 10px 16px; font-size: 0.875rem;">
+                             Notify Me When Available
+                           </a>
+                         {% endunless %}
+                       {% endfor %}
+                     </div>
+                  </div>
+                  <div class="image-col">
+                    {% if product.featured_image %}
+                      <img src="{{ product.featured_image | image_url: width: 120 }}" alt="{{ product.title | escape }}" loading="lazy" class="list-item-image">
+                    {% endif %}
+                  </div>
+                </div>
+
+              {% endunless %}
+            {% endunless %}
+          {% endif %}
+        {% endfor %}
+      {% endpaginate %}
+
+    </div>
+
+    <!-- Order Recap Section -->
+    <div id="recap-container" class="recap-container hidden">
+      <h3 class="recap-title">Selected Items:</h3>
+      <ul id="recap-list" class="recap-list">
+        <!-- JavaScript will populate selected items here -->
+      </ul>
+    </div>
+
+    <!-- Sticky Footer for Total & Submission -->
+    <div class="bulk-sticky-footer">
+      <div class="total-text">
+        Total: <span id="cart-total-display">{{ 0 | money }}</span>
+      </div>
+      <button id="add-selected-to-cart" class="add-btn">
+        Add Selected to Cart
+      </button>
+    </div>
+  </div>
+
+{% else %}
+  
+  <!-- Invalid Patron or Logged Out State -->
+  <div class="Container" style="max-width: 800px; margin: 60px auto; padding: 20px; text-align: center;">
+    <header class="PageHeader">
+      <div class="SectionHeader SectionHeader--center">
+        
+        {% if customer %}
+          <h1 class="SectionHeader__Heading Heading u-h1">You do not have permission to view this page.</h1>
+          <p class="SectionHeader--center" style="margin-top: 16px;">You must be an authorized Uniform Shopper to view this collection.</p>
+          <p class="SectionHeader--center">Please navigate back to continue shopping for other permissible merchandise. If you believe this is a mistake, please feel free to chat with our customer support team.</p>
+          
+        {% else %}
+          <h1 class="SectionHeader__Heading Heading u-h1">Please log in to continue.</h1>
+          <p class="SectionHeader--center" style="margin-top: 16px;">You must be logged in as an authorized Uniform Shopper to ensure you have permission to view this page.</p>
+          
+          <form method="GET" action="/account/login" style="margin-top: 24px;">
+            <input type="hidden" name="return_to" value="{{ request.path }}">
+            <button type="submit" class="Button Button--primary Button--full" style="max-width: 300px; margin: 0 auto;">
+              Log In
+            </button>
+          </form>
+        {% endif %}
+        
+      </div>
+    </header>
+  </div>
+
+{% endif %}
+
+<!-- Link to external JavaScript -->
+<script src="{{ 'seabag.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Bulk Order Form",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Bulk Order Form"
+    }
+  ]
+}
+{% endschema %}

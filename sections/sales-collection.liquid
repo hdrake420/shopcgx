@@ -1,0 +1,231 @@
+<script>
+  let unxCollectionTitle = `{{ collection.title }}`;
+  console.log("helooo___");
+</script>
+
+<style>
+  @media (min-width: 1140px) {
+    .Pagination {
+      margin: 270px 0;
+    }
+  }
+  .collection-filters-form {
+    /* display: none; */
+  }
+
+  .mkWhite{
+  
+  background-color:#FFF;}
+  
+</style>
+
+{%- if section.settings.show_layout_switch -%}
+  {%- assign desktop_items_per_row = cart.attributes.collection_desktop_items_per_row | default: section.settings.grid_desktop_items_per_row | times: 1 -%}
+  {%- assign mobile_items_per_row  = cart.attributes.collection_mobile_items_per_row | default: section.settings.grid_mobile_items_per_row | times: 1 -%}
+  {%- if desktop_items_per_row >= 3 and desktop_items_per_row != section.settings.grid_desktop_items_per_row -%}
+    {%- assign desktop_items_per_row = section.settings.grid_desktop_items_per_row -%}
+  {%- endif -%}
+{%- else -%}
+  {%- assign desktop_items_per_row = section.settings.grid_desktop_items_per_row | times: 1 -%}
+  {%- assign mobile_items_per_row  = section.settings.grid_mobile_items_per_row | times: 1 -%}
+{%- endif -%}
+
+{%- if desktop_items_per_row == 4 -%}
+  {%- assign tablet_items_per_row = 3 -%}
+{%- else -%}
+  {%- assign tablet_items_per_row = 2 -%}
+{%- endif -%}
+
+{%- capture collection_inner -%}
+  {%- if collection.products_count > 0 -%}
+    {%- paginate collection.products by section.settings.grid_items_per_page -%}
+      <div class="ProductListWrapper">
+        <div class="ProductList ProductList--grid {% if paginate.pages > 1 %}ProductList--removeMargin{% endif %} Grid"
+             data-mobile-count="{{ mobile_items_per_row }}"
+             data-desktop-count="{{ desktop_items_per_row }}">
+
+          {%- comment -%}
+            SHOW RULE:
+            - Products tagged "Uniforms" (any case) → show (even with 0).
+            - All other products → show only if TOTAL tracked inventory across variants > 0.
+          {%- endcomment -%}
+          {%- for product in collection.products -%}
+            {%- assign is_uniforms = false -%}
+            {%- for tag in product.tags -%}
+              {%- assign tag_clean = tag | strip | downcase -%}
+              {%- if tag_clean == 'uniforms' -%}
+                {%- assign is_uniforms = true -%}
+                {%- break -%}
+              {%- endif -%}
+            {%- endfor -%}
+
+            {%- assign total_tracked_qty = 0 -%}
+            {%- for v in product.variants -%}
+              {%- if v.inventory_management != blank -%}
+                {%- assign qty = v.inventory_quantity | default: 0 -%}
+                {%- if qty > 0 -%}
+                  {%- assign total_tracked_qty = total_tracked_qty | plus: qty -%}
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+
+            {%- if is_uniforms or total_tracked_qty > 0 -%}
+              <div data-id="{{ product.id }}" class="Grid__Cell 1/{{ mobile_items_per_row }}--phone 1/{{ tablet_items_per_row }}--tablet-and-up 1/{{ desktop_items_per_row }}--{% if section.settings.filter_position == 'drawer' %}lap-and-up{% else %}desk{% endif %}">
+                {%- render 'product-item',
+                    product: product,
+                    show_product_info: true,
+                    show_vendor: section.settings.show_vendor,
+                    show_color_swatch: section.settings.show_color_swatch,
+                    show_labels: true -%}
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+      {%- render 'pagination', paginate: paginate -%}
+    {%- endpaginate -%}
+  {%- else -%}
+    <div class="EmptyState">
+      <div class="Container">
+        <h1 class="EmptyState__Title Heading u-h5">{{ 'collection.general.no_products' | t }}</h1>
+        <button class="EmptyState__Action Button Button--primary" data-action="clear-filters" data-url="{{ collection.url }}?sort_by={{ sort_by }}">{{ 'collection.general.reset' | t }}</button>
+      </div>
+    </div>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+{%- assign active_filters_count = 0 -%}
+{%- for filter in collection.filters -%}
+  {%- if filter.type == 'list' -%}
+    {%- assign active_filters_count = active_filters_count | plus: filter.active_values.size -%}
+  {%- elsif filter.type == 'price_range' -%}
+    {%- if filter.min_value.value or filter.max_value.value -%}
+      {%- assign active_filters_count = active_filters_count | plus: 1 -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- capture section_settings -%}
+{
+  "sectionId": {{ section.id | json }},
+  "filterPosition": {{ section.settings.filter_position | json }}
+}
+{%- endcapture -%}
+
+<section data-section-id="{{ section.id }}" data-section-type="collection" data-section-settings='{{ section_settings }}'>
+  {%- if collection.all_products_count > 0 or section.settings.show_collection_image_regardless_of_product_count -%}
+    {%- if section.settings.show_collection_image and collection.image and collection.template_suffix != 'no-image' -%}
+      <div class="FlexboxIeFix">
+        <header class="PageHeader PageHeader--withBackground mkWhite {% if section.settings.collection_image_size != 'normal' %}PageHeader--{{ section.settings.collection_image_size }}{% endif %}">
+          <div class="PageHeader__ImageWrapper Image--lazyLoad Image--fadeIn {% if section.settings.apply_overlay %}Image--contrast{% endif %}"
+               data-optimumx="1.2"
+               data-bgset="{{ collection.image | img_url: 'x600' }} 600w, {{ collection.image | img_url: '800x' }} 800w, {{ collection.image | img_url: '1200x' }} 1200w, {{ collection.image | img_url: '1400x' }} 1400w, {{ collection.image | img_url: '1600x' }} 1600w">
+          </div>
+          <noscript>
+            <div class="PageHeader__ImageWrapper {% if section.settings.apply_overlay %}Image--contrast{% endif %}" style="background-image: url({{ collection.image | img_url: '800x' }})"></div>
+          </noscript>
+          {%- if section.settings.show_collection_info -%}
+            <div class="Container">
+              <div class="SectionHeader SectionHeader--center">
+                {%- if section.settings.show_collection_title -%}
+                  <h1 class="SectionHeader__Heading Heading u-h1">{{ collection.title }}</h1>
+                {%- endif -%}
+                {%- if collection.description != blank -%}
+                  <div class="SectionHeader__Description Rte">{{- collection.description -}}</div>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+        </header>
+      </div>
+    {%- elsif section.settings.show_collection_info -%}
+      <header class="PageHeader">
+        <div class="Container">
+          <div class="SectionHeader SectionHeader--center">
+            {%- if section.settings.show_collection_title -%}
+              <h1 class="SectionHeader__Heading Heading u-h1">{{ collection.title }}</h1>
+            {%- endif -%}
+            {%- if collection.description != blank -%}
+              <div class="SectionHeader__Description Rte">{{- collection.description -}}</div>
+            {%- endif -%}
+          </div>
+        </div>
+      </header>
+    {%- endif -%}
+  {%- endif -%}
+
+  <div class="CollectionMain">
+    <div class="CollectionInner">
+      <div class="CollectionInner__Sidebar hidden-pocket">
+        <div id="cloud_search_filters_sidebar"></div>
+      </div>
+      <div class="CollectionInner__Products">
+        {{ collection_inner }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<link rel="stylesheet" href="{{ 'collection__filter.css' | asset_url }}">
+<script src="{{ 'collection__filter.min.js' | asset_url }}" async></script>
+
+{% schema %}
+{
+  "name": "Collection page",
+  "class": "shopify-section--bordered",
+  "settings": [
+    { "type": "checkbox", "id": "show_collection_info", "label": "Show collection info", "default": true },
+    { "type": "checkbox", "id": "show_collection_title", "label": "Show collection title", "default": true },
+    { "type": "checkbox", "id": "show_collection_image", "label": "Show collection image", "default": false },
+    { "type": "checkbox", "id": "show_collection_image_regardless_of_product_count", "label": "Show collection image regardless of product count", "default": false },
+    { "type": "checkbox", "id": "apply_overlay", "label": "Apply overlay on image", "info": "This can improve text visibility.", "default": true },
+    { "type": "checkbox", "id": "show_color_swatch", "label": "Show color swatch", "info": "Some colors appear white? [Learn more](http://support.maestrooo.com/article/80-product-uploading-custom-color-for-color-swatch).", "default": false },
+    { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": false },
+    {
+      "type": "select", "id": "collection_image_size", "label": "Collection image size",
+      "options": [
+        { "value": "small", "label": "Small" },
+        { "value": "normal", "label": "Normal" },
+        { "value": "large", "label": "Large" }
+      ],
+      "default": "normal"
+    },
+    { "type": "header", "content": "Toolbar" },
+    { "type": "checkbox", "id": "show_sort_by", "label": "Show sort by", "default": true },
+    { "type": "checkbox", "id": "show_layout_switch", "label": "Show layout switch" },
+    {
+      "type": "select", "id": "toolbar_position", "label": "Position",
+      "options": [
+        { "value": "top", "label": "Top" },
+        { "value": "bottom", "label": "Bottom" }
+      ],
+      "default": "top"
+    },
+    { "type": "header", "content": "Filters" },
+    { "type": "checkbox", "id": "show_filters", "label": "Show filters", "info": "[Customize filters](/admin/menus)", "default": true },
+    { "type": "checkbox", "id": "show_filter_color_swatch", "label": "Show filter color swatch", "info": "Transform color filters to swatches.", "default": true },
+    { "type": "checkbox", "id": "expand_filters", "label": "Expand filters on desktop", "default": true },
+    {
+      "type": "select", "id": "filter_position", "label": "Desktop position",
+      "options": [
+        { "value": "sidebar", "label": "Sidebar" },
+        { "value": "drawer", "label": "Drawer" }
+      ],
+      "default": "sidebar"
+    },
+    { "type": "link_list", "id": "filter_menu", "label": "Quick links", "info": "This menu won't show dropdown items." },
+    { "type": "header", "content": "Grid" },
+    { "type": "range", "id": "grid_items_per_page", "label": "Products per page", "min": 4, "max": 48, "step": 4, "default": 16 },
+    {
+      "type": "select", "id": "grid_mobile_items_per_row", "label": "Products per row (mobile)",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "2"
+    },
+    { "type": "range", "min": 2, "max": 4, "id": "grid_desktop_items_per_row", "label": "Products per row (desktop)", "default": 4 }
+  ]
+}
+{% endschema %}

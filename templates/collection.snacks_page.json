@@ -1,0 +1,76 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "abf99976-ae72-4211-aef0-8901da75e0f6": {
+      "type": "icons-with-text",
+      "blocks": {
+        "35df7fd1-2918-4834-8cf7-10b495b5ffe9": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/vanguard_icons_sleeve_devices.png",
+            "icon-text": "test",
+            "url": "link"
+          }
+        }
+      },
+      "block_order": [
+        "35df7fd1-2918-4834-8cf7-10b495b5ffe9"
+      ],
+      "settings": {}
+    },
+    "16607477643ddf200a": {
+      "type": "custom-html",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "html": "<table style=\"width: 80%; margin-left:auto; margin-right:auto;\">\n<tbody>\n<tr>\n<td style=\"width:225px;text-align:center;\">\n\t<div>\n<img src=\"https://shopcgx.com/images/Shopify_temp/generic_CG_icon.png\" alt=\"Snacks, Sides, &amp; Appetizers\" width=\"225\" height=\"100\">Snacks, Sides, &amp; Appetizers</div>\n\t</td>\n<td style=\"width:225px;text-align:center;\">\n\t<div>\n<img src=\"https://shopcgx.com/images/Shopify_temp/generic_CG_icon.png\" alt=\"Chocolates\" width=\"225\" height=\"100\">Chocolates</div>\n\t</td>\n<td style=\"width:225px;text-align:center;\">\n\t<div>\n<img src=\"https://shopcgx.com/images/Shopify_temp/generic_CG_icon.png\" alt=\"Food\" width=\"225\" height=\"100\">Food</div>\n\t</td>\n<td style=\"width:225px;text-align:center;\">\n\t<div>\n<img src=\"https://shopcgx.com/images/Shopify_temp/generic_CG_icon.png\" alt=\"Gift Baskets | Boxes | Sets\" width=\"225\" height=\"100\">Gift Baskets | Boxes | Sets</div>\n\t</td>\n\n</tr>\n</tbody>\n</table>"
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_collection_info": true,
+        "show_collection_image": false,
+        "show_collection_image_regardless_of_product_count": false,
+        "apply_overlay": true,
+        "show_color_swatch": false,
+        "show_vendor": false,
+        "collection_image_size": "normal",
+        "show_sort_by": true,
+        "show_layout_switch": false,
+        "toolbar_position": "top",
+        "show_filters": true,
+        "show_filter_color_swatch": true,
+        "expand_filters": true,
+        "filter_position": "sidebar",
+        "filter_menu": "",
+        "grid_items_per_page": 16,
+        "grid_mobile_items_per_row": "2",
+        "grid_desktop_items_per_row": 4
+      }
+    },
+    "recently-viewed-products": {
+      "type": "recently-viewed-products",
+      "settings": {
+        "title": "Recently viewed",
+        "show_product_info": true,
+        "show_vendor": false,
+        "show_color_swatch": false
+      }
+    }
+  },
+  "order": [
+    "abf99976-ae72-4211-aef0-8901da75e0f6",
+    "16607477643ddf200a",
+    "main",
+    "recently-viewed-products"
+  ]
+}

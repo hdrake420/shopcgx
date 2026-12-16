@@ -1,0 +1,101 @@
+{%- if section.settings.enable_bar -%}
+  {%- unless section.settings.home_page_only and template != 'index' -%}
+    <section id="section-{{ section.id }}" data-section-id="{{ section.id }}" data-section-type="announcement-bar">
+      <div class="AnnouncementBar no-print">
+        <div class="AnnouncementBar__Wrapper">
+          <p class="AnnouncementBar__Content Heading">
+            {%- if section.settings.link -%}
+              <a href="{{ section.settings.link }}">{{ section.settings.content | escape }}</a>
+            {%- else -%}
+              {{ section.settings.content | escape }}
+            {%- endif -%}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <style>
+      #section-{{ section.id }} {
+        background: {{ section.settings.background }};
+        color: {{ section.settings.text_color }};
+
+      }
+
+      #section-{{ section.id }} .AnnouncementBar__Content a{
+                font-size:{{ section.settings.font_size }}em;
+                font-weight:{{ section.settings.font_wt }};
+      }
+    </style>
+
+    <script>
+      document.documentElement.style.setProperty('--announcement-bar-height', document.getElementById('shopify-section-announcement').offsetHeight + 'px');
+    </script>
+  {%- endunless -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_bar",
+      "label": "Enable bar",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "home_page_only",
+      "label": "Home page only",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#ffffff"
+    },
+      {
+          "type": "header",
+          "content": "Header text elements"
+      },
+    {
+      "type": "text",
+      "id": "content",
+      "label": "Text",
+      "default": "Announce something here"
+    },
+        {
+      "type": "range",
+      "id": "font_size",
+      "min": 1,
+      "max": 2,
+      "step": 0.1,
+      "unit": "px",
+      "label": "Font Size",
+      "default": 1.2
+    },
+
+        {
+      "type": "range",
+      "id": "font_wt",
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "label": "Font Weight",
+      "default": 100
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    }
+  ]
+}
+{% endschema %}

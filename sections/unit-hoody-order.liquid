@@ -1,0 +1,341 @@
+{{ 'unit-order.css' | asset_url | stylesheet_tag }}
+
+<section data-section-id="unit-gear-order" data-section-type="unit-gear-order">
+  <div class="Container">
+    <div class="PageContent PageContent--narrow">
+
+      {% comment %}
+      Modal message window 
+      {% endcomment %}
+      <div
+        id="modal-results"
+        class="Modal"
+        aria-hidden="true"
+        role="dialog"
+        data-scrollable>
+        <button
+          id="modal-results-close"
+          class="Modal__Close Modal__Close--outside"
+          data-action="close-modal">
+          {%- render 'icon' with 'close' -%}
+        </button>
+      
+        <header class="Modal__Header">
+          <h3 id="modal-results-header" class="Modal__Title Heading u-h2"></h3>
+        </header>
+      
+        <div id="modal-results-content-wrapper" class="Modal__Content">
+          <p id="modal-results-content"></p>
+        </div>
+      </div>
+
+      {% render 'unit-hoody-order-info' %}
+      
+       <form name="myForm" id="hoodieForm" onsubmit="return false">
+         <input id="templateType" type="hidden" name="templateType" value="hoodie" />
+        <h2>Unit Information</h2>
+        <div class="form-group unitName">
+          <label for="unitName">Unit Name &nbsp;<span>*</span></label>
+          <input type="text" id="unitName" name="unitName">
+        </div>
+
+            <!--Email input -->
+         <div class="field field--with-error">
+            <label class="field__label" for="ContactForm-email">
+            {{- 'templates.contact.form.email' | t }}
+            <span aria-hidden="true">*</span></label
+          >
+          <input
+            autocomplete="email"
+            type="email"
+            id="ContactForm-email"
+            class="field__input"
+            name="contact[email]"
+            spellcheck="false"
+            autocapitalize="off"
+            value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+            aria-required="true"
+            {% if form.errors contains 'email' %}
+              aria-invalid="true"
+              aria-describedby="ContactForm-email-error"
+            {% endif %}
+            placeholder="{{ 'templates.contact.form.email' | t }}"
+          >
+         
+          {%- if form.errors contains 'email' -%}
+            <small class="contact__field-error" id="ContactForm-email-error">
+              <span class="visually-hidden">{{ 'accessibility.error' | t }}</span>
+              <span class="form__message">
+                {%- render 'icon-error' -%}
+                {{- form.errors.translated_fields.email | capitalize }}
+                {{ form.errors.messages.email -}}
+              </span>
+            </small>
+          {%- endif -%}
+        </div>
+
+        <!-- end email input -->
+        <div class="form-group orderDate sizeInputs">
+          <label for="orderDate">Order Date &nbsp;<span>*</span></label>
+          <input type="date" id="orderDate" name="orderDate" min="2024-01-01" max="2025-12-31">
+        </div>
+        <div class="form-group delDate sizeInputs">
+          <label for="delDate">Delivery Date<span>*</span></label>
+          <input type="date" id="delDate" name="delDate" min="2024-01-01" max="2025-12-31">
+        </div>
+
+        <script>
+            document.getElementById('orderDate').valueAsDate = new Date();
+            var currentTime = new Date();
+            currentTime.setDate(currentTime.getDate()+28);
+          document.getElementById('delDate').valueAsDate = currentTime;
+        </script>
+
+        <h5>SHIPPING ADDRESS</h5>
+        <div class="form-group shippRadio">
+          <label for="elm_112" class="ty-control-group__title cm-required "><b>Shipping Destination</b>&nbsp;<span>*</span></label>
+          <div class="radioLine">
+            <input class="ty-form-builder__radio radio" checked="checked" type="radio" name="shippingDest" value="Ship to local CGX" >
+            <label for="shippingDest" class="ty-form-builder__radio-label">Ship To Local CGX</label>
+      
+            <input class="ty-form-builder__radio radio" type="radio" name="shippingDest" value="Ship to Unit" required>
+            <label for="shippingDest" class="ty-form-builder__radio-label">Ship To Unit</label>
+          </div>
+        </div>
+        <div class="form-group unitStore">
+          <label for="unitStore">Unit Name | Exchange Location (Store #)&nbsp;<span>*</span></label>
+          <input type="text" id="unitStore" name="unitStore">
+        </div>
+        <div class="form-group unitStore">
+          <label for="unitAdd">Address&nbsp;<span>*</span></label>
+          <input type="text" id="unitAdd" name="unitAdd">
+        </div>
+        <div class="form-group unitStore">
+          <label for="unitCity">City | APO | FPO:&nbsp;<span>*</span></label>
+          <input type="text" id="unitCity" name="unitCity">
+        </div>
+        <div class="form-group unitStore sizeInputs">
+          <label for="unitSt">State | AP | AA | AE:&nbsp;<span>*</span></label>
+          <select id="state" name="state"><option value="---">---</option><option value="Alabama">Alabama</option><option value="Alaska">Alaska</option><option value="Arizona">Arizona</option><option value="Arkansas">Arkansas</option><option value="California">California</option><option value="Colorado">Colorado</option><option value="Connecticut">Connecticut</option><option value="Delaware">Delaware</option><option value="District of Columbia">District of Columbia</option><option value="Florida">Florida</option><option value="Georgia">Georgia</option><option value="Guam">Guam</option><option value="Hawaii">Hawaii</option><option value="Idaho">Idaho</option><option value="Illinois">Illinois</option><option value="Indiana">Indiana</option><option value="Iowa">Iowa</option><option value="Kansas">Kansas</option><option value="Kentucky">Kentucky</option><option value="Louisiana">Louisiana</option><option value="Maine">Maine</option><option value="Maryland">Maryland</option><option value="Massachusetts">Massachusetts</option><option value="Michigan">Michigan</option><option value="Minnesota">Minnesota</option><option value="Mississippi">Mississippi</option><option value="Missouri">Missouri</option><option value="Montana">Montana</option><option value="Nebraska">Nebraska</option><option value="Nevada">Nevada</option><option value="New Hampshire">New Hampshire</option><option value="New Jersey">New Jersey</option><option value="New Mexico">New Mexico</option><option value="New York">New York</option><option value="North Carolina">North Carolina</option><option value="North Dakota">North Dakota</option><option value="Northern Marianas Islands">Northern Marianas Islands</option><option value="Ohio">Ohio</option><option value="Oklahoma">Oklahoma</option><option value="Oregon">Oregon</option><option value="Pennsylvania">Pennsylvania</option><option value="Puerto Rico">Puerto Rico</option><option value="Rhode Island">Rhode Island</option><option value="South Carolina">South Carolina</option><option value="South Dakota">South Dakota</option><option value="Tennessee">Tennessee</option><option value="Texas">Texas</option><option value="Utah">Utah</option><option value="Vermont">Vermont</option><option value="Virginia">Virginia</option><option value="Virgin Islands">Virgin Islands</option><option value="Washington">Washington</option><option value="West Virginia">West Virginia</option><option value="Wisconsin">Wisconsin</option><option value="Wyoming">Wyoming</option></select>
+        </div>
+        <div class="form-group unitStore sizeInputs">
+          <label for="unitZip">Zip | APO | FPO:&nbsp;<span>*</span></label>
+          <input type="tel" pattern="[0-9]*" maxlength="5" id="unitZip" name="unitZip">
+
+        </div>
+        <hr class="ty-form-builder__separator">  <hr class="ty-form-builder__separator">
+        <div class="colorInline">
+        <div class="ty-control-group inlineCleanup">
+          <div class="">
+          
+          </div>
+        </div>
+
+         <div class="ty-control-group inlineCleanup">
+        
+        </div>
+
+        </div>
+         <h3 class="yetiTitle">Carthart Hoodie</h3>
+            <ul>
+          <li>Additional $2.00 per garment for size 3X</li>
+          <li>Please allow 4-6 weeks for delivery.</li>
+          <li><a href="##" id="myBtn">Shipping Disclaimer</a></li>
+        </ul>
+           <div class="form-group sizeInputs totalInput">
+         <input type="text" name="total" id="total" min="0" value="0"/>
+         </div>
+  
+        <div class="form-group sizeInputs">
+          <label for="sizeSM"># SMALL<span>*</span></label>
+          <input onblur="findTotal()" type="number" id="100615sizeSM" name="size" step="1" min="0" value="0">
+        </div>
+        <div class="form-group sizeInputs">
+          <label for="sizeMD"># MEDIUM<span>*</span></label>
+          <input onblur="findTotal()" type="number" id="100615sizeMD" name="size" step="1" min="0" value="0">
+        </div>
+        <div class="form-group sizeInputs">
+          <label for="sizeLG"># LARGE<span>*</span></label>
+          <input onblur="findTotal()" type="number" id="100615sizeLG" name="size" step="1" min="0" value="0">
+        </div>
+        <div class="form-group sizeInputs">
+          <label for="sizeXLG"># X LARGE<span>*</span></label>
+          <input onblur="findTotal()" type="number" id="100615sizeXLG" name="size" step="1" min="0" value="0">
+        </div>
+        <div class="form-group sizeInputs">
+          <label for="size2XLG"># 2X LARGE<span>*</span></label>
+          <input onblur="findTotal()" type="number" id="100615size2XLG" name="size" step="1" min="0" value="0">
+        </div>
+        <div class="form-group sizeInputs">
+          <label for="size3XLG"># 3X LARGE<span>*</span></label>
+          <input onblur="findTotal()"  type="number" id="100615size3XLG" name="size" step="1" min="0" value="0">
+        </div>
+        <div class="form-group sizeInputs totalInput">
+                  <label for="specialInstructions">Special Printing Instructions</label>
+                  <textarea id="100615specialInstructions" name="instructions" rows="4" cols="50" value="Add any special instructions here"></textarea>
+        </div>
+       
+       <hr class="ty-form-builder__separator"><hr class="ty-form-builder__separator">
+
+          <h3 class="yetiTitle">Fleece Items</h3>
+          <ul>
+             <li>Additional $3.00 per garment for size 3X</li>
+             <li>Please allow 4-6 weeks for delivery.</li>
+           </ul>
+
+  <h4 class="header-4">Full Zip Fleece Jacket   $49.99		</h4>
+        <div class="form-group sizeInputs">
+          <label for="sizeSM"># SMALL<span>*</span></label>
+          <input onblur="findTotal()" type="number" id="M990sizeSM1" name="size1" step="1" min="0" value="0">
+        </div>
+        <div class="form-group sizeInputs">
+          <label for="sizeMD"># MEDIUM<span>*</span></label>
+          <input onblur="findTotal()" type="number" id="M990sizeMD1" name="size1" step="1" min="0" value="0">
+        </div>
+        <div class="form-group sizeInputs">
+          <label for="sizeLG"># LARGE<span>*</span></label>
+          <input onblur="findTotal()" type="number" id="M990sizeLG1" name="size1" step="1" min="0" value="0">
+        </div>
+        <div class="form-group sizeInputs">
+          <label for="sizeXLG"># X LARGE<span>*</span></label>
+          <input onblur="findTotal()" type="number" id="M990sizeXLG1" name="size1" step="1" min="0" value="0">
+        </div>
+        <div class="form-group sizeInputs">
+          <label for="size2XLG"># 2X LARGE<span>*</span></label>
+          <input onblur="findTotal()" type="number" id="M990size2XLG1" name="size1" step="1" min="0" value="0">
+        </div>
+        <div class="form-group sizeInputs">
+          <label for="size3XLG"># 3X LARGE<span>*</span></label>
+          <input onblur="findTotal()"  type="number" id="M990size3XLG1" name="size1" step="1" min="0" value="0">
+        </div>
+
+      <div class="form-group sizeInputs totalInput">
+         <input type="text" name="total" id="total1" min="0" value="0"/>
+         </div>
+
+         
+     <hr class="ty-form-builder__separator">
+
+
+        <h4 class="header-4">1/4 Zip Fleece Jacket$49.99</h4>
+        <div class="form-group sizeInputs">
+          <label for="sizeSM"># SMALL<span>*</span></label>
+          <input onblur="findTotal()" type="number" id="M980sizeSM2" name="size2" step="1" min="0" value="0">
+        </div>
+        <div class="form-group sizeInputs">
+          <label for="sizeMD"># MEDIUM<span>*</span></label>
+          <input onblur="findTotal()" type="number" id="M980sizeMD2" name="size2" step="1" min="0" value="0">
+        </div>
+        <div class="form-group sizeInputs">
+          <label for="sizeLG"># LARGE<span>*</span></label>
+          <input onblur="findTotal()" type="number" id="M980sizeLG2" name="size2" step="1" min="0" value="0">
+        </div>
+        <div class="form-group sizeInputs">
+          <label for="sizeXLG"># X LARGE<span>*</span></label>
+          <input onblur="findTotal()" type="number" id="M980sizeXLG2" name="size2" step="1" min="0" value="0">
+        </div>
+        <div class="form-group sizeInputs">
+          <label for="size2XLG"># 2X LARGE<span>*</span></label>
+          <input onblur="findTotal()" type="number" id="M980size2XLG2" name="size2" step="1" min="0" value="0">
+        </div>
+        <div class="form-group sizeInputs">
+          <label for="size3XLG"># 3X LARGE<span>*</span></label>
+          <input onblur="findTotal()"  type="number" id="M980size3XLG2" name="size2" step="1" min="0" value="0">
+        </div>
+        <div class="form-group sizeInputs totalInput">
+           <input type="text" name="total" id="total2" min="0" value="0"/>
+        </div>
+         
+         <hr class="ty-form-builder__separator">
+
+                 
+        <h4 class="header-4">KNIT CUFF HAT $16.99</h4>
+        <div class="form-group sizeInputs">
+          <label for="sizeSM">One Size<span>*</span></label>
+          <input onblur="findTotal()" type="number" id="CP90hatFleece" name="Size" step="1" min="0" value="0">
+        </div>
+                 <div class="form-group sizeInputs totalInput">
+                  <label for="specialInstructions">Special Printing Instructions</label>
+                  <textarea id="FleecespecialInstructions" name="instructions" rows="4" cols="50" value="Add any special instructions here"></textarea>
+        </div>
+        
+         
+      <div id="totalError form-group"></div>
+        <hr class="ty-form-builder__separator">  <hr class="ty-form-builder__separator">
+
+        <div class="form-group checkBox bottomCheck">
+          <div class="radioLine">
+            <label for="verify">I have verified the information above.&nbsp;<span>*</span></label>
+            <input id="verify" class="ty-form-builder__checkbox checkbox" type="checkbox" name="verify" value="Yes">
+          </div>
+        </div>
+      
+        <div class="form-group submit-btn">
+          <button id="unit-gear-submit" type="submit" class="Form__Submit Button Button--primary capButton">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- The Modal -->
+<div id="myModal" class="modal">
+
+  <!-- Modal content -->
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <p>At ShopCGX.com, we prioritize prompt and reliable delivery of your purchases. However, please be aware that shipping times may vary due to factors beyond our control, such as carrier delays, weather conditions, or unforeseen circumstances. While we strive to meet estimated delivery dates, we cannot guarantee exact arrival times.</p>
+<p>
+Additionally, our commitment to sustainability may result in eco-friendly packaging, which could vary in appearance and materials from traditional packaging methods. We appreciate your understanding and support in our efforts to reduce environmental impact.</p>
+<p>
+Thank you for choosing ShopCGX.com, for your shopping needs. Should you have any concerns or inquiries about your shipment, please don't hesitate to contact our customer service team at unitgear@cgexchange.org.</p>
+    <p>All times are estimated and an email will be sent to the Point of Contact  to verify the information and the timeframe of delivery. All times subject to change due to availability and shipping times. </p>
+  </div>
+
+</div>
+
+<script src="{{ 'unit-hoody-order.js' | asset_url }}" defer></script>
+<script src="{{ 'unit-hoody-product.js' | asset_url }}" defer></script>
+<script>
+
+  // Get the modal
+var modal = document.getElementById("myModal");
+
+// Get the button that opens the modal
+var btn = document.getElementById("myBtn");
+
+// Get the <span> element that closes the modal
+var span = document.getElementsByClassName("close")[0];
+
+// When the user clicks the button, open the modal 
+btn.onclick = function() {
+  modal.style.display = "block";
+}
+
+// When the user clicks on <span> (x), close the modal
+span.onclick = function() {
+  modal.style.display = "none";
+}
+
+// When the user clicks anywhere outside of the modal, close it
+window.onclick = function(event) {
+  if (event.target == modal) {
+    modal.style.display = "none";
+  }
+}
+
+  $(document).ready(function() {
+    $('#radio1').click(function() {
+      $('.hide').removeClass('show'); 
+    });
+    
+    $('#radio2').click(function() {
+      $('.hide').addClass('show').siblings().removeClass('hide');  
+    });
+
+    $("#modal-results-close").click(function() {
+      document.getElementById("modal-results").ariaHidden = true;
+      document.querySelector('.PageOverlay').classList.remove("is-visible");
+    });
+  }); 
+</script>

@@ -1,0 +1,122 @@
+<section class="Section Section--spacingNormal" data-section-id="{{ section.id }}">
+  <div class="Container">
+    <header class="PageHeader">
+      <div class="SectionHeader SectionHeader--center">
+          {%- if page.metafields.custom.hero != blank -%}
+            <img
+              src="{{ page.metafields.custom.hero | image_url: width: 2000 }}"
+              alt="{{ page.metafields.custom.hero.alt | default: page.title | escape }}"
+              loading="eager"
+            >
+          {%- endif -%}
+
+          <h1 class="SectionHeader__Heading Heading u-h1">{{ page.title }}</h1>
+          {%- if page.content != blank -%}
+            <div class="SectionHeader__Description Rte">
+              {{ page.content }}
+            </div>
+          {%- endif -%}
+        </div>
+      </header>
+
+    <div class="HolidayBanners">
+      <div class="iconRow">
+        <a href="/collections/for-him">
+          <img src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/225x225_For_Him_010427.png?v=1797001399" alt="Gift Guide For Him" loading="lazy" width="225" height="225">
+        </a>
+        <a href="/collections/for-her">
+          <img src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/225x225_For_Her_010427.png?v=1797001399" alt="Gift Guide For Her" loading="lazy" width="225" height="225">
+        </a>
+        <a href="/collections/self-love">
+          <img src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/225x225_Self_Love_010427.png?v=1797001399" alt="Gift Guide For Self" loading="lazy" width="225" height="225">
+        </a>
+        <a href="/collections/tech-lovers">
+          <img src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/225x225_Tech_Lovers_010427.png?v=1797001399" alt="Gift Guide For Tech" loading="lazy" width="225" height="225">
+        </a>
+      </div>
+
+      <div class="iconRow">
+     
+        <a href="/collections/under-100">
+          <img src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/225x225_Under_100_010427.png?v=1797001399" alt="Gifts under $100" loading="lazy" width="225" height="225">
+        </a>
+        <a href="/collections/under-75">
+          <img src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/225x225_Under_75_010427.png?v=1797001399" alt="Gifts under $75" loading="lazy" width="225" height="225">
+        </a>
+        <a href="/collections/under-50">
+          <img src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/225x225_Under_50_010427.png?v=1797001399" alt="Gifts under $50" loading="lazy" width="225" height="225">
+        </a>
+           <a href="/collections/under-25">
+          <img src="https://cdn.shopify.com/s/files/1/0532/6720/2223/files/225x225_Under_25_010427.png?v=1797001399" alt="Gifts under $25" loading="lazy" width="225" height="225">
+        </a>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+
+  header .SectionHeader--center img{
+  margin-bottom:20px;
+  }
+.HolidayBanners {
+  margin: 30px auto;
+  max-width: 1600px;
+}
+
+.iconRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 0;
+}
+
+.iconRow a {
+  display: inline-block;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.iconRow a:hover {
+  transform: translateY(-3px);
+  opacity: 0.9;
+}
+
+.iconRow img {
+  width: 225px;
+  height: 225px;
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-width: 991px) {
+  .iconRow {
+    gap: 16px;
+  }
+  .iconRow img {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .iconRow {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .iconRow img {
+    width: 100%;
+    height: auto;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Holiday Banner Page",
+  "settings": []
+}
+{% endschema %}

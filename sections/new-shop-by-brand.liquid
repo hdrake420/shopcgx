@@ -1,0 +1,230 @@
+<section data-section-id="shop-by-brand" data-section-type="shop-by-brand">
+  <div class="Container">
+    <div class="PageContent PageContent--fitScreen PageContent--narrow">
+      <div class="form-vertical Form">
+
+        {% assign sorted_collections = collections | sort_natural: "title" %}
+        
+        <div id="navigation-render-point" class="TableWrapper"></div>
+        <div id="brands-render-point" class="TableWrapper">
+          <h1 class="Form__Title Heading u-h1">Loading...</h1>
+        </div>
+
+        <script>
+document.addEventListener("DOMContentLoaded", function() {
+  const topFunction = () => {
+    document.body.scrollTop = 0;
+    document.documentElement.scrollTop = 0;
+    return false;
+  };
+
+  const collections = {{ sorted_collections | json }};
+  const fadingAnimationStyle = "visibility: hidden; animation: testimonialOpening 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.8s forwards;";
+
+  const excludedPattern1 = /^\d{4}-\d{4}/;
+  const excludedPattern2 = /^\d.*%/;
+  const excludedPattern3 = /EventCode:/;
+  const excludedPattern4 = /^EB-/; // New exclusion pattern;
+  const excludedPattern5 = /\bsale\b/i; // New exclusion pattern
+
+  const createBrandAlphabetRow = (letter) => {
+    const row = document.createElement("tr");
+    row.id = "brands_" + letter.toUpperCase();
+    row.className = "BrandLetterRow";
+    
+    const letterCell = document.createElement("td");
+    letterCell.colSpan = 1;
+    letterCell.className = "top__link";
+    
+    const letterHeader = document.createElement("h1");
+    letterHeader.className = "Form__Title Heading u-h1";
+    letterHeader.innerText = letter.toUpperCase();
+    
+    letterCell.appendChild(letterHeader);
+    row.appendChild(letterCell);
+    
+    // Ensure the row has at least 2 TDs before adding the Top link
+    while (row.childElementCount < 2) {
+      const emptyCell = document.createElement("td");
+      emptyCell.className = "top__link";
+      row.appendChild(emptyCell);
+    }
+
+    // Add the Top link only if the letter is not "0-9" or "A"
+    if (letter !== "0-9" && letter !== "A") {
+      const topLinkCell = document.createElement("td");
+      topLinkCell.className = "top__link";
+      const topLink = document.createElement("a");
+      topLink.href = "#";
+      topLink.innerText = "Top";
+      topLink.className = "Link--noWrap Link--topLink";
+      topLink.onclick = topFunction;
+      topLinkCell.appendChild(topLink);
+      row.appendChild(topLinkCell);
+    }
+    
+    // Ensure the row has exactly 3 TDs
+    while (row.childElementCount < 3) {
+      const emptyCell = document.createElement("td");
+      emptyCell.className = "top__link";
+      row.appendChild(emptyCell);
+    }
+    
+    return row;
+  };
+
+  const createBrandRow = () => {
+    return document.createElement("tr");
+  };
+
+  const createBrandCell = (title, url) => {
+    const cell = document.createElement("td");
+    const brandLink = document.createElement("a");
+    brandLink.className = "Link Link--primary Link--underlineShort";
+    brandLink.href = url;
+    brandLink.innerText = title;
+    cell.appendChild(brandLink);
+    return cell;
+  };
+
+  const createBrandTableElements = () => {
+    const table = document.createElement("table");
+    table.className = "Table brand__table";
+    table.style = fadingAnimationStyle;
+    return table;
+  };
+
+  const renderShopByBrandMenu = () => {
+    const table = createBrandTableElements();
+    let currentBrandLetter = "";
+    let currentRow = createBrandRow();
+    let currentRowColumn = 0;
+
+    collections.forEach((collection, index) => {
+      if (excludedPattern1.test(collection.title) || excludedPattern2.test(collection.title) || excludedPattern3.test(collection.title) || excludedPattern4.test(collection.title) || excludedPattern5.test(collection.title)) {
+        return; // Skip excluded collections
+      }
+
+      const newBrandLetter = collection.title.charAt(0).toUpperCase();
+      const displayLetter = isNaN(parseInt(newBrandLetter)) ? newBrandLetter : "0-9";
+
+      if (displayLetter !== currentBrandLetter) {
+        if (currentRow.childElementCount > 0) {
+          table.appendChild(currentRow);
+          currentRow = createBrandRow();
+        }
+        currentBrandLetter = displayLetter;
+        table.appendChild(createBrandAlphabetRow(currentBrandLetter));
+        currentRowColumn = 0;
+      }
+
+      if (currentRowColumn % 3 === 0 && currentRow.childElementCount > 0) {
+        table.appendChild(currentRow);
+        currentRow = createBrandRow();
+      }
+
+      currentRow.appendChild(createBrandCell(collection.title, `/collections/${collection.handle}`));
+      currentRowColumn++;
+    });
+
+    if (currentRow.childElementCount > 0) {
+      table.appendChild(currentRow);
+    }
+
+    return table;
+  };
+
+ const renderBrandAlphabetNavigationBar = () => {
+  const table = document.createElement("table");
+  table.className = "Table Table--navigationBar";
+  table.style = fadingAnimationStyle;
+
+  const tableBody = document.createElement("tbody");
+  const tableRow = document.createElement("tr");
+
+  const letters = ["0-9", ... "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split('')];
+  letters.forEach(letter => {
+    const letterCell = document.createElement("td");
+    const letterLink = document.createElement("a");
+    letterLink.className = "Link--noWrap";
+    letterLink.href = `#brands_${letter}`;
+    letterLink.innerText = letter;
+    letterCell.appendChild(letterLink);
+    tableRow.appendChild(letterCell);
+  });
+
+  tableBody.appendChild(tableRow);
+  table.appendChild(tableBody);
+  return table;
+};
+
+
+  const brandsRenderPoint = document.getElementById("brands-render-point");
+  brandsRenderPoint.innerHTML = "";
+  brandsRenderPoint.appendChild(renderShopByBrandMenu());
+
+  const navigationRenderPoint = document.getElementById("navigation-render-point");
+  navigationRenderPoint.innerHTML = "";
+  navigationRenderPoint.appendChild(renderBrandAlphabetNavigationBar());
+});
+
+</script>
+
+      </div>
+    </div>
+  </div>
+
+  <style>
+
+    .Link--topLink {
+    position: absolute;
+    right: 0;
+    text-transform: uppercase;
+}
+  </style>
+</section>
+
+{% schema %}
+{
+  "name": "Shop by Brand",
+  "settings": []
+}
+{% endschema %}
+
+{% stylesheet %}
+.TableWrapper {
+  margin-bottom: 20px;
+}
+
+.Table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.Table--navigationBar td {
+  text-align: center;
+  padding: 5px;
+}
+
+.TableCell--alignRight {
+  text-align: right;
+}
+
+.Link--primary {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.Link--primary:hover {
+  text-decoration: underline;
+}
+
+.Link--noWrap {
+  white-space: nowrap;
+}
+
+.BrandLetterRow td {
+  border-bottom: 1px solid #ddd;
+  padding: 10px 0;
+}
+{% endstylesheet %}

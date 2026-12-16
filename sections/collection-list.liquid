@@ -1,0 +1,485 @@
+{%- capture flickity_options -%}
+{
+  "prevNextButtons": false,
+  "pageDots": {% if section.blocks.size > 1 %}true{% else %}false{% endif %},
+  "setGallerySize": true,
+  "wrapAround": true,
+  "watchCSS": true,
+  "dragThreshold": 8
+}
+{%- endcapture -%}
+
+<section id="section-{{ section.id }}" data-section-id="{{ section.id }}" class="carousel_bg" data-section-type="collection-list">
+  {%- capture collection_items -%}
+    {%- for block in section.blocks -%}
+      {%- assign collection = collections[block.settings.collection] -%}
+      {%- render 'collection-item', block: block, collection: collection, apply_overlay: block.settings.apply_overlay , section_id: section.id -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+
+  {%- if section.settings.stack_on_mobile -%}
+    <div class="CollectionList CollectionList--grid {% if section.settings.add_spacing %}CollectionList--spaced{% endif %}">
+      {{ collection_items }}
+    </div>
+  {%- else -%}
+    <div class="Carousel Carousel--insideDots CollectionList {% if section.settings.add_spacing %}CollectionList--spaced{% endif %}" data-flickity-config='{{ flickity_options }}'>
+      {{ collection_items }}
+    </div>
+  {%- endif -%}
+</section>
+{%- for block in section.blocks -%}
+<style>
+
+
+  
+  #section-{{ section.id }} .CollectionItem .Heading,
+  #section-{{ section.id }} .flickity-page-dots {
+    color: {{ section.settings.text_color }};
+        display:none;
+  }
+
+  #section-{{ section.id }} .ectionHeader__ButtonWrapper {
+    color: {{ section.settings.button_color }};
+    border-color: {{ section.settings.text_color }};
+  }
+
+  #section-{{ section.id }} .solid{
+background-color: {{ section.settings.BG_solid }}!important; 
+   }
+
+  #section-{{ section.id }} .dynamic-background{
+      background: {{ section.settings.BG_gradient }}
+    }
+
+  #section-{{ section.id }} .button_drop{
+    background-color: {{ section.settings.text_color }};
+    border-radius:{{ section.settings.border_radius_Btn }}px; 
+    color: {{ section.settings.button_text_color }}; 
+    border: #2b658c {{ section.settings.border_thickness_btn }}px {{ section.settings.border_type_btn }}; 
+}
+
+  {%- if settings.show_button_transition -%}
+    @media (-moz-touch-enabled: 0), (hover: hover) {
+      #section-{{ section.id }} .CollectionItem__Link:hover {
+        color: {{ section.settings.text_color }};
+      }
+    }
+  {%- endif -%}
+               
+</style>
+{% endfor %}
+{% schema %}
+{
+  "name": "Collection list",
+  "max_blocks": 18,
+  "settings": [
+    {
+      "type": "select",
+      "id": "image_size",
+      "label": "Image size",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "checkbox",
+      "id": "add_spacing",
+      "label": "Add spacing",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "expand_collection",
+      "label": "Expand collections to fill row",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "stack_on_mobile",
+      "label": "Stack on mobile",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_border",
+      "label": "Add Bottom Line",
+      "default": false
+    },
+      {
+          "type": "header",
+          "content": "Button Elements"
+      },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Button Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text Color",
+      "default": "#363636"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Bottom Line Color",
+      "default": "#21304d"
+    },
+    {
+      "type": "range",
+      "id": "border_thickness_btn",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "label": "Border thickness",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "border_radius_Btn",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Button border radius",
+      "default": 1
+    },
+         {
+       "type": "select",
+        "id": "border_type_btn",
+        "label": "Button Border Type",
+        "options": [
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+           {
+            "value": "dotted",
+            "label": "Dotted"
+            },
+          {
+            "value": "dashed",
+            "label": "Dashed"
+            },
+          {
+            "value": "double",
+            "label": "Double"
+            },
+          {
+            "value": "groove",
+            "label": "Groove"
+            },
+          {
+            "value": "ridge",
+            "label": "Ridge"
+            },
+          {
+            "value": "inset",
+            "label": "Inset"
+            },
+          {
+            "value": "outset",
+            "label": "Outset"
+            }
+          ],
+        }, 
+      {
+          "type": "header",
+          "content": "Product Area Content"
+      },
+    {
+      "type": "checkbox",
+      "id": "enable_BG",
+      "label": "Add Background",
+      "default": false
+    },
+     {
+       "type": "select",
+        "id": "BG_type",
+        "label": "Background Type",
+        "options": [
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+           {
+            "value": "gradient",
+            "label": "Gradient"
+            },
+          ],
+        },
+        {
+      "type": "checkbox",
+      "id": "top_border",
+      "label": "Remove top margin",
+      "default": false
+          },
+         {
+        "type": "color",
+        "id": "BG_solid",
+        "label": "Solid BG Color",
+        "default": "#fff"
+      },
+      {
+    "type": "color_background",
+    "id": "BG_gradient",
+    "label": "Gradient Background",
+    "default": "linear-gradient(#ffffff, #000000)"
+      },
+      
+    {
+      "type": "checkbox",
+      "id": "picBorder",
+      "label": "Border around collection pics",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "pic_border",
+      "label": "Border  Color",
+      "default": "#21304d"
+    },
+    {
+      "type": "range",
+      "id": "pic_border_thinkness",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "label": "Border thickness",
+      "default": 5
+    },
+     {
+       "type": "select",
+        "id": "border_type",
+        "label": "Border Type",
+        "options": [
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+           {
+            "value": "dotted",
+            "label": "Dotted"
+            },
+          {
+            "value": "dashed",
+            "label": "Dashed"
+            },
+          {
+            "value": "double",
+            "label": "Double"
+            },
+          {
+            "value": "groove",
+            "label": "Groove"
+            },
+          {
+            "value": "ridge",
+            "label": "Ridge"
+            },
+          {
+            "value": "inset",
+            "label": "Inset"
+            },
+          {
+            "value": "outset",
+            "label": "Outset"
+            }
+          ],
+        },   
+        {
+          "type": "range",
+          "id": "border_radius",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Border radius",
+          "default": 0
+        }
+  ],  
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "1120 x 1200px .jpg recommended"
+        },
+        {
+          "type": "select",
+          "id": "image_alignment",
+          "label": "Image alignment",
+          "options": [
+            {
+              "value": "top left",
+              "label": "Top left"
+            },
+            {
+              "value": "top center",
+              "label": "Top center"
+            },
+            {
+              "value": "top right",
+              "label": "Top right"
+            },
+            {
+              "value": "center left",
+              "label": "Middle left"
+            },
+            {
+              "value": "center center",
+              "label": "Middle center"
+            },
+            {
+              "value": "center right",
+              "label": "Middle right"
+            },
+            {
+              "value": "bottom left",
+              "label": "Bottom left"
+            },
+            {
+              "value": "bottom center",
+              "label": "Bottom center"
+            },
+            {
+              "value": "bottom right",
+              "label": "Bottom right"
+            }
+          ],
+          "default": "center center"
+        },
+        {
+          "type": "select",
+          "id": "content_position",
+          "label": "Content position",
+          "options": [
+            {
+              "value": "middleLeft",
+              "label": "Middle left"
+            },
+            {
+              "value": "middleRight",
+              "label": "Middle right"
+            },
+            {
+              "value": "middleCenter",
+              "label": "Middle center"
+            },
+            {
+              "value": "bottomLeft",
+              "label": "Bottom left"
+            },
+            {
+              "value": "bottomRight",
+              "label": "Bottom right"
+            },
+            {
+              "value": "bottomCenter",
+              "label": "Bottom center"
+            }
+          ],
+          "default": "bottomLeft"
+        },
+        {
+          "type": "select",
+          "id": "bg_size",
+          "label": "Background Size",
+          "options": [
+            {
+              "value": "cover",
+              "label": "Cover"
+            },
+            {
+              "value": "contain",
+              "label": "Contain"
+            }
+          ],
+          "default": "contain"
+        },
+        {
+      "type": "checkbox",
+      "id": "XLClass",
+      "label": "Add extra class for extra big images",
+      "default": false
+        },
+
+        {
+          "type": "text",
+          "id": "subheading",
+          "label": "Sub-heading",
+          "default": "Sub-heading"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Collection name"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button text",
+          "default": "View products"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link",
+          "info": "If none is set, collection URL is used."
+        },
+        {
+          "type": "checkbox",
+          "id": "apply_overlay",
+          "label": "Apply overlay on image",
+          "info": "This can improve text visibility.",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "category": "Collection",
+      "name": "Collection list",
+      "settings": {},
+      "blocks": [
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

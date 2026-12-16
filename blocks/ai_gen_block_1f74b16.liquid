@@ -1,0 +1,610 @@
+{% doc %}
+  @prompt
+    Create a multi column section with up to 6 boxes that has a place for a heading and rich content. There should be options to edit the number of boxes in a row, and the alignment of the heading content and the body/rich content should be two different options., Can we have the font options be removed and just pull the font from the theme settings?, The content box header should have separate alignment settings from the box body content. Can we also add a slight over effect to the boxes?
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-multi-column-{{ ai_gen_id }} {
+    padding: {{ block.settings.section_padding_top }}px 0 {{ block.settings.section_padding_bottom }}px;
+    background-color: {{ block.settings.background_color }};
+  }
+
+  .ai-multi-column-container-{{ ai_gen_id }} {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .ai-multi-column-header-{{ ai_gen_id }} {
+    margin-bottom: {{ block.settings.header_spacing }}px;
+    text-align: {{ block.settings.heading_alignment }};
+  }
+
+  .ai-multi-column-title-{{ ai_gen_id }} {
+    color: {{ block.settings.heading_color }};
+    font-size: {{ block.settings.heading_size }}px;
+    margin: 0 0 {{ block.settings.title_spacing }}px;
+    font-family: {{ settings.heading_font.family }}, {{ settings.heading_font.fallback_families }};
+    font-weight: {{ settings.heading_font.weight }};
+    font-style: {{ settings.heading_font.style }};
+  }
+
+  .ai-multi-column-subtitle-{{ ai_gen_id }} {
+    color: {{ block.settings.text_color }};
+    font-size: {{ block.settings.subtitle_size }}px;
+    margin: 0;
+    font-family: {{ settings.text_font.family }}, {{ settings.text_font.fallback_families }};
+    font-weight: {{ settings.text_font.weight }};
+    font-style: {{ settings.text_font.style }};
+  }
+
+  .ai-multi-column-grid-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: repeat({{ block.settings.columns_desktop }}, 1fr);
+    gap: {{ block.settings.column_spacing }}px;
+  }
+
+  .ai-multi-column-item-{{ ai_gen_id }} {
+    background-color: {{ block.settings.box_background_color }};
+    border-radius: {{ block.settings.box_border_radius }}px;
+    padding: {{ block.settings.box_padding }}px;
+    {% if block.settings.box_border_width > 0 %}
+      border: {{ block.settings.box_border_width }}px solid {{ block.settings.box_border_color }};
+    {% endif %}
+    {% if block.settings.box_shadow %}
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    {% endif %}
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .ai-multi-column-item-{{ ai_gen_id }}:hover {
+    transform: translateY(-{{ block.settings.hover_lift }}px);
+    {% if block.settings.box_shadow %}
+      box-shadow: 0 {{ block.settings.hover_lift | times: 2 }}px {{ block.settings.hover_lift | times: 3 }}px rgba(0, 0, 0, 0.15);
+    {% else %}
+      box-shadow: 0 {{ block.settings.hover_lift | times: 2 }}px {{ block.settings.hover_lift | times: 3 }}px rgba(0, 0, 0, 0.1);
+    {% endif %}
+  }
+
+  .ai-multi-column-item-heading-{{ ai_gen_id }} {
+    color: {{ block.settings.box_heading_color }};
+    font-size: {{ block.settings.box_heading_size }}px;
+    margin: 0 0 {{ block.settings.box_content_spacing }}px;
+    font-family: {{ settings.heading_font.family }}, {{ settings.heading_font.fallback_families }};
+    font-weight: {{ settings.heading_font.weight }};
+    font-style: {{ settings.heading_font.style }};
+    text-align: {{ block.settings.box_heading_alignment }};
+  }
+
+  .ai-multi-column-item-content-{{ ai_gen_id }} {
+    color: {{ block.settings.box_text_color }};
+    font-size: {{ block.settings.box_text_size }}px;
+    line-height: 1.5;
+    margin: 0;
+    font-family: {{ settings.text_font.family }}, {{ settings.text_font.fallback_families }};
+    font-weight: {{ settings.text_font.weight }};
+    font-style: {{ settings.text_font.style }};
+    text-align: {{ block.settings.box_content_alignment }};
+  }
+
+  .ai-multi-column-item-content-{{ ai_gen_id }} p {
+    margin: 0 0 1em;
+  }
+
+  .ai-multi-column-item-content-{{ ai_gen_id }} p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media screen and (max-width: 768px) {
+    .ai-multi-column-grid-{{ ai_gen_id }} {
+      grid-template-columns: repeat({{ block.settings.columns_mobile }}, 1fr);
+    }
+
+    .ai-multi-column-{{ ai_gen_id }} {
+      padding: {{ block.settings.section_padding_top | times: 0.7 }}px 0 {{ block.settings.section_padding_bottom | times: 0.7 }}px;
+    }
+
+    .ai-multi-column-container-{{ ai_gen_id }} {
+      padding: 0 15px;
+    }
+
+    .ai-multi-column-item-{{ ai_gen_id }}:hover {
+      transform: translateY(-{{ block.settings.hover_lift | times: 0.5 }}px);
+    }
+  }
+{% endstyle %}
+
+<div class="ai-multi-column-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-multi-column-container-{{ ai_gen_id }}">
+    {% if block.settings.section_heading != blank or block.settings.section_subtitle != blank %}
+      <div class="ai-multi-column-header-{{ ai_gen_id }}">
+        {% if block.settings.section_heading != blank %}
+          <h2 class="ai-multi-column-title-{{ ai_gen_id }}">{{ block.settings.section_heading }}</h2>
+        {% endif %}
+        {% if block.settings.section_subtitle != blank %}
+          <div class="ai-multi-column-subtitle-{{ ai_gen_id }}">{{ block.settings.section_subtitle }}</div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="ai-multi-column-grid-{{ ai_gen_id }}">
+      {% for i in (1..6) %}
+        {% liquid
+          assign box_enabled_key = 'box_' | append: i | append: '_enabled'
+          assign box_heading_key = 'box_' | append: i | append: '_heading'
+          assign box_content_key = 'box_' | append: i | append: '_content'
+
+          assign box_enabled = block.settings[box_enabled_key]
+          assign box_heading = block.settings[box_heading_key]
+          assign box_content = block.settings[box_content_key]
+        %}
+
+        {% if box_enabled %}
+          <div class="ai-multi-column-item-{{ ai_gen_id }}">
+            {% if box_heading != blank %}
+              <h3 class="ai-multi-column-item-heading-{{ ai_gen_id }}">{{ box_heading }}</h3>
+            {% endif %}
+            {% if box_content != blank %}
+              <div class="ai-multi-column-item-content-{{ ai_gen_id }}">{{ box_content }}</div>
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Multi column boxes",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section header"
+    },
+    {
+      "type": "text",
+      "id": "section_heading",
+      "label": "Heading",
+      "default": "Multi Column Section"
+    },
+    {
+      "type": "richtext",
+      "id": "section_subtitle",
+      "label": "Subtitle",
+      "default": "<p>Add a subtitle to provide more context</p>"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Header alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "label": "Columns on desktop",
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns on mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "select",
+      "id": "box_heading_alignment",
+      "label": "Box heading alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "box_content_alignment",
+      "label": "Box content alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "column_spacing",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Column spacing",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Section style"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "Header typography"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#1c1b1b"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#6a6a6a"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading size",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Subtitle size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "header_spacing",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "label": "Header bottom spacing",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "title_spacing",
+      "min": 5,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Title bottom spacing",
+      "default": 15
+    },
+    {
+      "type": "header",
+      "content": "Box style"
+    },
+    {
+      "type": "color",
+      "id": "box_background_color",
+      "label": "Box background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "box_padding",
+      "min": 15,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "label": "Box padding",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "box_border_radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Box border radius",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "box_border_width",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "label": "Box border width",
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "box_border_color",
+      "label": "Box border color",
+      "default": "#e0e0e0"
+    },
+    {
+      "type": "checkbox",
+      "id": "box_shadow",
+      "label": "Add box shadow",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "hover_lift",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "label": "Hover lift effect",
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Box typography"
+    },
+    {
+      "type": "color",
+      "id": "box_heading_color",
+      "label": "Box heading color",
+      "default": "#1c1b1b"
+    },
+    {
+      "type": "color",
+      "id": "box_text_color",
+      "label": "Box text color",
+      "default": "#6a6a6a"
+    },
+    {
+      "type": "range",
+      "id": "box_heading_size",
+      "min": 16,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "label": "Box heading size",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "box_text_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Box text size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "box_content_spacing",
+      "min": 5,
+      "max": 25,
+      "step": 1,
+      "unit": "px",
+      "label": "Spacing between heading and content",
+      "default": 15
+    },
+    {
+      "type": "header",
+      "content": "Box 1"
+    },
+    {
+      "type": "checkbox",
+      "id": "box_1_enabled",
+      "label": "Enable box 1",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "box_1_heading",
+      "label": "Heading",
+      "default": "Feature One"
+    },
+    {
+      "type": "richtext",
+      "id": "box_1_content",
+      "label": "Content",
+      "default": "<p>Add your content here. You can include multiple paragraphs and formatting.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Box 2"
+    },
+    {
+      "type": "checkbox",
+      "id": "box_2_enabled",
+      "label": "Enable box 2",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "box_2_heading",
+      "label": "Heading",
+      "default": "Feature Two"
+    },
+    {
+      "type": "richtext",
+      "id": "box_2_content",
+      "label": "Content",
+      "default": "<p>Add your content here. You can include multiple paragraphs and formatting.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Box 3"
+    },
+    {
+      "type": "checkbox",
+      "id": "box_3_enabled",
+      "label": "Enable box 3",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "box_3_heading",
+      "label": "Heading",
+      "default": "Feature Three"
+    },
+    {
+      "type": "richtext",
+      "id": "box_3_content",
+      "label": "Content",
+      "default": "<p>Add your content here. You can include multiple paragraphs and formatting.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Box 4"
+    },
+    {
+      "type": "checkbox",
+      "id": "box_4_enabled",
+      "label": "Enable box 4",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "box_4_heading",
+      "label": "Heading",
+      "default": "Feature Four"
+    },
+    {
+      "type": "richtext",
+      "id": "box_4_content",
+      "label": "Content",
+      "default": "<p>Add your content here. You can include multiple paragraphs and formatting.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Box 5"
+    },
+    {
+      "type": "checkbox",
+      "id": "box_5_enabled",
+      "label": "Enable box 5",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "box_5_heading",
+      "label": "Heading",
+      "default": "Feature Five"
+    },
+    {
+      "type": "richtext",
+      "id": "box_5_content",
+      "label": "Content",
+      "default": "<p>Add your content here. You can include multiple paragraphs and formatting.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Box 6"
+    },
+    {
+      "type": "checkbox",
+      "id": "box_6_enabled",
+      "label": "Enable box 6",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "box_6_heading",
+      "label": "Heading",
+      "default": "Feature Six"
+    },
+    {
+      "type": "richtext",
+      "id": "box_6_content",
+      "label": "Content",
+      "default": "<p>Add your content here. You can include multiple paragraphs and formatting.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Multi column boxes"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,184 @@
+{%- comment -%}
+
+  {%- if section.settings.show_collection_image -%}<p>true</p>{%- else  -%}<p>false</p>{% endif  %}
+  --------------------------------------------------------------------------------------------------------------------
+  COLLECTION INFO
+  --------------------------------------------------------------------------------------------------------------------
+  {%- endcomment -%}
+      <div class="FlexboxIeFix">
+            <header class="PageHeader PageHeader--withBackground here {% if section.settings.collection_image_size != 'normal' %}PageHeader--{{ section.settings.collection_image_size }}{% endif %} {% if section.settings.sbbBorder %} collection-border {% endif %}"  
+            {% if section.settings.banner_BG %}
+                {% if section.settings.banner_BG_type == 'solid' %} 
+                style="background: {{ section.settings.banner_BG_solid }};"
+                {% elsif section.settings.banner_BG_type == 'gradient' %}
+                style="background: {{ section.settings.banner_BG_gradient }};"
+                {% endif %}
+            {% endif %} >
+            <div class="Container">
+              <div class="SectionHeader SectionHeader--center">
+                  <div class="banner_look">
+                    {{ section.settings.banner_text }}
+                  </div>
+              </div>
+            </div>
+       
+        </header>
+      </div>
+
+      <style>
+        .PageHeader--withBackground {
+            min-height: 25px !important;
+        }
+
+        .PageHeader--withBackground .SectionHeader.SectionHeader {
+            margin: 0;
+            padding: 0;
+            line-height: 15px;
+        }
+
+        .banner_look{
+            margin-top: 0 !important;
+            font-size:  {{ section.settings.font_sz }}px;
+            line-height: 30px;
+            font-weight: {{ section.settings.font_wt }};
+            text-transform: {{ section.settings.font_transform }};
+        }
+
+        
+      </style>
+
+
+
+
+
+{% schema %}
+{
+  "name": "Thin banner",
+  "settings": [
+     {
+      "type": "header",
+      "content": "Thin Banner Content"
+    }, 
+        {
+      "type": "text",
+      "id": "banner_text",
+      "label": "Text",
+      "default": "Announce something here"
+    },
+    {
+      "type": "range",
+      "id": "font_sz",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Font Size",
+      "default": 12
+    },
+    {
+          "type": "select",
+          "id": "font_wt",
+          "label": "Font Weight",
+          "options": [
+            {
+              "value": "100",
+              "label": "100"
+            },
+            {
+              "value": "200",
+              "label": "200"
+            },
+            {
+              "value": "300",
+              "label": "300"
+            },
+            {
+              "value": "400",
+              "label": "400"
+            },
+            {
+              "value": "500",
+              "label": "500"
+            },
+            {
+              "value": "600",
+              "label": "600"
+            },
+               {
+              "value": "700",
+              "label": "700"
+            },
+            {
+              "value": "800",
+              "label": "800"
+            },
+            {
+              "value": "900",
+              "label": "900"
+            }
+          ],
+          "default": "300"
+        },
+         {
+          "type": "select",
+          "id": "font_transform",
+          "label": "Font Transform",
+          "options": [
+            {
+              "value": "capitalize",
+              "label": "capitalize"
+            },
+            {
+              "value": "uppercase",
+              "label": "uppercase"
+            },
+            {
+              "value": "lowercase",
+              "label": "lowercase"
+            }
+          ],
+          "default": "capitalize"
+        },
+        {
+      "type": "checkbox",
+      "id": "banner_BG",
+      "label": "Add Background",
+      "default": true
+        },
+          {
+       "type": "select",
+        "id": "banner_BG_type",
+        "label": "Background Type",
+        "options": [
+          {
+            "value": "solid",
+            "label": "Solid"
+          },
+           {
+            "value": "gradient",
+            "label": "Gradient"
+            },
+          ],   
+        },    
+         {
+        "type": "color",
+        "id": "banner_BG_solid",
+        "label": "Solid BG Color",
+        "default": "#fff"
+      },
+      {
+    "type": "color_background",
+    "id": "banner_BG_gradient",
+    "label": "Gradient Background",
+    "default": "linear-gradient(#ffffff, #000000)"
+      }
+  ],
+  "presets": [
+    {
+      "name": "Thin Banner"
+    }
+  ]
+
+}
+   
+{% endschema %}

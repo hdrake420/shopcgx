@@ -1,0 +1,1341 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "custom_html_FHWydt": {
+      "type": "custom-html",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "html": "<br>\n<p style=\"text-align: center;\"><span size=\"3\" style=\"font-size: 14pt;\"><strong>Use promo code <span style=\"color: #DE3831;\"> HOLIDAY26</span> to SAVE 5% on your online purchase!</strong></span><br>\n  <span size=\"3\" style=\"font-size: 8pt;\">One-time promo code valid until December 24, 2026 at 11:59pm ET. Excludes gift cards, Preloved Handbags, Lego, and uniform purchases.</span></p><br>"
+      }
+    },
+    "custom_html_39EAdc": {
+      "type": "custom-html",
+      "disabled": true,
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "html": "<br>"
+      }
+    },
+    "custom_html_Vnd4nm": {
+      "type": "custom-html",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "html": "<br>"
+      }
+    },
+    "sliddeshow_stackable_btns_k84kbG": {
+      "type": "sliddeshow_stackable_btns",
+      "blocks": {
+        "image_VJHzDr": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/1800x300_Count_Down_Sale_HP_Banner_121426.jpg",
+            "mobile_image": "shopify://shop_images/618x618_CountDown_Mobile_Banner_121426.jpg",
+            "apply_overlay": true,
+            "topSpace": 0,
+            "content_position": "bottomLeft",
+            "title": "",
+            "title_fontSz": 12,
+            "title_color": "#ffffff",
+            "title_wt": 100,
+            "title_align": "left",
+            "subheading": "",
+            "sub_color": "#ffffff",
+            "sub_fontSz": 12,
+            "sub_wt": 100,
+            "sub_align": "left",
+            "button_1_text": "Shop the sale",
+            "button_1_link": "shopify://collections/countdown-to-christmas-sale",
+            "button_color": "#ffffff",
+            "button_background": "#b12027",
+            "button_2_text": "View the ad",
+            "button_2_link": "shopify://pages/current-ads",
+            "btn_border": "#b12027",
+            "btn_border_thinkness": 4,
+            "btn_stack": true,
+            "btn_position": "middle-far-right",
+            "slideBorder": false,
+            "slide_border": "#21304d",
+            "slider_pic_border_thinkness": 5,
+            "slideshow_border_type": "solid",
+            "banner_radius": 0,
+            "slideshow_BG": true,
+            "slideshow_BG_type": "solid",
+            "slideshow_BG_solid": "#000000",
+            "slideshow_BG_gradient": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(0, 0, 0, 1) 100%)"
+          }
+        },
+        "image_exrEzR": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/1800x300_Samsung_TV_HP_Banner_112426.jpg",
+            "mobile_image": "shopify://shop_images/CGX_Mobile_Banner_-_2026_Holiday-Promo-OLED_S90H_618x618_144ppi.jpg",
+            "apply_overlay": true,
+            "topSpace": 0,
+            "content_position": "bottomLeft",
+            "title": "",
+            "title_fontSz": 12,
+            "title_color": "#fff",
+            "title_wt": 100,
+            "title_align": "left",
+            "subheading": "",
+            "sub_color": "#fff",
+            "sub_fontSz": 12,
+            "sub_wt": 100,
+            "sub_align": "left",
+            "button_1_text": "",
+            "button_1_link": "shopify://collections/samsung",
+            "button_color": "#f9fffc",
+            "button_background": "#b12027",
+            "button_2_text": "",
+            "button_2_link": "",
+            "btn_border": "#ffffff",
+            "btn_border_thinkness": 2,
+            "btn_stack": false,
+            "btn_position": "middle-far-right",
+            "slideBorder": false,
+            "slide_border": "#21304d",
+            "slider_pic_border_thinkness": 5,
+            "slideshow_border_type": "solid",
+            "banner_radius": 0,
+            "slideshow_BG": false,
+            "slideshow_BG_type": "solid",
+            "slideshow_BG_solid": "#1c2f45",
+            "slideshow_BG_gradient": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(0, 0, 0, 1) 100%)"
+          }
+        },
+        "image_NLa88R": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/1800x300_MilStar_15off_Promo_HP_Banner_120326.png",
+            "mobile_image": "shopify://shop_images/618x618_MilStar_15off_Promo_HP_Mobile_Banner_120326.png",
+            "apply_overlay": true,
+            "topSpace": 0,
+            "content_position": "bottomLeft",
+            "title": "",
+            "title_fontSz": 12,
+            "title_color": "#fff",
+            "title_wt": 100,
+            "title_align": "left",
+            "subheading": "",
+            "sub_color": "#fff",
+            "sub_fontSz": 12,
+            "sub_wt": 100,
+            "sub_align": "left",
+            "button_1_text": "",
+            "button_1_link": "https://shopcgx.com/pages/military-star-card-promotions-offers",
+            "button_color": "#b12027",
+            "button_background": "#ffffff",
+            "button_2_text": "",
+            "button_2_link": "",
+            "btn_border": "#b12027",
+            "btn_border_thinkness": 2,
+            "btn_stack": false,
+            "btn_position": "middle-far-right",
+            "slideBorder": false,
+            "slide_border": "#21304d",
+            "slider_pic_border_thinkness": 5,
+            "slideshow_border_type": "solid",
+            "banner_radius": 0,
+            "slideshow_BG": false,
+            "slideshow_BG_type": "solid",
+            "slideshow_BG_solid": "#1c2f45",
+            "slideshow_BG_gradient": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(0, 0, 0, 1) 100%)"
+          }
+        }
+      },
+      "block_order": [
+        "image_VJHzDr",
+        "image_exrEzR",
+        "image_NLa88R"
+      ],
+      "name": "Slideshow- Stackable Buttons",
+      "settings": {
+        "show_fullscreen": false,
+        "show_arrow": false,
+        "autoplay": true,
+        "cycle_speed": 6,
+        "text_color": "#ffffff"
+      }
+    },
+    "custom_html_Cy6hJY": {
+      "type": "custom-html",
+      "name": "Custom HTML",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "html": "<br>"
+      }
+    },
+    "new_slideshow_EjegDa": {
+      "type": "new_slideshow",
+      "blocks": {
+        "image_JDCFzF": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/1800x200_Perfect_Gifts_HP_Banner_121426.png",
+            "mobile_image": "shopify://shop_images/618x300_Merry_Deals_Mobile_Banner_121426.png",
+            "apply_overlay": true,
+            "topSpace": 0,
+            "content_position": "bottomLeft",
+            "title": "",
+            "title_fontSz": 12,
+            "title_color": "#fff",
+            "title_wt": 100,
+            "title_align": "left",
+            "subheading": "",
+            "sub_color": "#fff",
+            "sub_fontSz": 12,
+            "sub_wt": 100,
+            "sub_align": "left",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_color": "#363636",
+            "button_background": "#ffffff",
+            "btn_left": 0,
+            "btn_top": 0,
+            "button_2_text": "",
+            "button_2_link": "",
+            "slideBorder": false,
+            "slide_border": "#21304d",
+            "slider_pic_border_thinkness": 5,
+            "slideshow_border_type": "solid",
+            "banner_radius": 0,
+            "slideshow_BG": true,
+            "slideshow_BG_type": "solid",
+            "slideshow_BG_solid": "#f1f1f1",
+            "slideshow_BG_gradient": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(0, 0, 0, 1) 100%)"
+          }
+        }
+      },
+      "block_order": [
+        "image_JDCFzF"
+      ],
+      "name": "New Slideshow",
+      "settings": {
+        "show_fullscreen": false,
+        "show_arrow": false,
+        "autoplay": true,
+        "cycle_speed": 5,
+        "text_color": "#ffffff"
+      }
+    },
+    "hp_4_collection_list_D467AR": {
+      "type": "hp-4-collection-list",
+      "blocks": {
+        "collection_cr9Wxc": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/750x800_Countdown01_Coach_Handbags_121426.png",
+            "image_alignment": "center center",
+            "content_position": "bottomLeft",
+            "bg_size": "contain",
+            "XLClass": false,
+            "button_text": "",
+            "button_link": "https://shopcgx.com/collections/coach-handbags",
+            "apply_overlay": true
+          }
+        },
+        "collection_Dxr8NN": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/750x800_Countdown02_Birkenstock_121426.png",
+            "image_alignment": "center center",
+            "content_position": "bottomLeft",
+            "bg_size": "contain",
+            "XLClass": false,
+            "button_text": "",
+            "button_link": "https://shopcgx.com/collections/birkenstock",
+            "apply_overlay": true
+          }
+        },
+        "collection_UAWzFz": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/750x800_Countdown03_Under_Armour_121426.png",
+            "image_alignment": "center center",
+            "content_position": "bottomLeft",
+            "bg_size": "contain",
+            "XLClass": false,
+            "button_text": "",
+            "button_link": "shopify://collections/eb-under-armour-mens-womens-apparel",
+            "apply_overlay": true
+          }
+        },
+        "collection_zR7GBT": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/750x800_Countdown04_rhone_121426.png",
+            "image_alignment": "center center",
+            "content_position": "bottomLeft",
+            "bg_size": "contain",
+            "XLClass": false,
+            "button_text": "",
+            "button_link": "https://shopcgx.com/collections/rhone",
+            "apply_overlay": true
+          }
+        }
+      },
+      "block_order": [
+        "collection_cr9Wxc",
+        "collection_Dxr8NN",
+        "collection_UAWzFz",
+        "collection_zR7GBT"
+      ],
+      "name": "4 Collections list",
+      "settings": {
+        "add_spacing": true,
+        "expand_collection": false,
+        "stack_on_mobile": true,
+        "btn_hide": true,
+        "text_color": "#ffffff",
+        "button_text_color": "#363636",
+        "border_color": "#21304d",
+        "border_thickness_btn": 0,
+        "border_radius_Btn": 1,
+        "border_type_btn": "solid",
+        "enable_BG": true,
+        "BG_type-main": "solid",
+        "top_border": true,
+        "BG_solid": "#f1f1f1",
+        "BG_gradient": "linear-gradient(0deg, rgba(22, 172, 80, 1), rgba(8, 115, 53, 1) 100%)",
+        "picBorder": false,
+        "pic_border": "#ffffff",
+        "pic_border_thinkness": 4,
+        "border_type": "solid",
+        "border_radius": 33
+      }
+    },
+    "hp_4_collection_list_QEFWb9": {
+      "type": "hp-4-collection-list",
+      "blocks": {
+        "collection_JaqngX": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/750x800_Countdown05_Jean_Paul_Gaultier_121426_REV3.png",
+            "image_alignment": "center center",
+            "content_position": "bottomLeft",
+            "bg_size": "contain",
+            "XLClass": false,
+            "button_text": "",
+            "button_link": "https://shopcgx.com/products/jpg-le-beau-narcisse-edp-4-2oz",
+            "apply_overlay": true
+          }
+        },
+        "collection_dHLppK": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/750x800_Countdown06_Turtlebox_121426_REV3.png",
+            "image_alignment": "center center",
+            "content_position": "bottomLeft",
+            "bg_size": "contain",
+            "XLClass": false,
+            "button_text": "",
+            "button_link": "https://shopcgx.com/products/turtlebox-original-white-05-26",
+            "apply_overlay": true
+          }
+        },
+        "collection_MdmjGc": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/750x800_Countdown07_CHEFMAN_121426_REV3.png",
+            "image_alignment": "center center",
+            "content_position": "bottomLeft",
+            "bg_size": "contain",
+            "XLClass": false,
+            "button_text": "",
+            "button_link": "https://shopcgx.com/products/chefman-anti-overflow-waffle-maker",
+            "apply_overlay": true
+          }
+        },
+        "collection_yBTn44": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/750x800_Countdown08_MANSCAPED_121426_REV3.png",
+            "image_alignment": "center center",
+            "content_position": "bottomLeft",
+            "bg_size": "contain",
+            "XLClass": false,
+            "button_text": "",
+            "button_link": "shopify://collections/manscaped",
+            "apply_overlay": true
+          }
+        }
+      },
+      "block_order": [
+        "collection_JaqngX",
+        "collection_dHLppK",
+        "collection_MdmjGc",
+        "collection_yBTn44"
+      ],
+      "name": "4 Collections list",
+      "settings": {
+        "add_spacing": true,
+        "expand_collection": false,
+        "stack_on_mobile": true,
+        "btn_hide": true,
+        "text_color": "#ffffff",
+        "button_text_color": "#363636",
+        "border_color": "#21304d",
+        "border_thickness_btn": 0,
+        "border_radius_Btn": 1,
+        "border_type_btn": "solid",
+        "enable_BG": true,
+        "BG_type-main": "solid",
+        "top_border": true,
+        "BG_solid": "#f1f1f1",
+        "BG_gradient": "linear-gradient(0deg, rgba(22, 172, 80, 1), rgba(8, 115, 53, 1) 100%)",
+        "picBorder": false,
+        "pic_border": "#ffffff",
+        "pic_border_thinkness": 4,
+        "border_type": "solid",
+        "border_radius": 33
+      }
+    },
+    "hp_4_collection_list_AHzihe": {
+      "type": "hp-4-collection-list",
+      "blocks": {
+        "collection_iQ4WYk": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/750x800_Countdown09_WOODWICK_121426_REV2.png",
+            "image_alignment": "center center",
+            "content_position": "bottomLeft",
+            "bg_size": "contain",
+            "XLClass": false,
+            "button_text": "",
+            "button_link": "https://shopcgx.com/collections/woodwick",
+            "apply_overlay": true
+          }
+        },
+        "collection_tLaXMf": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/750x800_Countdown10_TOYS_121426_REV2.png",
+            "image_alignment": "center center",
+            "content_position": "bottomLeft",
+            "bg_size": "contain",
+            "XLClass": false,
+            "button_text": "",
+            "button_link": "https://shopcgx.com/collections/kids-toys",
+            "apply_overlay": true
+          }
+        },
+        "collection_de83wR": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/750x800_Countdown11_SWAROVSKI_121426_REV2.png",
+            "image_alignment": "center center",
+            "content_position": "bottomLeft",
+            "bg_size": "contain",
+            "XLClass": false,
+            "button_text": "",
+            "button_link": "https://shopcgx.com/collections/eb-swarovski-ornaments",
+            "apply_overlay": true
+          }
+        },
+        "collection_aKFb7C": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/750x800_Countdown12_ChemArt_121426.png",
+            "image_alignment": "center center",
+            "content_position": "bottomLeft",
+            "bg_size": "contain",
+            "XLClass": false,
+            "button_text": "",
+            "button_link": "https://shopcgx.com/products/chemart-icons-2026-ornament",
+            "apply_overlay": true
+          }
+        }
+      },
+      "block_order": [
+        "collection_iQ4WYk",
+        "collection_tLaXMf",
+        "collection_de83wR",
+        "collection_aKFb7C"
+      ],
+      "name": "4 Collections list",
+      "settings": {
+        "add_spacing": true,
+        "expand_collection": false,
+        "stack_on_mobile": true,
+        "btn_hide": true,
+        "text_color": "#ffffff",
+        "button_text_color": "#363636",
+        "border_color": "#21304d",
+        "border_thickness_btn": 0,
+        "border_radius_Btn": 1,
+        "border_type_btn": "solid",
+        "enable_BG": true,
+        "BG_type-main": "solid",
+        "top_border": true,
+        "BG_solid": "#f1f1f1",
+        "BG_gradient": "linear-gradient(0deg, rgba(22, 172, 80, 1), rgba(8, 115, 53, 1) 100%)",
+        "picBorder": false,
+        "pic_border": "#ffffff",
+        "pic_border_thinkness": 4,
+        "border_type": "solid",
+        "border_radius": 33
+      }
+    },
+    "hp_4_collection_list_yTQpDj": {
+      "type": "hp-4-collection-list",
+      "blocks": {
+        "collection_LLBpdw": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/750x800_Countdown13_Stanley_121426_REV3.png",
+            "image_alignment": "center center",
+            "content_position": "bottomLeft",
+            "bg_size": "contain",
+            "XLClass": false,
+            "button_text": "",
+            "button_link": "https://shopcgx.com/products/stan-the-iceflow-flip-straw-tumbler-30-oz-rouge-bows",
+            "apply_overlay": true
+          }
+        },
+        "collection_LTmydY": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/750x800_Countdown14_Bella_121426_REV3.png",
+            "image_alignment": "center center",
+            "content_position": "bottomLeft",
+            "bg_size": "contain",
+            "XLClass": false,
+            "button_text": "",
+            "button_link": "https://shopcgx.com/products/bella-3-5-qt-hand-and-stand-mixer-surf",
+            "apply_overlay": true
+          }
+        },
+        "collection_epUfDB": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/750x800_Countdown15_Founding_Fathers_121426_REV3.png",
+            "image_alignment": "center center",
+            "content_position": "bottomLeft",
+            "bg_size": "contain",
+            "XLClass": false,
+            "button_text": "",
+            "button_link": "https://shopcgx.com/products/ff-french-roast-80ct",
+            "apply_overlay": true
+          }
+        },
+        "collection_xQx7LD": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/750x800_Countdown16_Movado_121426_REV3.png",
+            "image_alignment": "center center",
+            "content_position": "bottomLeft",
+            "bg_size": "contain",
+            "XLClass": false,
+            "button_text": "",
+            "button_link": "https://shopcgx.com/products/movado-womens-portofolio-gold-tone-watch",
+            "apply_overlay": true
+          }
+        }
+      },
+      "block_order": [
+        "collection_LLBpdw",
+        "collection_LTmydY",
+        "collection_epUfDB",
+        "collection_xQx7LD"
+      ],
+      "name": "4 Collections list",
+      "settings": {
+        "add_spacing": true,
+        "expand_collection": false,
+        "stack_on_mobile": true,
+        "btn_hide": true,
+        "text_color": "#ffffff",
+        "button_text_color": "#363636",
+        "border_color": "#21304d",
+        "border_thickness_btn": 0,
+        "border_radius_Btn": 1,
+        "border_type_btn": "solid",
+        "enable_BG": true,
+        "BG_type-main": "solid",
+        "top_border": true,
+        "BG_solid": "#f1f1f1",
+        "BG_gradient": "linear-gradient(0deg, rgba(22, 172, 80, 1), rgba(8, 115, 53, 1) 100%)",
+        "picBorder": false,
+        "pic_border": "#ffffff",
+        "pic_border_thinkness": 4,
+        "border_type": "solid",
+        "border_radius": 33
+      }
+    },
+    "hp_4_collection_list_kPw3VL": {
+      "type": "hp-4-collection-list",
+      "blocks": {
+        "collection_GLGWLP": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/750x800_Countdown17_GIORGIO_ARMANI_121426.png",
+            "image_alignment": "center center",
+            "content_position": "bottomLeft",
+            "bg_size": "contain",
+            "XLClass": false,
+            "button_text": "",
+            "button_link": "https://shopcgx.com/products/ga-adgh-profondo-edp-50ml",
+            "apply_overlay": true
+          }
+        },
+        "collection_T73aam": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/750x800_Countdown18_Dr._Martens_121426.png",
+            "image_alignment": "center center",
+            "content_position": "bottomLeft",
+            "bg_size": "contain",
+            "XLClass": false,
+            "button_text": "",
+            "button_link": "https://shopcgx.com/products/15265001-w-jadon-black-polished-smooth-black",
+            "apply_overlay": true
+          }
+        },
+        "collection_NGNNWq": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/750x800_Countdown19_LG_121426_REV3.png",
+            "image_alignment": "center center",
+            "content_position": "bottomLeft",
+            "bg_size": "contain",
+            "XLClass": false,
+            "button_text": "",
+            "button_link": "https://shopcgx.com/products/lg43-4k-uhdtv-60hz-a7",
+            "apply_overlay": true
+          }
+        },
+        "collection_nynF4U": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/750x800_Countdown20_UGG_Blanket_121426.png",
+            "image_alignment": "center center",
+            "content_position": "bottomLeft",
+            "bg_size": "contain",
+            "XLClass": false,
+            "button_text": "",
+            "button_link": "https://shopcgx.com/products/ugg-harlan-burnt-cedar-throw-50x70",
+            "apply_overlay": true
+          }
+        }
+      },
+      "block_order": [
+        "collection_GLGWLP",
+        "collection_T73aam",
+        "collection_NGNNWq",
+        "collection_nynF4U"
+      ],
+      "name": "4 Collections list",
+      "settings": {
+        "add_spacing": true,
+        "expand_collection": false,
+        "stack_on_mobile": true,
+        "btn_hide": true,
+        "text_color": "#ffffff",
+        "button_text_color": "#363636",
+        "border_color": "#21304d",
+        "border_thickness_btn": 0,
+        "border_radius_Btn": 1,
+        "border_type_btn": "solid",
+        "enable_BG": true,
+        "BG_type-main": "solid",
+        "top_border": true,
+        "BG_solid": "#f1f1f1",
+        "BG_gradient": "linear-gradient(0deg, rgba(22, 172, 80, 1), rgba(8, 115, 53, 1) 100%)",
+        "picBorder": false,
+        "pic_border": "#ffffff",
+        "pic_border_thinkness": 4,
+        "border_type": "solid",
+        "border_radius": 33
+      }
+    },
+    "custom_html_mDt97H": {
+      "type": "custom-html",
+      "custom_css": [],
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "html": "<br>"
+      }
+    },
+    "new_slideshow_ceykEM": {
+      "type": "new_slideshow",
+      "blocks": {
+        "image_4zWadd": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/1800x300_Samsung_TV_HP_Banner_112426.jpg",
+            "mobile_image": "shopify://shop_images/CGX_Mobile_Banner_-_2026_Holiday-Promo-OLED_S90H_618x618_144ppi.jpg",
+            "apply_overlay": true,
+            "topSpace": 0,
+            "content_position": "bottomLeft",
+            "title": "",
+            "title_fontSz": 12,
+            "title_color": "#fff",
+            "title_wt": 100,
+            "title_align": "left",
+            "subheading": "",
+            "sub_color": "#fff",
+            "sub_fontSz": 12,
+            "sub_wt": 100,
+            "sub_align": "left",
+            "button_1_text": "",
+            "button_1_link": "shopify://collections/samsung",
+            "button_color": "#363636",
+            "button_background": "#f4f4f4",
+            "btn_left": 0,
+            "btn_top": 0,
+            "button_2_text": "",
+            "button_2_link": "",
+            "slideBorder": false,
+            "slide_border": "#21304d",
+            "slider_pic_border_thinkness": 5,
+            "slideshow_border_type": "solid",
+            "banner_radius": 0,
+            "slideshow_BG": true,
+            "slideshow_BG_type": "solid",
+            "slideshow_BG_solid": "#f4f4f4",
+            "slideshow_BG_gradient": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(0, 0, 0, 1) 100%)"
+          }
+        }
+      },
+      "block_order": [
+        "image_4zWadd"
+      ],
+      "disabled": true,
+      "name": "New Slideshow",
+      "settings": {
+        "show_fullscreen": false,
+        "show_arrow": false,
+        "autoplay": true,
+        "cycle_speed": 5,
+        "text_color": "#ffffff"
+      }
+    },
+    "new_slideshow_JUdJKq": {
+      "type": "new_slideshow",
+      "blocks": {
+        "image_atqgzq": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/1800x300_Holiday_Theme_LP_Banner_100526_d76e88a9-404c-43f8-bb9d-59e0275a0a2d.png",
+            "apply_overlay": true,
+            "topSpace": 0,
+            "content_position": "bottomLeft",
+            "title": "",
+            "title_fontSz": 12,
+            "title_color": "#fff",
+            "title_wt": 100,
+            "title_align": "left",
+            "subheading": "",
+            "sub_color": "#fff",
+            "sub_fontSz": 12,
+            "sub_wt": 100,
+            "sub_align": "left",
+            "button_1_text": "",
+            "button_1_link": "shopify://collections/holiday-gift-guide",
+            "button_color": "#363636",
+            "button_background": "#f4f4f4",
+            "btn_left": 0,
+            "btn_top": 0,
+            "button_2_text": "",
+            "button_2_link": "",
+            "slideBorder": false,
+            "slide_border": "#21304d",
+            "slider_pic_border_thinkness": 5,
+            "slideshow_border_type": "solid",
+            "banner_radius": 0,
+            "slideshow_BG": true,
+            "slideshow_BG_type": "solid",
+            "slideshow_BG_solid": "#fff",
+            "slideshow_BG_gradient": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(0, 0, 0, 1) 100%)"
+          }
+        }
+      },
+      "block_order": [
+        "image_atqgzq"
+      ],
+      "name": "New Slideshow",
+      "settings": {
+        "show_fullscreen": false,
+        "show_arrow": false,
+        "autoplay": true,
+        "cycle_speed": 5,
+        "text_color": "#ffffff"
+      }
+    },
+    "new_slideshow_HrexVn": {
+      "type": "new_slideshow",
+      "blocks": {
+        "image_JA7XaA": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/1800x300_Holiday_Theme_LP_Banner_100526.png",
+            "apply_overlay": true,
+            "topSpace": 0,
+            "content_position": "bottomLeft",
+            "title": "",
+            "title_fontSz": 12,
+            "title_color": "#fff",
+            "title_wt": 100,
+            "title_align": "left",
+            "subheading": "",
+            "sub_color": "#fff",
+            "sub_fontSz": 12,
+            "sub_wt": 100,
+            "sub_align": "left",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_color": "#363636",
+            "button_background": "#ffffff",
+            "btn_left": 0,
+            "btn_top": 0,
+            "button_2_text": "",
+            "button_2_link": "",
+            "slideBorder": false,
+            "slide_border": "#21304d",
+            "slider_pic_border_thinkness": 5,
+            "slideshow_border_type": "solid",
+            "banner_radius": 0,
+            "slideshow_BG": true,
+            "slideshow_BG_type": "gradient",
+            "slideshow_BG_solid": "#d3c2a5",
+            "slideshow_BG_gradient": "linear-gradient(180deg, rgba(243, 243, 243, 1), rgba(255, 255, 255, 1) 80%)"
+          }
+        }
+      },
+      "block_order": [
+        "image_JA7XaA"
+      ],
+      "name": "New Slideshow",
+      "settings": {
+        "show_fullscreen": false,
+        "show_arrow": false,
+        "autoplay": false,
+        "cycle_speed": 5,
+        "text_color": "#ffffff"
+      }
+    },
+    "new_tabbed_collection_8cDb48": {
+      "type": "new_tabbed_collection",
+      "blocks": {
+        "collection_aEbMbD": {
+          "type": "collection",
+          "settings": {
+            "collection": "holiday-gift-guide-stocking-stuffers",
+            "title": "STOCKING STUFFERS",
+            "grid_items_count": 36,
+            "slider_button_color": "#0d8e45",
+            "svg_color": "#efefef",
+            "button_arrow_width": 2,
+            "tab_bg": "#ffffff",
+            "slider_bg": "#ffffff",
+            "slider_text_color": "#000000",
+            "slider_text_alignment": "center",
+            "border_color_tabbed": "#824a2d",
+            "slider_border_radius_tabbed": 0,
+            "starter_block": false,
+            "starter_text": "Shop Now this is what you were editing",
+            "starter_text_color": "#000000",
+            "starter_text_sz": 18,
+            "starter_text_wt": 700,
+            "starter_text_alignment": "center",
+            "image_position": "center",
+            "collection_url": false,
+            "starter_BG_type": "image",
+            "starter_BG_color": "#db0557",
+            "starter_BG_gradient": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(239, 239, 239, 1) 35.613%, rgba(239, 239, 239, 1) 55.038%, rgba(239, 239, 239, 1) 90%)",
+            "starter_border_color": "#ffffff",
+            "starter_border_width": 1,
+            "starter_border_radius": 0,
+            "starter_border_type": "solid"
+          }
+        },
+        "collection_83qmEr": {
+          "type": "collection",
+          "settings": {
+            "collection": "holiday-gift-guide-for-pets",
+            "title": "FOR PETS",
+            "grid_items_count": 36,
+            "slider_button_color": "#f1dfce",
+            "svg_color": "#824a2d",
+            "button_arrow_width": 2,
+            "tab_bg": "#ffffff",
+            "slider_bg": "#ffffff",
+            "slider_text_color": "#000000",
+            "slider_text_alignment": "center",
+            "border_color_tabbed": "#e5e5e5",
+            "slider_border_radius_tabbed": 0,
+            "starter_block": false,
+            "starter_text": "Shop Now",
+            "starter_text_color": "#000000",
+            "starter_text_sz": 18,
+            "starter_text_wt": 700,
+            "starter_text_alignment": "center",
+            "image_position": "center",
+            "collection_url": true,
+            "starter_BG_type": "solid",
+            "starter_BG_color": "#f4f4f4",
+            "starter_BG_gradient": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(0, 0, 0, 1) 100%)",
+            "starter_border_color": "#363636",
+            "starter_border_width": 1,
+            "starter_border_radius": 0,
+            "starter_border_type": "solid"
+          }
+        },
+        "collection_Dj7MXj": {
+          "type": "collection",
+          "settings": {
+            "collection": "holiday-gift-guide-for-him",
+            "title": "FOR HIM",
+            "grid_items_count": 36,
+            "slider_button_color": "#f1dfce",
+            "svg_color": "#824a2d",
+            "button_arrow_width": 2,
+            "tab_bg": "#ffffff",
+            "slider_bg": "#ffffff",
+            "slider_text_color": "#000000",
+            "slider_text_alignment": "center",
+            "border_color_tabbed": "#e5e5e5",
+            "slider_border_radius_tabbed": 0,
+            "starter_block": false,
+            "starter_text": "Shop Now",
+            "starter_text_color": "#000000",
+            "starter_text_sz": 18,
+            "starter_text_wt": 700,
+            "starter_text_alignment": "center",
+            "image_position": "center",
+            "collection_url": true,
+            "starter_BG_type": "solid",
+            "starter_BG_color": "#f4f4f4",
+            "starter_BG_gradient": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(0, 0, 0, 1) 100%)",
+            "starter_border_color": "#363636",
+            "starter_border_width": 1,
+            "starter_border_radius": 0,
+            "starter_border_type": "solid"
+          }
+        }
+      },
+      "block_order": [
+        "collection_aEbMbD",
+        "collection_83qmEr",
+        "collection_Dj7MXj"
+      ],
+      "name": "Homepage Slider Tabs",
+      "settings": {
+        "main-title": "",
+        "header_alignment": "center",
+        "header_font_sz": 20,
+        "header_font_wt": 700,
+        "header_color": "#0d8e45",
+        "section_top": 0,
+        "title": "",
+        "subheader_alignment": "center",
+        "subheader_font_sz": 15,
+        "subheader_font_wt": 700,
+        "subheader_color": "#000000",
+        "button_text": "shop now",
+        "button_color": "#b12027",
+        "button_text_color": "#ffffff",
+        "element_bgr_color": "#ffffff",
+        "top_bgr_color": "#ffffff",
+        "button_alignment": "center",
+        "button_font_sz": 15,
+        "button_font_wt": 700,
+        "button_crnr_sz": 0,
+        "button_border_wdth": 0,
+        "button_border_color": "#ffffff",
+        "button_bgr_color": "#ffffff",
+        "mbutton_bgr_color": "#ffffff",
+        "button_font_color": "#0d8e45",
+        "button_font_active_color": "#2475a4",
+        "sld_padTop": true,
+        "show_product_info": true,
+        "hide_product_button": false,
+        "show_vendor": false
+      }
+    },
+    "custom_html_aWYNyB": {
+      "type": "custom-html",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "html": "<br>"
+      }
+    },
+    "hp_element_collections_ggRFwL": {
+      "type": "hp_element_collections",
+      "blocks": {
+        "promo_card_YMr7kD": {
+          "type": "promo_card",
+          "settings": {
+            "link": "",
+            "selected_product": "",
+            "main_image": "shopify://shop_images/1160X1450_BRAND1_STANLEY_121426.png",
+            "main_img_size": "600",
+            "main_img_alt": "",
+            "main_image_link": "shopify://collections/stanley",
+            "bg_replace": false,
+            "enable_bottom_content": true,
+            "bottom_bg_color": "#efefef",
+            "bottom_header": "Stanley",
+            "bottom_text": "Built For Life",
+            "bottom_text_color": "#0d8e45",
+            "bottom_button_label": "Shop Now",
+            "bottom_button_link": "shopify://collections/stanley",
+            "bottom_btn_bg": "#b11f24",
+            "transparent_bg": false,
+            "bottom_btn_text": "#ffffff",
+            "bottom_btn_radius": 0
+          }
+        },
+        "promo_card_CDCM4V": {
+          "type": "promo_card",
+          "settings": {
+            "link": "",
+            "selected_product": "",
+            "main_image": "shopify://shop_images/1160X1450_BRAND2_ray-ban_meta_sunglasses_121426.png",
+            "main_img_size": "600",
+            "main_img_alt": "",
+            "main_image_link": "shopify://collections/ray-ban-meta-sunglasses",
+            "bg_replace": false,
+            "enable_bottom_content": true,
+            "bottom_bg_color": "#efefef",
+            "bottom_header": "Ray-Ban",
+            "bottom_text": "META Sunglasses",
+            "bottom_text_color": "#0d8e45",
+            "bottom_button_label": "Shop Now",
+            "bottom_button_link": "shopify://collections/ray-ban-meta-sunglasses",
+            "bottom_btn_bg": "#b11f24",
+            "transparent_bg": false,
+            "bottom_btn_text": "#ffffff",
+            "bottom_btn_radius": 0
+          }
+        },
+        "promo_card_8LqjXU": {
+          "type": "promo_card",
+          "settings": {
+            "link": "",
+            "selected_product": "",
+            "main_image": "shopify://shop_images/1160X1450_BRAND3_carhartt_hoodies_121426.png",
+            "main_img_size": "600",
+            "main_img_alt": "",
+            "main_image_link": "shopify://collections/eb-carhartt-mens-hoodie",
+            "bg_replace": false,
+            "enable_bottom_content": true,
+            "bottom_bg_color": "#efefef",
+            "bottom_header": "Carhartt Hoodies",
+            "bottom_text": "Tough is timeless",
+            "bottom_text_color": "#0d8e45",
+            "bottom_button_label": "Shop Now",
+            "bottom_button_link": "shopify://collections/eb-carhartt-mens-hoodie",
+            "bottom_btn_bg": "#b11f24",
+            "transparent_bg": false,
+            "bottom_btn_text": "#ffffff",
+            "bottom_btn_radius": 0
+          }
+        },
+        "promo_card_Ky6E7m": {
+          "type": "promo_card",
+          "settings": {
+            "link": "",
+            "selected_product": "",
+            "main_image": "shopify://shop_images/1160X1450_BRAND4_unode50_121426.png",
+            "main_img_size": "600",
+            "main_img_alt": "",
+            "main_image_link": "shopify://collections/uno-de-50",
+            "bg_replace": false,
+            "enable_bottom_content": true,
+            "bottom_bg_color": "#efefef",
+            "bottom_header": "UNODE50",
+            "bottom_text": "Handcrafted in Spain",
+            "bottom_text_color": "#0d8e45",
+            "bottom_button_label": "Shop Now",
+            "bottom_button_link": "shopify://collections/uno-de-50",
+            "bottom_btn_bg": "#b11f24",
+            "transparent_bg": false,
+            "bottom_btn_text": "#ffffff",
+            "bottom_btn_radius": 0
+          }
+        }
+      },
+      "block_order": [
+        "promo_card_YMr7kD",
+        "promo_card_CDCM4V",
+        "promo_card_8LqjXU",
+        "promo_card_Ky6E7m"
+      ],
+      "name": "4 HP elements",
+      "settings": {
+        "BG_type": "solid",
+        "BG_solid": "#ffffff",
+        "BG_gradient": "linear-gradient(180deg, rgba(30, 30, 30, 1), rgba(18, 18, 18, 1) 100%)",
+        "all_border_thickness_btn": 2,
+        "all_border_radius_Btn": 16,
+        "all_border_color": "#0d8e45",
+        "under_img_gap": 10,
+        "sc1_desc_size": 14,
+        "sc1_desc_wt": 400
+      }
+    },
+    "custom_html_DEJrPR": {
+      "type": "custom-html",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "html": "<br>"
+      }
+    },
+    "custom_html_KiMVDe": {
+      "type": "custom-html",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "html": "<br>"
+      }
+    },
+    "slideshow_yjFBwN": {
+      "type": "slideshow",
+      "blocks": {
+        "image_6YGpQz": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/1200x150_CG_Pride_for_the_family_HP_Banner_092325.png",
+            "mobile_image": "shopify://shop_images/618x200_CG_Pride_for_the_family_HP_Mobile_Banner_092325.png",
+            "apply_overlay": false,
+            "content_position": "middleCenter",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "shopify://collections/cg-pride",
+            "button_2_text": "",
+            "button_2_link": "",
+            "slideBorder": false,
+            "slide_border": "#21304d",
+            "slider_pic_border_thinkness": 5,
+            "slideshow_border_type": "solid",
+            "banner_radius": 5,
+            "slideshow_BG": true,
+            "slideshow_BG_type": "solid",
+            "slideshow_BG_solid": "#ffffff",
+            "slideshow_BG_gradient": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(0, 0, 0, 1) 100%)"
+          }
+        }
+      },
+      "block_order": [
+        "image_6YGpQz"
+      ],
+      "settings": {
+        "show_fullscreen": false,
+        "show_arrow": false,
+        "autoplay": false,
+        "cycle_speed": 5,
+        "text_color": "#ffffff",
+        "button_color": "#363636",
+        "button_background": "#ffffff"
+      }
+    },
+    "featured_collections_AUtJjB": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_jAk8ee": {
+          "type": "collection",
+          "settings": {
+            "collection": "eb-cg-pride-033026-040526",
+            "title": "SHOW YOUR coast guard pride!",
+            "grid_items_count": 8,
+            "button_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_jAk8ee"
+      ],
+      "settings": {
+        "title": "",
+        "layout_mode": "grid",
+        "show_product_info": true,
+        "show_vendor": false,
+        "show_color_swatch": false,
+        "grid_mobile_items_per_row": "2",
+        "grid_desktop_items_per_row": 4
+      }
+    },
+    "slideshow_footer_9cbaUi": {
+      "type": "slideshow_footer",
+      "blocks": {
+        "image_nmE6Dt": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/pods_58211_02_cgcs_promo_30_1800x300_ff65d494-e1ed-45eb-8f31-cdf47639a67f.jpg",
+            "mobile_image": "shopify://shop_images/600x600_PODS_30per_Off_Promo_HP_Mobile_111626.jpg",
+            "apply_overlay": true,
+            "content_position": "bottomLeft",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "https://www.pods.com/partners/militaryexchange?utm_source=cgcs&utm_content=military&utm_medium=managed-referral&utm_campaign=cgcs_ad_campaigns",
+            "button_2_text": "",
+            "button_2_link": "",
+            "slideBorder": false,
+            "slide_border": "#21304d",
+            "slider_pic_border_thinkness": 5,
+            "slideshow_border_type": "solid",
+            "banner_radius": 0,
+            "slideshow_BG": false,
+            "slideshow_BG_type": "solid",
+            "slideshow_BG_solid": "#ffffff",
+            "slideshow_BG_gradient": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(0, 0, 0, 1) 100%)"
+          }
+        },
+        "image_mVkHXQ": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/1800x300_MilStar_15off_Promo_HP_Banner_120326.png",
+            "mobile_image": "shopify://shop_images/618x618_MilStar_15off_Promo_HP_Mobile_Banner_120326.png",
+            "apply_overlay": true,
+            "content_position": "bottomLeft",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "https://shopcgx.com/pages/military-star-card-promotions-offers",
+            "button_2_text": "",
+            "button_2_link": "",
+            "slideBorder": false,
+            "slide_border": "#21304d",
+            "slider_pic_border_thinkness": 5,
+            "slideshow_border_type": "solid",
+            "banner_radius": 0,
+            "slideshow_BG": false,
+            "slideshow_BG_type": "solid",
+            "slideshow_BG_solid": "#ffffff",
+            "slideshow_BG_gradient": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(0, 0, 0, 1) 100%)"
+          }
+        },
+        "image_UEnrAx": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/1800x300_MilStar_Holiday_On_Us_HP_Banner_110126.png",
+            "mobile_image": "shopify://shop_images/618x618_MilStar_Holiday_On_Us_HP_Mobile_Banner_110126.png",
+            "apply_overlay": true,
+            "content_position": "bottomLeft",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "https://shopcgx.com/pages/military-star-card-promotions-offers",
+            "button_2_text": "",
+            "button_2_link": "",
+            "slideBorder": false,
+            "slide_border": "#21304d",
+            "slider_pic_border_thinkness": 5,
+            "slideshow_border_type": "solid",
+            "banner_radius": 0,
+            "slideshow_BG": false,
+            "slideshow_BG_type": "solid",
+            "slideshow_BG_solid": "#ffffff",
+            "slideshow_BG_gradient": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(0, 0, 0, 1) 100%)"
+          }
+        },
+        "image_Atrdfn": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/1800x300_AFT_Better_Together_HP_Banner_111826.png",
+            "mobile_image": "shopify://shop_images/360x280_AFT_Better_Together_NARVAR_Mobile_111826.png",
+            "apply_overlay": true,
+            "content_position": "bottomLeft",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "https://www.americanforcestravel.com/",
+            "button_2_text": "",
+            "button_2_link": "",
+            "slideBorder": false,
+            "slide_border": "#21304d",
+            "slider_pic_border_thinkness": 5,
+            "slideshow_border_type": "solid",
+            "banner_radius": 0,
+            "slideshow_BG": false,
+            "slideshow_BG_type": "solid",
+            "slideshow_BG_solid": "#ffffff",
+            "slideshow_BG_gradient": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(0, 0, 0, 1) 100%)"
+          }
+        }
+      },
+      "block_order": [
+        "image_nmE6Dt",
+        "image_mVkHXQ",
+        "image_UEnrAx",
+        "image_Atrdfn"
+      ],
+      "name": "Slideshow Footer",
+      "settings": {
+        "show_fullscreen": false,
+        "show_arrow": false,
+        "autoplay": true,
+        "cycle_speed": 5,
+        "text_color": "#ffffff",
+        "button_color": "#363636",
+        "button_background": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "custom_html_FHWydt",
+    "custom_html_39EAdc",
+    "custom_html_Vnd4nm",
+    "sliddeshow_stackable_btns_k84kbG",
+    "custom_html_Cy6hJY",
+    "new_slideshow_EjegDa",
+    "hp_4_collection_list_D467AR",
+    "hp_4_collection_list_QEFWb9",
+    "hp_4_collection_list_AHzihe",
+    "hp_4_collection_list_yTQpDj",
+    "hp_4_collection_list_kPw3VL",
+    "custom_html_mDt97H",
+    "new_slideshow_ceykEM",
+    "new_slideshow_JUdJKq",
+    "new_slideshow_HrexVn",
+    "new_tabbed_collection_8cDb48",
+    "custom_html_aWYNyB",
+    "hp_element_collections_ggRFwL",
+    "custom_html_DEJrPR",
+    "custom_html_KiMVDe",
+    "slideshow_yjFBwN",
+    "featured_collections_AUtJjB",
+    "slideshow_footer_9cbaUi"
+  ]
+}

@@ -1,0 +1,113 @@
+/********************Veterans benefit page *************************************/
+
+
+.Rte img{
+margin-top:0!important;
+margin-bottom:20px!important;
+}
+
+
+.figcaption {
+	text-align: center;
+	margin-top: -20px;
+}
+
+.faq-question {
+  width: 100%;
+  background-color: #0078ad;
+  color: #fff;
+  text-align: left;
+  padding: 1em;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1em;
+}
+
+.faq-item {
+  margin-bottom: 10px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.faq-answer {
+  background-color: #e8edf7;
+  border: 1px solid #0078ad;
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  padding: 0 1em;
+  transition:
+    height 0.4s ease,
+    opacity 0.4s ease;
+}
+
+.faq-answer.open {
+  height: 170px; /* Large enough to fit full content */
+  opacity: 1;
+  padding: 1em;
+}
+
+
+
+.firstStep {
+	position: absolute;
+
+}
+
+.vetWrap {
+	width: 70%;
+	margin: 0 auto;
+	text-align: center;
+}
+
+.vetWrap p,
+.starBody p {
+	font-size: 15px
+}
+
+.vetHead {
+	display: inline-flex;
+	width: auto;
+	text-align: left;
+	position: relative;
+}
+
+.vetAccordions {
+	display: block;
+}
+
+.vetPic {
+	float: left;
+	margin: 30px 20px 30px 40px;
+}
+
+.vetPic picture {
+	display: block;
+    margin-bottom: -6px;
+}
+
+.firstPara {
+	margin: 25px 0;
+}
+
+.u-h2 {
+	font-size: 13px !important;
+	font-weight: 700;
+}
+
+.Rte p:not(:last-child){
+    margin-bottom: 1.8em;
+}
+
+@media screen and (max-width: 850px) {
+	.vetPic {
+		float: unset;
+		margin: 10px;
+	}
+
+	.firstStep {
+		position: unset;
+	}
+}
+
+/*****************end vets benefits ****************************************/

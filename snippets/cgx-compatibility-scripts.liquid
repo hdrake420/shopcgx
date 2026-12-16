@@ -1,0 +1,23 @@
+{% comment %}
+--------------------------------------------------------------------------------------------------------------------
+CUSTOM: Functions added for compatibility.
+--------------------------------------------------------------------------------------------------------------------
+{% endcomment %}
+<script>
+  const cgxCompatibility = {
+    StringHelpers: {}
+  };
+
+  cgxCompatibility.StringHelpers.endsWith = function(str, suffix) {
+    return str.indexOf(suffix, str.length - suffix.length) !== -1;
+  };
+
+  window.CgxShopifyCompatibility = cgxCompatibility;
+</script>
+
+{% comment %}
+--------------------------------------------------------------------------------------------------------------------
+CUSTOM: jQuery and BootStrap scripts.
+--------------------------------------------------------------------------------------------------------------------
+{% endcomment %}
+

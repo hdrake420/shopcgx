@@ -1,0 +1,83 @@
+  @font-face {
+  font-family: Montserrat;
+  font-weight: 500;
+  font-style: normal;
+  font-display: fallback;
+  src: url("//shopcgx.com/cdn/fonts/montserrat/montserrat_n5.07ef3781d9c78c8b93c98419da7ad4fbeebb6635.woff2") format("woff2"),
+       url("//shopcgx.com/cdn/fonts/montserrat/montserrat_n5.adf9b4bd8b0e4f55a0b203cdd84512667e0d5e4d.woff") format("woff");
+}
+
+  @font-face {
+  font-family: Montserrat;
+  font-weight: 400;
+  font-style: normal;
+  font-display: fallback;
+  src: url("//shopcgx.com/cdn/fonts/montserrat/montserrat_n4.81949fa0ac9fd2021e16436151e8eaa539321637.woff2") format("woff2"),
+       url("//shopcgx.com/cdn/fonts/montserrat/montserrat_n4.a6c632ca7b62da89c3594789ba828388aac693fe.woff") format("woff");
+}
+
+
+   
+  
+  
+
+  :root {
+    --heading-font-family : Montserrat, sans-serif;
+    --heading-font-weight : 500;
+    --heading-font-style  : normal;
+
+    --text-font-family : Montserrat, sans-serif;
+    --text-font-weight : 400;
+    --text-font-style  : normal;
+
+    --base-text-font-size   : 13px;
+    --default-text-font-size: 14px;--background          : #ffffff;
+    --background-rgb      : 255, 255, 255;
+    --light-background    : #ffffff;
+    --light-background-rgb: 255, 255, 255;
+    --heading-color       : #1c1b1b;
+    --text-color          : #1c1b1b;
+    --text-color-rgb      : 28, 27, 27;
+    --text-color-light    : #6a6a6a;
+    --text-color-light-rgb: 106, 106, 106;
+    --link-color          : #6a6a6a;
+    --link-color-rgb      : 106, 106, 106;
+    --border-color        : #dddddd;
+    --border-color-rgb    : 221, 221, 221;
+
+    --button-background    : #0079ae;
+    --button-background-rgb: 0, 121, 174;
+    --button-text-color    : #ffffff;
+
+    --header-background       : #ffffff;
+    --header-heading-color    : #0078ad;
+    --header-light-text-color : #6a6a6a;
+    --header-border-color     : #d9ebf3;
+
+    --footer-background    : #ffffff;
+    --footer-text-color    : #6a6a6a;
+    --footer-heading-color : #1c1b1b;
+    --footer-border-color  : #e9e9e9;
+
+    --navigation-background      : #1c1b1b;
+    --navigation-background-rgb  : 28, 27, 27;
+    --navigation-text-color      : #ffffff;
+    --navigation-text-color-light: rgba(255, 255, 255, 0.5);
+    --navigation-border-color    : rgba(255, 255, 255, 0.25);
+
+    --newsletter-popup-background     : #1c1b1b;
+    --newsletter-popup-text-color     : #ffffff;
+    --newsletter-popup-text-color-rgb : 255, 255, 255;
+
+    --secondary-elements-background       : #1c1b1b;
+    --secondary-elements-background-rgb   : 28, 27, 27;
+    --secondary-elements-text-color       : #ffffff;
+    --secondary-elements-text-color-light : rgba(255, 255, 255, 0.5);
+    --secondary-elements-border-color     : rgba(255, 255, 255, 0.25);
+
+    --product-sale-price-color    : #e42721;
+    --product-sale-price-color-rgb: 228, 39, 33;
+    --product-star-rating: #f6a429;
+
+    /* Shopify related variables */
+    --payment-terms-background-color: #ffffff;

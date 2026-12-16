@@ -1,0 +1,478 @@
+{{ 'unit-order.css' | asset_url | stylesheet_tag }}
+
+<section data-section-id="unit-gear-order" data-section-type="unit-gear-order">
+  <div class="Container">
+    <div class="PageContent PageContent--narrow">
+      {% comment %}
+        Modal message window
+      {% endcomment %}
+      <div
+        id="modal-results"
+        class="Modal"
+        aria-hidden="true"
+        role="dialog"
+        data-scrollable
+      >
+        <button
+          id="modal-results-close"
+          class="Modal__Close Modal__Close--outside"
+          data-action="close-modal"
+        >
+          {%- render 'icon' with 'close' -%}
+        </button>
+
+        <header class="Modal__Header">
+          <h3 id="modal-results-header" class="Modal__Title Heading u-h2"></h3>
+        </header>
+
+        <div id="modal-results-content-wrapper" class="Modal__Content">
+          <p id="modal-results-content"></p>
+        </div>
+      </div>
+
+      {% render 'unit-hardlines-info' %}
+
+      <form name="myForm" id="miscForm" onsubmit="return false">
+        <input id="templateType" type="hidden" name="templateType" value="misc" />
+        <h2>Unit Information</h2>
+        <div class="form-group unitName">
+          <label for="customerName">Customer Name &nbsp;<span>*</span></label>
+          <input type="text" id="customerName" name="customerName">
+        </div>
+        <div class="form-group unitName">
+          <label for="customerphone">Customer Phone Number&nbsp;<span>*</span></label>
+          <input type="tel" id="customerphone" name="customerphone" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+          ><small>Format: 123-456-7890</small>
+        </div>
+           <!--Email input -->
+         <div class="field field--with-error">
+            <label class="field__label" for="ContactForm-email">
+            {{- 'templates.contact.form.email' | t }}
+            <span aria-hidden="true">*</span></label
+          >
+          <input
+            autocomplete="email"
+            type="email"
+            id="ContactForm-email"
+            class="field__input"
+            name="contact[email]"
+            spellcheck="false"
+            autocapitalize="off"
+            value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+            aria-required="true"
+            {% if form.errors contains 'email' %}
+              aria-invalid="true"
+              aria-describedby="ContactForm-email-error"
+            {% endif %}
+            placeholder="{{ 'templates.contact.form.email' | t }}"
+          >
+         
+          {%- if form.errors contains 'email' -%}
+            <small class="contact__field-error" id="ContactForm-email-error">
+              <span class="visually-hidden">{{ 'accessibility.error' | t }}</span>
+              <span class="form__message">
+                {%- render 'icon-error' -%}
+                {{- form.errors.translated_fields.email | capitalize }}
+                {{ form.errors.messages.email -}}
+              </span>
+            </small>
+          {%- endif -%}
+        </div>
+
+        <!-- end email input -->
+        <div class="form-group unitName">
+          <label for="unitName">Unit Name &nbsp;<span>*</span></label>
+          <input type="text" id="unitName" name="unitName">
+        </div>
+        <div class="form-group orderDate sizeInputs">
+          <label for="orderDate">Order Date &nbsp;<span>*</span></label>
+          <input type="date" id="orderDate" name="orderDate" min="2024-01-01" max="2025-12-31">
+        </div>
+        <div class="form-group delDate sizeInputs">
+          <label for="delDate">Delivery Date<span>*</span></label>
+          <input type="date" id="delDate" name="delDate" min="2024-01-01" max="2025-12-31">
+        </div>
+
+        <script>
+            document.getElementById('orderDate').valueAsDate = new Date();
+            var currentTime = new Date();
+            currentTime.setDate(currentTime.getDate()+28);
+          document.getElementById('delDate').valueAsDate = currentTime;
+        </script>
+
+        <h5>SHIPPING ADDRESS</h5>
+        <div class="form-group shippRadio">
+          <label for="elm_112" class="ty-control-group__title cm-required "
+            ><b>Shipping Destination</b>&nbsp;<span>*</span></label
+          >
+          <div class="radioLine">
+            <input
+              class="ty-form-builder__radio radio"
+              checked="checked"
+              type="radio"
+              name="shippingDest"
+              value="Ship to local CGX"
+            >
+            <label for="shippingDest" class="ty-form-builder__radio-label">Ship To Local CGX</label>
+
+            <input class="ty-form-builder__radio radio" type="radio" name="shippingDest" value="Ship to Unit" required>
+            <label for="shippingDest" class="ty-form-builder__radio-label">Ship To Unit</label>
+          </div>
+        </div>
+        <div class="form-group unitStore">
+          <label for="unitStore">Unit Name | Exchange Location (Store #)&nbsp;<span>*</span></label>
+          <input type="text" id="unitStore" name="unitStore">
+        </div>
+        <div class="form-group unitStore">
+          <label for="unitAdd">Address&nbsp;<span>*</span></label>
+          <input type="text" id="unitAdd" name="unitAdd">
+        </div>
+        <div class="form-group unitStore">
+          <label for="unitCity">City | APO | FPO:&nbsp;<span>*</span></label>
+          <input type="text" id="unitCity" name="unitCity">
+        </div>
+        <div class="form-group unitStore sizeInputs">
+          <label for="state">State | AP | AA | AE:&nbsp;<span>*</span></label>
+          <select id="unitSt" name="state">
+            <option value="---">---</option>
+            <option value="Alabama">Alabama</option>
+            <option value="Alaska">Alaska</option>
+            <option value="Arizona">Arizona</option>
+            <option value="Arkansas">Arkansas</option>
+            <option value="California">California</option>
+            <option value="Colorado">Colorado</option>
+            <option value="Connecticut">Connecticut</option>
+            <option value="Delaware">Delaware</option>
+            <option value="District of Columbia">District of Columbia</option>
+            <option value="Florida">Florida</option>
+            <option value="Georgia">Georgia</option>
+            <option value="Guam">Guam</option>
+            <option value="Hawaii">Hawaii</option>
+            <option value="Idaho">Idaho</option>
+            <option value="Illinois">Illinois</option>
+            <option value="Indiana">Indiana</option>
+            <option value="Iowa">Iowa</option>
+            <option value="Kansas">Kansas</option>
+            <option value="Kentucky">Kentucky</option>
+            <option value="Louisiana">Louisiana</option>
+            <option value="Maine">Maine</option>
+            <option value="Maryland">Maryland</option>
+            <option value="Massachusetts">Massachusetts</option>
+            <option value="Michigan">Michigan</option>
+            <option value="Minnesota">Minnesota</option>
+            <option value="Mississippi">Mississippi</option>
+            <option value="Missouri">Missouri</option>
+            <option value="Montana">Montana</option>
+            <option value="Nebraska">Nebraska</option>
+            <option value="Nevada">Nevada</option>
+            <option value="New Hampshire">New Hampshire</option>
+            <option value="New Jersey">New Jersey</option>
+            <option value="New Mexico">New Mexico</option>
+            <option value="New York">New York</option>
+            <option value="North Carolina">North Carolina</option>
+            <option value="North Dakota">North Dakota</option>
+            <option value="Northern Marianas Islands">Northern Marianas Islands</option>
+            <option value="Ohio">Ohio</option>
+            <option value="Oklahoma">Oklahoma</option>
+            <option value="Oregon">Oregon</option>
+            <option value="Pennsylvania">Pennsylvania</option>
+            <option value="Puerto Rico">Puerto Rico</option>
+            <option value="Rhode Island">Rhode Island</option>
+            <option value="South Carolina">South Carolina</option>
+            <option value="South Dakota">South Dakota</option>
+            <option value="Tennessee">Tennessee</option>
+            <option value="Texas">Texas</option>
+            <option value="Utah">Utah</option>
+            <option value="Vermont">Vermont</option>
+            <option value="Virginia">Virginia</option>
+            <option value="Virgin Islands">Virgin Islands</option>
+            <option value="Washington">Washington</option>
+            <option value="West Virginia">West Virginia</option>
+            <option value="Wisconsin">Wisconsin</option>
+            <option value="Wyoming">Wyoming</option>
+          </select>
+        </div>
+        <div class="form-group unitStore sizeInputs">
+          <label for="unitZip">Zip | APO | FPO:&nbsp;<span>*</span></label>
+           <input type="tel" pattern="[0-9]*" maxlength="5" id="unitZip" name="unitZip">
+        </div>
+        <hr class="ty-form-builder__separator"> <hr class="ty-form-builder__separator">
+        <div class="groupRow">
+        <div class="form-group sizeInputs orderInputs smallerInputs">
+          <label for="unitMug">M392 Unit Mug 15oz $7.99</label>
+          <input type="number" id="unitMug" name="unitMug" step="1" min="0" value="0">
+        </div>
+
+        <div class="form-group sizeInputs orderInputs smallerInputs">
+          <label for="shotGlass">M392 Unit Shot Glass $5.99</label>
+          <input type="number" id="shotGlass" name="shotGlass" step="1" min="0"  value="0">
+        </div>
+
+        <div class="form-group sizeInputs orderInputs smallerInputs">
+          <label for="unitBear">M392 Unit  Teddy Bear $14.99</label>
+          <input type="number" id="unitBear" name="unitBear" step="1" min="0" value="0">
+        </div>
+         <div class="form-group sizeInputs orderInputs smallerInputs">
+          <label for="unitCoin">R280 1.75  Unit Coin $7.99 </label>
+          <input type="number" id="unitCoin" name="unitCoin" step="1" min="0" value="0">
+        </div>
+      
+        </div>
+        <hr class="ty-form-builder__separator">
+
+        <div class="groupRow">
+        <div class="form-group sizeInputs orderInputs smallerInputs">
+          <label for="unitDecal">W565 Unit Decal 5x5 $4.99</label>
+          <input type="number" id="unitDecal" name="unitDecal" step="1" min="0" value="0">  
+        </div>
+        <div class="form-group sizeInputs orderInputs smallerInputs">
+          <label for="unitAfghan">J070 Unit Afghan $49.99</label>
+          <input type="number" id="unitAfghan" name="unitAfghan" step="1" min="0" value="0">
+        </div> 
+         <div class="form-group sizeInputs orderInputs smallerInputs">
+            <label for="unitLighter">Z400 Unit Lighter $19.99</label>
+            <input type="number" id="unitLighter" name="unitLighter" step="1" min="0" value="0">
+         </div>
+          <div class="form-group sizeInputs orderInputs smallerInputs">
+            <label for="unitDecal3">3 inch Unit Decal $3.99</label>
+            <input type="number" id="unitDecal3" name="unitDecal3" step="1" min="0" value="0">
+         </div>
+        </div>
+        <hr class="ty-form-builder__separator">
+          <div class="form-group sizeInputs orderInputs">
+          <label id="message">N621 Nalgene Bottle $12.99</label>
+             <div class="radioLine">
+                <input class="ty-form-builder__radio radio" checked="checked"  type="radio" id="unitBottleColorBlue" name="unitBottleColor" value="Blue" >
+                <label for="unitBottleColor" class="ty-form-builder__radio-label">Blue</label>
+    
+                <input class="ty-form-builder__radio radio" type="radio" id="unitBottleColorPink" name="unitBottleColor" value="Pink" required>
+                <label for="bottleColor" class="ty-form-builder__radio-label">Pink</label>
+             </div>
+            <div class="colorBox">  
+                <label for="unitNalPrintColor">Choose print color:</label>
+                <select id="unitNalPrintColor" name="unitNalPrintColor" onchange="colorChange()">
+                  <option value="white">White</option>
+                  <option value="Full Color">Full Color</option>    
+                </select>
+            </div>
+          <input type="number" id="unitNal" name="unitNal" step="1" min="0" value="0">
+        </div>
+
+          <div class="form-group sizeInputs orderInputs">
+          <label id="message2">R280 Unit Patch 3.5 inch $5.99</label>
+           <div class="radioLine"></div>
+             <div class="sizeBox">
+                <label for="unitPatchPatchSize">Choose patch size:</label>
+                <select id="unitPatchPatchSize" name="unitPatchPatchSize" onchange="sizeChange()">
+                  <option value="3.5 inch">3.5 inch patch</option>
+                  <option value="4 inch">4 inch patch</option>    
+                </select>
+            </div>    
+          <input type="number" id="unitPatch" name="unitPatch" step="1" min="0" value="0">  
+        </div>
+        
+        <hr class="ty-form-builder__separator"><hr class="ty-form-builder__separator">
+        <h3 class="yetiTitle">Yeti Products</h3>
+        
+        <div class="groupRow">
+          <div class="form-group sizeInputs orderInputs smallerInputs">
+            <label for="unitLowball">10oz Lowball $24.99</label>
+             <div class="colorBox">  
+                <label for="unitLowballColor">Choose color:</label>
+                <select id="unitLowballColor" name="unitLowballColor" onchange="colorChange()">
+                  <option value="white">White</option>
+                  <option value="Black">Black</option>  
+                  <option value="Navy">Navy</option>
+                  <option value="Seafoam">Seafoam</option>
+                </select>
+            </div>
+            <input type="number" id="unitLowball" name="unitLowball" step="1" min="0"  value="0">
+          </div>
+          <div class="form-group sizeInputs orderInputs smallerInputs">
+            <label for="unitColster">Colster $27.99</label>
+             <div class="colorBox">  
+                <label for="unitColsterColor">Choose  color:</label>
+                <select id="unitColsterColor" name="unitColsterColor" onchange="colorChange()">
+                  <option value="white">White</option>
+                  <option value="Black">Black</option>  
+                  <option value="Navy">Navy</option>
+                  <option value="Seafoam">Seafoam</option>
+                  <option value="Charcoal">Charcoal</option> 
+                </select>
+            </div>
+            <input type="number" id="unitColster" name="unitColster" step="1" min="0" value="0">
+          </div>
+          <div class="form-group sizeInputs orderInputs smallerInputs">
+            <label for="unitTumbler10">10oz Wine Tumbler $27.99</label>
+             <div class="colorBox">  
+                <label for="unitTumbler10Color">Choose color:</label>
+                <select id="unitTumbler10Color" name="unitTumbler10Color" onchange="colorChange()">
+                  <option value="white">White</option>
+                  <option value="Navy">Navy</option>
+                  <option value="Seafoam">Seafoam</option>
+                </select>
+            </div>
+            <input type="number" id="unitTumbler10" name="unitTumbler10" step="1" min="0"  value="0">
+          </div>
+           <div class="form-group sizeInputs orderInputs smallerInputs">
+            <label for="unitMug14">14oz Mug $29.99 </label>
+              <div class="colorBox">  
+                <label for="unitMug14Color">Choose  color:</label>
+                <select id="unitMug14Color" name="unitMug14Color" onchange="colorChange()">
+                  <option value="white">White</option>
+                  <option value="Black">Black</option>  
+                  <option value="Navy">Navy</option>
+                  <option value="Seafoam">Seafoam</option>
+                  <option value="Charcoal">Charcoal</option> 
+                </select>
+            </div>
+            <input type="number" id="unitMug14" name="unitMug14" step="1" min="0"  value="0">
+          </div>
+        </div>
+        
+        <hr class="ty-form-builder__separator">  <hr class="ty-form-builder__separator">
+        <div class="groupRow">
+          <div class="form-group sizeInputs orderInputs smallerInputs">
+            <label for="unitBottle18">18oz Bottle $29.99</label>
+             <div class="colorBox">  
+                <label for="unitBottle18Color">Choose  color:</label>
+                <select id="unitBottle18Color" name="unitBottle18Color" onchange="colorChange()">
+                  <option value="white">White</option>
+                  <option value="Black">Black</option>  
+                  <option value="Navy">Navy</option>
+                  <option value="Seafoam">Seafoam</option>
+                  <option value="Charcoal">Charcoal</option> 
+                </select>
+            </div>
+            <input type="number" id="unitBottle18" name="unitBottle18" step="1" min="0" value="0">
+          </div>
+          <div class="form-group sizeInputs orderInputs smallerInputs">
+            <label for="unitTumbler20">20oz Tumbler $34.99</label>
+             <div class="colorBox">  
+                <label for="unitTumbler20Color">Choose  color:</label>
+                <select id="unitTumbler20Color" name="unitTumbler20Color" onchange="colorChange()">
+                  <option value="white">White</option>
+                  <option value="Black">Black</option>  
+                  <option value="Navy">Navy</option>
+                  <option value="Seafoam">Seafoam</option>
+                  <option value="Charcoal">Charcoal</option> 
+                </select>
+            </div>
+            <input type="number" id="unitTumbler20" name="unitTumbler20" step="1" min="0"  value="0">
+          </div>
+          <div class="form-group sizeInputs orderInputs smallerInputs">
+            <label for="unitBottle26">26oz Bottle $39.99</label>
+             <div class="colorBox">  
+                <label for="unitBottle26Color">Choose  color:</label>
+                <select id="unitBottle26Color" name="unitBottle26Color" onchange="colorChange()">
+                  <option value="white">White</option>
+                  <option value="Black">Black</option>  
+                  <option value="Navy">Navy</option>
+                  <option value="Seafoam">Seafoam</option>
+                  <option value="Charcoal">Charcoal</option> 
+                </select>
+            </div>
+            <input type="number" id="unitBottle26" name="unitBottle26" step="1" min="0"  value="0">
+          </div>
+           <div class="form-group sizeInputs orderInputs smallerInputs">
+            <label for="unitBottle36">36oz Bottle $49.99 </label>
+              <div class="colorBox">  
+                <label for="unitBottle36Color">Choose  color:</label>
+                <select id="unitBottle36Color" name="unitBottle36Color" onchange="colorChange()">
+                  <option value="white">White</option>
+                  <option value="Black">Black</option>  
+                  <option value="Navy">Navy</option>
+                  <option value="Seafoam">Seafoam</option>
+                  <option value="Charcoal">Charcoal</option> 
+                </select>
+            </div>
+            <input type="number" id="unitBottle36" name="unitBottle36" step="1" min="0"  value="0">
+          </div>
+        </div>
+         <div class="form-group sizeInputs totalInput">
+                  <label for="specialInstructions">Special Printing Instructions</label>
+                  <textarea id="specialInstructions" name="instructions" rows="4" cols="50" value="Add any special instructions here"></textarea>
+        </div>
+        <hr class="ty-form-builder__separator">  <hr class="ty-form-builder__separator">
+
+        <div class="form-group checkBox bottomCheck">
+          <div class="radioLine">
+            <label for="verify">I have verified the information above.&nbsp;<span>*</span></label>
+            <input id="verify" class="ty-form-builder__checkbox checkbox" type="checkbox" name="verify" value="Yes">
+          </div>
+        </div>
+
+        <div class="form-group submit-btn">
+          <button id="unit-gear-submit" type="submit" class="Form__Submit Button Button--primary capButton">
+            Submit
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+
+  
+  // Get the modal
+var modal = document.getElementById("myModal");
+
+// Get the button that opens the modal
+var btn = document.getElementById("myBtn");
+
+// Get the <span> element that closes the modal
+var span = document.getElementsByClassName("close")[0];
+
+// When the user clicks the button, open the modal 
+btn.onclick = function() {
+  modal.style.display = "block";
+}
+
+// When the user clicks on <span> (x), close the modal
+span.onclick = function() {
+  modal.style.display = "none";
+}
+
+// When the user clicks anywhere outside of the modal, close it
+window.onclick = function(event) {
+  if (event.target == modal) {
+    modal.style.display = "none";
+  }
+}
+function colorChange() {
+    if (document.getElementById("color").value != "Full Color"){
+        document.getElementById("message").innerHTML = "N621 Nalgene Bottle $12.99";
+    }     
+    else{
+        document.getElementById("message").innerHTML = "N621 Nalgene Bottle $14.99";
+    }        
+}
+
+  function sizeChange() {
+    if (document.getElementById("size").value != "4 inch"){
+        document.getElementById("message2").innerHTML = "R280 Unit Patch  3.5 inch $5.99";
+    }     
+    else{
+        document.getElementById("message2").innerHTML = "R280 Unit Patch 4 inch $6.99";
+    }        
+}
+</script>
+
+<script src="{{ 'hardlines.js' | asset_url }}" defer></script>
+<script>
+  $(document).ready(function() {
+    $('#radio1').click(function() {
+      $('.hide').removeClass('show');
+    });
+
+    $('#radio2').click(function() {
+      $('.hide').addClass('show').siblings().removeClass('hide');
+    });
+
+    $("#modal-results-close").click(function() {
+      document.getElementById("modal-results").ariaHidden = true;
+      document.querySelector('.PageOverlay').classList.remove("is-visible");
+    });
+  });
+</script>

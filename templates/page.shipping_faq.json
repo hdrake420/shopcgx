@@ -1,0 +1,87 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "show_large": false,
+        "show_title": true
+      }
+    },
+    "retail_stores_faqs_EJ6eUG": {
+      "type": "retail_stores_faqs",
+      "blocks": {
+        "faq_En9t8q": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Standard Shipping",
+            "faqs_desc": "<p>Delivery typically one to five business days after shipment. Business days are Monday-Friday; Holidays, Saturday and Sunday are not included in shipping days. Shipping timelines are estimates and are <span style=\"text-decoration:underline\"><strong>not guaranteed</strong></span>.<br/></p>"
+          }
+        },
+        "faq_QGwUL8": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Next Day",
+            "faqs_desc": "<p>Delivery the next business day after an order has shipped. An order that ships out on Thursday with Next-Day delivery would be delivered on Friday. An order shipped out on Friday with Next Day delivery would arrive on Monday.<br/></p>"
+          }
+        },
+        "faq_pXLmjL": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Second Day",
+            "faqs_desc": "<p>Delivery by the end of the second business day after an order has been shipped. For example, if an order is shipped out on Monday, it would arrive on Wednesday. If the order is placed on Monday night and ships out on Thursday, it would arrive on Monday of the following week.<br/></p>"
+          }
+        },
+        "faq_i7Pnqr": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Three Day",
+            "faqs_desc": "<p>Delivery by the end of the third business day after an order has shipped. An order that ships on Monday with Three Day delivery would be delivered on Thursday.</p>"
+          }
+        },
+        "faq_xHXPm4": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "Can I use my Military Star Card to make a purchase?",
+            "faqs_desc": "<p>Yes! You can use your Military Star Card for payment. At checkout:</p><ul><li>Input the first 5 digits of your Military Star Card on the payment page.</li><li>In the Pay with Credit Card section of the payment page, you will enter your full card details to complete the purchase.</li></ul><p>This ensures your order is properly processed with your Military Star Card benefits.</p>"
+          }
+        },
+        "faq_p7dDad": {
+          "type": "faq",
+          "settings": {
+            "faqs_title": "What are the shipping charges on shopcgx.com?",
+            "faqs_desc": "<p>Our shipping rates are simple and affordable:</p><ul><li><strong>Uniform Items</strong> – Always ship <strong>FREE</strong></li><li><strong>Military Star Card purchases</strong> – Always ship <strong>FREE</strong></li><li><strong>Orders over $150</strong> – Always ship <strong>FREE</strong></li></ul><p></p><p>For other orders:</p><ul><li>$0 – $50.99 = <strong>$7.00</strong></li><li>$51.00 – $99.99 = <strong>$12.00</strong></li><li>$100.00 – $149.99 = <strong>$15.00</strong><br/></li></ul><p></p><p></p><p><strong>USPS Shipping:</strong><br/>If you choose USPS, charges will be calculated at checkout based on your service selection and shipping destination.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_En9t8q",
+        "faq_QGwUL8",
+        "faq_pXLmjL",
+        "faq_i7Pnqr",
+        "faq_xHXPm4",
+        "faq_p7dDad"
+      ],
+      "name": "Faqs",
+      "settings": {
+        "heading": "Shipping",
+        "navigation_menu": "faqs-menu",
+        "faqs_mobile_haeding": "More in CGX Info"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "retail_stores_faqs_EJ6eUG"
+  ]
+}

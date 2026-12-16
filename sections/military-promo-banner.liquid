@@ -1,0 +1,144 @@
+{% if section.settings.show_promo %}
+<style>
+  .milstar-promo-container {
+    text-align: center;
+    margin: 20px 0;
+  }
+
+  .promo-title {
+    font-weight: bold;
+  }
+
+  .promo-images-wrapper {
+    display: flex;
+    flex-direction: column; /* Stacks items on mobile */
+    align-items: center;
+    gap: 20px; /* Space between images on mobile */
+    margin-top: 15px;
+  }
+
+  .promo-item {
+    width: 100%;
+  }
+
+  .promo-item a {
+    width: 100%;
+    display: block;
+  }
+
+  .promo-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Desktop layout */
+  @media (min-width: 768px) {
+    .promo-images-wrapper {
+      flex-direction: row; /* Side-by-side on desktop */
+      justify-content: center; /* Centers 1 image, or centers both side-by-side */
+      gap: 2%;
+    }
+
+    .promo-item {
+      width: 49%; /* Each takes roughly half width */
+    }
+  }
+</style>
+
+<div class="milstar-promo-container">
+  {% if section.settings.promo_text != blank %}
+    <p class="promo-title">{{ section.settings.promo_text }}</p>
+  {% endif %}
+
+  <div class="promo-images-wrapper">
+    {% if section.settings.promo_image != blank %}
+      <div class="promo-item">
+        {% if section.settings.promo_link != blank %}
+          <a title="Click for more information" href="{{ section.settings.promo_link }}" target="_blank" rel="noopener">
+            <img src="{{ section.settings.promo_image | image_url: width: 1500 }}"
+                 alt="{{ section.settings.promo_image_alt | default: 'Military Star Offer' | escape }}">
+          </a>
+        {% else %}
+          <img src="{{ section.settings.promo_image | image_url: width: 1500 }}"
+               alt="{{ section.settings.promo_image_alt | default: 'Military Star Offer' | escape }}">
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if section.settings.promo_image_2 != blank %}
+      <div class="promo-item">
+        {% if section.settings.promo_link_2 != blank %}
+          <a title="Click for more information" href="{{ section.settings.promo_link_2 }}" target="_blank" rel="noopener">
+            <img src="{{ section.settings.promo_image_2 | image_url: width: 1500 }}"
+                 alt="{{ section.settings.promo_image_alt_2 | default: 'Military Star Offer' | escape }}">
+          </a>
+        {% else %}
+          <img src="{{ section.settings.promo_image_2 | image_url: width: 1500 }}"
+               alt="{{ section.settings.promo_image_alt_2 | default: 'Military Star Offer' | escape }}">
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Military Promo Banner",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_promo",
+      "label": "Show Promo Banner",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "promo_text",
+      "label": "Heading Text",
+      "default": "MilStar Promo"
+    },
+    {
+      "type": "header",
+      "content": "Promo Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "promo_image",
+      "label": "Image 1"
+    },
+    {
+      "type": "url",
+      "id": "promo_link",
+      "label": "Link 1"
+    },
+    {
+      "type": "text",
+      "id": "promo_image_alt",
+      "label": "Alt Text 1",
+      "default": "MilStar Promo"
+    },
+    {
+      "type": "header",
+      "content": "Promo Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "promo_image_2",
+      "label": "Image 2"
+    },
+    {
+      "type": "url",
+      "id": "promo_link_2",
+      "label": "Link 2"
+    },
+    {
+      "type": "text",
+      "id": "promo_image_alt_2",
+      "label": "Alt Text 2",
+      "default": "MilStar Promo"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,58 @@
+{% layout 'theme' %}
+
+<div class="page-width">
+  <h1>{{ page.title }}</h1>
+  <div id="csv-products"></div>
+</div>
+
+<script>
+fetch('{{ "weekly_update.json" | file_url }}')
+  .then(res => res.json())
+  .then(data => {
+    const grouped = {};
+
+    // Group by description
+    data.forEach(item => {
+      if (!grouped[item.description]) grouped[item.description] = [];
+      grouped[item.description].push(item);
+    });
+
+    const container = document.getElementById('csv-products');
+    let html = '';
+
+    Object.keys(grouped).forEach(desc => {
+      const products = grouped[desc];
+      const sizes = [...new Set(products.map(p => p.size))];
+      const skus = [...new Set(products.map(p => p.sku))];
+
+      html += `<div class="product-block">
+        <h3>${desc}</h3>`;
+
+      // Size display
+      if (sizes.length > 1) {
+        html += `<label>Size:</label><select>${sizes.map(s => `<option>${s}</option>`).join('')}</select>`;
+      } else {
+        html += `<div><strong>Size:</strong> ${sizes[0]}</div>`;
+      }
+
+      // SKU display
+      if (skus.length > 1) {
+        html += `<label>SKU:</label><select>${skus.map(s => `<option>${s}</option>`).join('')}</select>`;
+      } else {
+        html += `<div><strong>SKU:</strong> ${skus[0]}</div>`;
+      }
+
+      html += `</div>`;
+    });
+
+    container.innerHTML = html;
+  });
+</script>
+
+<style>
+.product-block {
+  border: 1px solid #ccc;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+</style>

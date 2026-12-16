@@ -1,0 +1,57 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "16607477643ddf200a": {
+      "type": "custom-html",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "html": "<table style=\"width: 80%; margin-left:auto; margin-right:auto;\">\n<tbody>\n<tr>\n<td style=\"width:225px;text-align:center;\">\n\t<div>\n<img src=\"https://shopcgx.com/images/Shopify_temp/generic_CG_icon.png\" alt=\"Coast Guard Pet\" width=\"225\" height=\"100\">Coast Guard Pet</div>\n\t</td>\n<td style=\"width:225px;text-align:center;\">\n\t<div>\n<img src=\"https://shopcgx.com/images/Shopify_temp/generic_CG_icon.png\" alt=\"Accessories\" width=\"225\" height=\"100\">Accessories</div>\n\t</td>\n<td style=\"width:225px;text-align:center;\">\n\t<div>\n<img src=\"https://shopcgx.com/images/Shopify_temp/generic_CG_icon.png\" alt=\"Dog Crate and Carrier Supplies\" width=\"225\" height=\"100\">Dog Crate and Carrier Supplies</div>\n\t</td>\n\t\n</tr>\n</tbody>\n</table>\n\t\n\t<table style=\"width: 80%; margin-left:auto; margin-right:auto;\">\n<tbody>\n<tr>\n<td style=\"width:225px;text-align:center;\">\n\t<div>\n<img src=\"https://shopcgx.com/images/Shopify_temp/generic_CG_icon.png\" alt=\"Food and Feeding\" width=\"225\" height=\"100\">Food and Feeding</div>\n\t</td>\n<td style=\"width:225px;text-align:center;\">\n\t<div>\n<img src=\"https://shopcgx.com/images/Shopify_temp/generic_CG_icon.png\" alt=\"Toy\" width=\"225\" height=\"100\">Toy</div>\n\t</td>\n<td style=\"width:225px;text-align:center;\">\n\t<div>\n<img src=\"https://shopcgx.com/images/Shopify_temp/generic_CG_icon.png\" alt=\"Pet Training and Behavior\" width=\"225\" height=\"100\">Pet Training and Behavior</div>\n\t</td>\n<td style=\"width:225px;text-align:center;\">\n\t<div>\n<img src=\"https://shopcgx.com/images/Shopify_temp/generic_CG_icon.png\" alt=\"Health and Hygiene\" width=\"225\" height=\"100\">Health and Hygiene</div>\n\t</td>\n\n</tr>\n</tbody>\n</table>"
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_collection_info": true,
+        "show_collection_image": false,
+        "apply_overlay": true,
+        "show_color_swatch": false,
+        "show_vendor": false,
+        "collection_image_size": "normal",
+        "show_sort_by": true,
+        "show_layout_switch": false,
+        "toolbar_position": "top",
+        "show_filters": true,
+        "show_filter_color_swatch": true,
+        "expand_filters": true,
+        "filter_position": "sidebar",
+        "filter_menu": "",
+        "grid_items_per_page": 16,
+        "grid_mobile_items_per_row": "2",
+        "grid_desktop_items_per_row": 4
+      }
+    },
+    "recently-viewed-products": {
+      "type": "recently-viewed-products",
+      "settings": {
+        "title": "Recently viewed",
+        "show_product_info": true,
+        "show_vendor": false,
+        "show_color_swatch": false
+      }
+    }
+  },
+  "order": [
+    "16607477643ddf200a",
+    "main",
+    "recently-viewed-products"
+  ]
+}

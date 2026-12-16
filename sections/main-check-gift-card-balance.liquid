@@ -1,0 +1,219 @@
+<section data-section-id="transfer-gift-card-funds" data-section-type="transfer-gift-card-funds">
+  <div class="Container">
+    <div class="PageContent PageContent--fitScreen PageContent--extraNarrow">
+      <div class="form-vertical" style="text-align: center;">
+          
+          {% if settings.enable_gift_card_redemption %}
+            {% if customer %}
+              <header class="Form__Header">
+                <h1 class="Form__Title Heading u-h1">{{ page.title }}</h1>
+              </header>
+  
+              {% assign checkSvsBalanceFormId = 'GiftCardCheckFundsForm' %}
+    
+              {% assign giftCardNumberId = checkSvsBalanceFormId | append: "-CardNumber" %}
+              {% assign pinNumberId = checkSvsBalanceFormId | append: "-PinNumber" %}
+              {% assign formActionUrl = "https://svs-shopcgx.azurewebsites.net/request-balance" %}
+  
+              <hr />
+              <p><span>Fill out and submit the following information to transfer funds from your CGX gift card to a Shopify gift card:</span></p>
+              <hr />
+          
+              <form id="{{ checkSvsBalanceFormId }}" onsubmit="return false">            
+                <div class="Form__Item">
+                  <input
+                  type="tel" 
+                  inputmode="numeric"
+                  autocomplete="cc-number"
+                  maxlength="19"
+                  name="{{ giftCardNumberId }}"
+                  id="{{ giftCardNumberId }}"
+                  class="Form__Input"
+                  aria-required="true">
+                <label for="{{ giftCardNumberId }}" class="Form__FloatingLabel">CGX Gift Card Number</label>
+                </div>
+                  
+                <div class="Form__Item">
+                  <input
+                  type="password"
+                  name="{{ pinNumberId }}"
+                  id="{{ pinNumberId }}"
+                  class="Form__Input"
+                  maxlength="4"
+                  aria-required="true">
+                <label id="{{ pinNumberId }}" for="{{ pinNumberId }}" class="Form__FloatingLabel">PIN Number</label>
+                </div>
+                
+                <p class="text-center">
+                  <button id="check-gift-card-balance-button" class="Button Button--primary Button--full">Submit</button>
+                </p>
+              </form>
+  
+              {% comment %}
+              Modal message window for gift card fund transfer results.
+              {% endcomment %}
+              <div id="modal-gift-card-balance-results" class="Modal Modal--address" aria-hidden="true" role="dialog" data-scrollable>
+                <button id="modal-gift-card-balance-results-close" class="Modal__Close Modal__Close--outside" data-action="close-modal">{%- render 'icon' with 'close' -%}</button>
+          
+                <header class="Modal__Header">
+                  <h3 id="modal-gift-card-balance-results-header" class="Modal__Title Heading u-h2"></h3>
+                </header>
+          
+                <div id="modal-gift-card-balance-results-content-wrapper" class="Modal__Content">
+                  <p id="modal-gift-card-balance-results-content"></p>
+                </div>
+              </div>
+            {% else %}
+              <header class="Form__Header">
+                <h1 class="Form__Title Heading u-h1">You must be logged in to access this area.</h1>
+              </header>
+            {% endif %}
+        {% else %}
+          <header class="PageHeader">
+            <div class="Container">
+              <div class="SectionHeader SectionHeader--center">
+                <h1 class="SectionHeader__Heading Heading u-h1">Gift card redemption is disabled.</h1>
+              </div>
+            </div>
+          </header>
+        {% endif %}
+     </div>
+    </div>
+  </div>   
+ </section>
+
+<script>
+  const asBoldHtmlString = function (string) {
+    return "<strong>" + string + "</strong>";
+  };
+  
+  const showGiftCardTransferResultsModal = function ({ header, success, contentAugmenter}) {
+    const modalHeader = document.getElementById("modal-gift-card-balance-results-header");
+    modalHeader.innerHTML = header;
+
+    const modalContent = document.getElementById("modal-gift-card-balance-results-content");
+    modalContent.innerHTML = "";
+    modalContent.style.textAlign = "start";
+    if (success === true) {
+      modalContent.className = "Alert Alert--large Alert--success";
+    } else if (success === false) {
+      modalContent.className = "Alert Alert--large Alert--error";
+    } else {
+      modalContent.className = "";
+    }
+    contentAugmenter(modalContent);
+    
+    const modalPageOverlay = document.querySelector('.PageOverlay');
+    modalPageOverlay.classList.add("is-visible");
+    
+    document.getElementById("modal-gift-card-balance-results").ariaHidden = false;
+  };
+  
+  const processMessage = function (result, unexpected) {
+    if (result) {
+      if (result.success) {
+        showGiftCardTransferResultsModal({
+          header: "Gift card balance", 
+          success: true,
+          contentAugmenter: function (contentElement) {
+            const centerAligner = document.createElement("center");
+            
+            const balanceAmount = parseFloat(result.content.amount).toFixed(2);
+            const balanceAmountHtml = asBoldHtmlString("$" + balanceAmount);
+            const startingMessage = document.createElement("p");
+            startingMessage.style.fontSize = "200%";
+            startingMessage.innerHTML = balanceAmountHtml;
+
+            centerAligner.appendChild(startingMessage);
+            contentElement.appendChild(centerAligner);
+          }
+        });    
+      } else {
+        showGiftCardTransferResultsModal({
+          header: "An error occurred...", 
+          success: false,
+          contentAugmenter: function (contentElement) {
+            const startingMessageElement = document.createElement("p");
+            const errorTypeString = unexpected ? "unexpected error" : "error";
+            const startingMessageString = "An " + errorTypeString + " happened when checking the balance of your gift card";
+            startingMessageElement.innerHTML = asBoldHtmlString(startingMessageString);
+            contentElement.appendChild(startingMessageElement);
+            
+            var errorMessage = "";
+            var errorMessageRetrieved = false;
+            if (typeof result === "string") {
+              errorMessage = result;
+              errorMessageRetrieved = true;
+            } else if (!!result && typeof result === "object" && typeof result.errorMessage === "string") {
+              errorMessage = result.errorMessage;
+              errorMessageRetrieved = true;
+            }
+
+            if (errorMessageRetrieved) {
+              startingMessageElement.innerHTML += ":";
+              const errorMessageElement = document.createElement("p");
+              errorMessageElement.innerHTML = errorMessage;
+              contentElement.appendChild(errorMessageElement);
+            } else {
+              startingMessageElement.innerHTML += ".";
+            }
+            
+            const endingMessageElement = document.createElement("p");
+            endingMessageElement.innerHTML = asBoldHtmlString("Contact ShopCGX customer support for assistance.");
+            contentElement.appendChild(endingMessageElement);
+          }
+        });
+      }
+    }
+  };
+  
+  const checkGiftCardFundsButton = document.getElementById("check-gift-card-balance-button");
+  if (checkGiftCardFundsButton) {
+    checkGiftCardFundsButton.addEventListener('click', function(e) {
+      e.preventDefault();
+      
+      const transferFormElement = document.getElementById("{{ checkSvsBalanceFormId }}");
+      const transferFormData = new FormData(transferFormElement);
+      const transferFormParams = new URLSearchParams(transferFormData);
+      fetch('{{ formActionUrl }}', {
+        method: "POST",
+        mode: 'cors',
+        body: transferFormParams
+      })
+      .then(function(response) {
+        console.log("Result (before parsing): ", response);
+        return response.json();
+      })
+      .then(function(parsedResult) {
+        console.log("Gift card balance result: ", parsedResult);
+        processMessage(parsedResult, false);
+      })
+      .catch(function(error) {
+        console.log("Gift card balance error: ", error);
+        processMessage(error, true);
+      });
+    });
+  }
+
+  const giftCardTransferModalCloseButton = document.getElementById("modal-gift-card-balance-results-close");
+  if (giftCardTransferModalCloseButton) {
+    giftCardTransferModalCloseButton.addEventListener('click', function(e) {
+      e.preventDefault();
+      document.getElementById("modal-gift-card-balance-results").ariaHidden = true;
+      document.querySelector('.PageOverlay').classList.remove("is-visible");
+    });
+  }
+</script>
+
+{% schema %}
+  {
+    "name": "Transfer Gift Card Funds",
+    "settings": []
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

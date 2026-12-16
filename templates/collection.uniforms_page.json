@@ -1,0 +1,57 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "16627268463613c4a7": {
+      "type": "custom-html",
+      "settings": {
+        "subheading": "Authorized patrons must be validated and logged in to view uniforms.",
+        "title": "",
+        "html": "<div id=\"uniform_subcategories\">\n  <table style=\"width: 80%; margin-left:auto; margin-right:auto;\">\n    <tbody>\n      <tr>\n        <td style=\"vertical-align: text-top; width: 33.33%;\">\n        <p>Service Dress and Trops</p>\n\t\t<p>Formal Wear</p>\n\t\t<p>Maternity</p>\n\t\t<p>ODU Uniform</p>\n\t\t<p>PT Gear</p>\n\t\t<p>Cold Weather Gear</p>\n\t\t<p>Footwear</p>\n        </td>\n        <td style=\"vertical-align: text-top; width: 33.33%;\">\n\t\t<p>Sunglasses</p>\n\t\t<p>Coast Guard Auxiliary</p>\n\t\t<p>Name Tapes and Tags</p>\n\t\t<p>Coat and Collar Devices</p>\n\t\t<p>Cap Devices and Accessories</p>\n\t\t<p>Breast Badges</p>\n\t\t<p>Rating Badges</p>\n\t\t  </td>\n\t\t<td style=\"vertical-align: text-top; width: 33.33%;\">\n\t\t<p>Sleeve Devices, Hashmarks, and Lace</p>\n\t\t<p>Shoulder Marks</p>\n\t\t<p>Medals, Ribbons, and Mounts</p>\n\t\t<p>Uniform Accessories</p>\n\t\t<p>United States Space Force</p>\n\t\t<p>NOAA | PHS</p>\n\t\t<p>Insignia | Rank</p>\t\t  \n\t\t  </td>\n      </tr>\n    </tbody>\n  </table>\n</div>"
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_collection_info": true,
+        "show_collection_image": false,
+        "apply_overlay": true,
+        "show_color_swatch": false,
+        "show_vendor": false,
+        "collection_image_size": "normal",
+        "show_sort_by": true,
+        "show_layout_switch": false,
+        "toolbar_position": "top",
+        "show_filters": true,
+        "show_filter_color_swatch": true,
+        "expand_filters": true,
+        "filter_position": "sidebar",
+        "filter_menu": "",
+        "grid_items_per_page": 16,
+        "grid_mobile_items_per_row": "2",
+        "grid_desktop_items_per_row": 4
+      }
+    },
+    "recently-viewed-products": {
+      "type": "recently-viewed-products",
+      "settings": {
+        "title": "Recently viewed",
+        "show_product_info": true,
+        "show_vendor": false,
+        "show_color_swatch": false
+      }
+    }
+  },
+  "order": [
+    "16627268463613c4a7",
+    "main",
+    "recently-viewed-products"
+  ]
+}

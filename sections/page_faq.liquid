@@ -1,0 +1,116 @@
+<section class="faqs_list">
+  <div class="faq-wrapper">
+    <div class="faqs_menu_items desktop-only">
+       <!-- Display the Navigation Menu -->
+  {% assign menu = linklists[section.settings.navigation_menu] %}
+  {% if menu %}
+    <ul class="menu">
+      {% for link in menu.links %}
+        <li class="faq-box  {% if link.url == request.path %}active{% endif %}">
+          <a href="{{ link.url }}" class="menu-link">{{ link.title }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+   
+    </div>
+<!-- Accordion Toggle -->
+    <div class="mobile-only">
+<div class="faqs-accordion-header" onclick="toggleAccordion()">
+{{ section.settings.faqs_mobile_haeding }}
+
+  <!-- SVG Icons -->
+  <span class="accordion-icons" style="float: right;">
+    <svg id="icon-plus" class="icon-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <line x1="12" y1="5" x2="12" y2="19" stroke="black" stroke-width="2"/>
+      <line x1="5" y1="12" x2="19" y2="12" stroke="black" stroke-width="2"/>
+    </svg>
+
+    <svg id="icon-minus" class="icon-minus hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <line x1="5" y1="12" x2="19" y2="12" stroke="black" stroke-width="2"/>
+    </svg>
+  </span>
+</div>
+
+<!-- Accordion Content -->
+<div class="faqs-accordion-content" id="accordionContent">
+  {% assign menu = linklists[section.settings.navigation_menu] %}
+  {% if menu %}
+    <ul class="menu">
+      {% for link in menu.links %}
+        <li class="faq-sidebar-items {% if link.url == request.path %}active{% endif %}">
+          <a href="{{ link.url }}" class="menu-link">{{ link.title }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+  
+</div>
+      </div>
+    
+    <div class="faqs_content">
+      <h3 class="heading">{{ section.settings.heading }}</h3>
+      <div class="faqs_items">
+        {% for block in section.blocks %}
+          {% if block.type == 'FaqsItems' %}
+            <div class="faq_menu_item">
+              <a href="{{ block.settings.link_faq }}">
+                {{ block.settings.menu_text_faq }}
+              </a>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+
+{% schema %}
+{
+  "name": "Faqs content",
+  "settings": [{
+    "type":"text",
+    "id":"heading",
+    "label":"Add heading"
+  },
+     
+     {
+      "type": "link_list",
+      "id": "navigation_menu",
+      "label": "Menu",
+      
+    },
+    {
+      "type": "text",
+      "id": "faqs_mobile_haeding",
+      "label": "Add Heading for mobile menu",
+      
+    },
+  ],
+  
+   "blocks":[
+  
+     {
+       "type":"FaqsItems",
+       "name":"FaqsItems",
+        "settings":[{
+     "type":"text",
+    "label":"Add Menu links",
+    "id":"menu_text_faq"
+      },
+            {
+      "type":"url",
+      "id":"link_faq",
+      "label":"Add Menu link"
+    }
+        ]
+     }
+  ],
+  "presets": [
+  {
+    "name": "Faqs content"
+  }
+]
+}
+{% endschema %}

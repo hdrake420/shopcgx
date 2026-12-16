@@ -1,0 +1,72 @@
+/****************Military star ********************************************/
+
+.mainContainer {
+	text-align: center;
+	position: relative;
+}
+
+.starHeader {
+	margin: 0 auto 30px;
+	width: auto;
+	display: inline-flex;
+	vertical-align: top;
+}
+
+.headerImage {
+	margin: 0 !important;
+}
+
+.starSpan {
+	text-transform: uppercase;
+	margin: 40px 0 0 26px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.starButton {
+	position: absolute;
+	top: 5em;
+	right: 30.5em;
+}
+
+.starBody {
+	text-align: left;
+}
+
+.starBody h3 {
+	font-weight: 700;
+}
+
+.QRCode {
+	width: 200px
+}
+
+.pywMain sub {
+	display: block;
+	margin: 10px 0 20px;
+}
+
+@media screen and (max-width: 915px) {
+	.starHeader {
+		display: block;
+	}
+
+	.starButton {
+		position: relative;
+		top: unset;
+		right: unset;
+		margin: 2em auto;
+	}
+
+	.headerImage {
+		margin: 24px auto 24px !important;
+	}
+}
+
+@media screen and (min-width: 920px) and (max-width: 1050px) {
+	.starButton {
+		right: 27em;
+	}
+}
+
+/**************End Military Star **************************************/

@@ -1,0 +1,190 @@
+<section data-section-id="request-return" data-section-type="request-return">
+  <div class="Container">
+    <div class="PageContent PageContent--fitScreen PageContent--extraNarrow">
+        <div class="form-vertical">
+          <header class="Form__Header">
+            <h1 class="Form__Title Heading u-h1">{{ page.title }}</h1>
+          </header>
+          
+          {% assign formId = 'PatronValidationForm' %}
+          {% assign guestFormId = 'GuestPatronValidationForm' %}
+          {% assign errorMessageId = formId | append: "ErrorMessage" %}
+
+          {% assign customerIdId = formId | append: "-CustomerId" %}
+          {% assign firstNameId = formId | append: "-FirstName" %}
+          {% assign lastNameId = formId | append: "-LastName" %}
+          {% assign suffixId = formId | append: "-Suffix" %}
+          {% assign lastFourSsnId = formId | append: "-LastFourSsn" %}
+          {% assign asGuestId = formId | append: "-AsGuest" %}
+
+          {% assign cgAuxEidId = formId | append: "-EmployeeId" %}
+          {% assign cgAuxEidLabelId = formId | append: "-EmployeeIdLabel" %}
+
+          {% assign dateOfBirthDatePickerId = formId | append: "-DateOfBirth" %}
+          {% assign dateOfBirthDatePickerFor = dateOfBirthDatePickerId %}
+          {% assign dateOfBirthDatePickerLabel = "Date of Birth" %}
+          {% assign dateOfBirthDatePickerName = "customer[date_of_birth]" %}
+
+          {% assign isDhsRadioId = formId | append: "-IsDhs" %}
+          {% assign isDhsYesRadioId = formId | append: "-IsDhsYes" %}
+          {% assign isDhsNoRadioId = formId | append: "-IsDhsNo" %}
+
+          {% assign pivExpirationDatePickerId = formId | append: "-PivExpiryDate" %}
+          {% assign pivExpirationDatePickerLabelId = pivExpirationDatePickerId | append: "Label" %}
+          {% assign pivExpirationDatePickerFor = pivExpirationDatePickerId %}
+          {% assign pivExpirationDatePickerLabel = "PIV Expiration Date" %}
+          {% assign pivExpirationDatePickerName = "customer[piv_expiration_date]" %}
+
+          {% assign isCgAuxRadioId = formId | append: "-IsCgAux" %}
+          {% assign isCgAuxYesRadioId = formId | append: "-IsCgAuxYes" %}
+          {% assign isCgAuxNoRadioId = formId | append: "-IsCgAuxNo" %}
+
+          {% assign formActionUrl = "https://pvs-shopcgx.azurewebsites.net/validate-patron" %}
+
+          <hr />
+
+          <p>Please enter the following information to have your order refunded.</p>
+
+          <form method="POST" class="Form Form--spacingTight" action="{{ formActionUrl }}" id="{{ formId }}">
+            <input type="hidden" name="{{ customerIdId }}" id="{{ customerIdId }}" value="{{ customer.id }}">
+
+            <div class="Form__Item">
+              <input class="Form__Input" type="text" name="{{ firstNameId }}" id="{{ firstNameId }}" {% if form.first_name %}value="{{ form.first_name }}"{% endif %} autocomplete="given-name">
+              <label for="{{ formId }}-FirstName" class="Form__FloatingLabel">Order Number</label>
+            </div>
+
+            <div class="Form__Item">
+              <div class="Form__Select Select Select--primary">
+                {%- render 'icon' with 'select-arrow' -%}
+                <select class="Form__Select" name="{{ suffixId }}" id="{{ suffixId }}" {% if form.suffix %}value="{{ form.suffix }}"{% endif %}>
+                  <option value="">(Select a reason...)</option>
+                  <option value="wrong_size">Wrong size</option>
+                  <option value="damaged">Damaged</option>
+                  <option value="poor_quality">Poor quality</option>
+                  <option value="dont_like_style">Don't like style</option>
+                  <option value="other">Other</option>
+                </select>
+                <label for="{{ formId }}-Suffix" class="Form__FloatingLabel Form__FloatingLabelForSelect">Reason for Return</label>
+              </div>
+            </div>
+
+            <p>Any additional comments about the nature of the return?</p>
+
+            <div class="Form__Item">
+              <textarea class="Form__Textarea" rows="5" type="text" name="{{ firstNameId }}" id="{{ firstNameId }}" {% if form.first_name %}value="{{ form.first_name }}"{% endif %} autocomplete="given-name"></textarea>
+              <label for="{{ formId }}-FirstName" class="Form__FloatingLabel">Comments</label>
+            </div>
+
+            <p>What would you like to do with your returned items?</p>
+            
+            <div class="Form__Item">
+              <div class="Form__Select Select Select--primary">
+                {%- render 'icon' with 'select-arrow' -%}
+                <select class="Form__Select" name="{{ suffixId }}" id="{{ suffixId }}" {% if form.suffix %}value="{{ form.suffix }}"{% endif %}>
+                  <option value="">(Select an action...)</option>
+                  <option value="refund">Request a refund</option>
+                  <option value="different_size">Request a different size</option>
+                  <option value="replacement_item">Request a replacement item</option>
+                </select>
+                <label for="{{ formId }}-Suffix" class="Form__FloatingLabel Form__FloatingLabelForSelect">Action</label>
+              </div>
+            </div>
+
+            <div class="Form__Item">
+              <input class="Form__Input" type="text" name="{{ firstNameId }}" id="{{ firstNameId }}" {% if form.first_name %}value="{{ customer.first_name }}"{% endif %} autocomplete="given-name">
+              <label for="{{ formId }}-FirstName" class="Form__FloatingLabel">First Name</label>
+            </div>
+
+            <div class="Form__Item">
+              <input class="Form__Input" type="text" name="{{ firstNameId }}" id="{{ firstNameId }}" {% if form.first_name %}value="{{ customer.last_name }}"{% endif %} autocomplete="given-name">
+              <label for="{{ formId }}-FirstName" class="Form__FloatingLabel">Last Name</label>
+            </div>
+
+            <div class="Form__Item">
+              <div class="Form__Select Select Select--primary">
+                {%- render 'icon' with 'select-arrow' -%}
+                <select class="Form__Select" name="{{ suffixId }}" id="{{ suffixId }}" {% if form.suffix %}value="{{ form.suffix }}"{% endif %}>
+                  <option value="">(Select a branch...)</option>
+                  <option value="coast_guard">Coast Guard</option>
+                  <option value="air_force">Air Force</option>
+                  <option value="marine_corps">Marine Corps</option>
+                  <option value="navy">Navy</option>
+                  <option value="other">Other</option>
+                  <option value="unknown">Unknown</option>
+                </select>
+                <label for="{{ formId }}-Suffix" class="Form__FloatingLabel Form__FloatingLabelForSelect">Branch of Service</label>
+              </div>
+            </div>
+
+            <div class="Form__Item">
+              <div class="Form__Select Select Select--primary">
+                {%- render 'icon' with 'select-arrow' -%}
+                <select class="Form__Select" name="{{ suffixId }}" id="{{ suffixId }}" {% if form.suffix %}value="{{ form.suffix }}"{% endif %}>
+                  <option value="">(Select a status...)</option>
+                  <option value="active">Active</option>
+                  <option value="reserve">Reserve</option>
+                  <option value="auxiliary">Auxiliary</option>
+                  <option value="retired">Retired</option>
+                  <option value="other">Other</option>
+                  <option value="unknown">Unknown</option>
+                </select>
+                <label for="{{ formId }}-Suffix" class="Form__FloatingLabel Form__FloatingLabelForSelect">Military Status</label>
+              </div>
+            </div>
+
+            <p>Please enter the address information of where you'll be shipping from:</p>
+
+            <div class="Form__Item">
+              <input type="text" class="Form__Input" name="address[address1]" value="{{ form.address1 }}" placeholder="{{ 'customer.addresses.address1' | t }}" aria-label="{{ 'customer.addresses.address1' | t }}">
+              <label class="Form__FloatingLabel">{{ 'customer.addresses.address1' | t }}</label>
+            </div>
+  
+            <div class="Form__Item">
+              <input type="text" class="Form__Input" name="address[address2]" value="{{ form.address2 }}" placeholder="{{ 'customer.addresses.address2' | t }}" aria-label="{{ 'customer.addresses.address2' | t }}">
+              <label class="Form__FloatingLabel">{{ 'customer.addresses.address2' | t }}</label>
+            </div>
+  
+            <div class="Form__Item">
+              <input type="text" class="Form__Input" name="address[city]" value="{{ form.city }}" placeholder="{{ 'customer.addresses.city' | t }}" aria-label="{{ 'customer.addresses.city' | t }}">
+              <label class="Form__FloatingLabel">{{ 'customer.addresses.city' | t }}</label>
+            </div>
+  
+            <div class="Form__Group">
+              <div class="Form__Item">
+                <div class="Form__Select Select Select--primary">
+                  {%- render 'icon' with 'select-arrow' -%}
+                  <select name="address[country]" title="{{ 'customer.addresses.country' | t }}" data-default="{{ form.country }}">{{ all_country_option_tags }}</select>
+                </div>
+              </div>
+  
+              <div class="Form__Item">
+                <input type="text" class="Form__Input" name="address[zip]" value="{{ form.zip }}" placeholder="{{ 'customer.addresses.zip' | t }}" aria-label="{{ 'customer.addresses.zip' | t }}">
+                <label class="Form__FloatingLabel">{{ 'customer.addresses.zip' | t }}</label>
+              </div>
+            </div>
+  
+            <div class="Form__Item Form__Select Select Select--primary" style="display: none">
+              {%- render 'icon' with 'select-arrow' -%}
+              <select name="address[province]" title="{{ 'customer.addresses.province' | t }}" data-default="{{ form.province }}"></select>
+            </div>
+
+            <hr />
+
+            <p class="text-center">
+              <button type="submit" class="Form__Submit Button Button--primary Button--full">Submit</button>
+            </p>
+          </form>
+      </div>
+    </div>
+  </div>
+</section>
+  
+{% schema %}
+  {
+    "name": "Patron Validation",
+    "settings": []
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}

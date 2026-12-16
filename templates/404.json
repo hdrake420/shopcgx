@@ -1,0 +1,45 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "custom_html_iHtm9w": {
+      "type": "custom-html",
+      "settings": {
+        "subheading": "",
+        "title": "",
+        "html": "<a href=\"/\"><img src=\"https://cdn.shopify.com/s/files/1/0532/6720/2223/files/1200x800-Oh-Buoy-404-DesignREV2_1500x.jpg?v=1661263791\" alt=\"Oh Buoy, something is not right!!\"></a>"
+      }
+    },
+    "166126362132a20db9": {
+      "type": "image-with-text-overlay",
+      "disabled": true,
+      "settings": {
+        "section_size": "large",
+        "image": "shopify://shop_images/1200x800-Oh-Buoy-404-DesignREV2.jpg",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0,
+        "subheading": "",
+        "title": "",
+        "content": "<p><a href=\"https://discountwidgets.myshopify.com\" title=\"Coast Guard Exchange - shopCGX.com\">https://discountwidgets.myshopify.com</a></p>"
+      }
+    },
+    "main": {
+      "type": "main-not-found",
+      "disabled": true,
+      "settings": {}
+    }
+  },
+  "order": [
+    "custom_html_iHtm9w",
+    "166126362132a20db9",
+    "main"
+  ]
+}

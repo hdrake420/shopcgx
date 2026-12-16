@@ -1,0 +1,67 @@
+{% comment %} <nav class="Breadcrumbs" role="navigation" aria-label="breadcrumbs">
+  <a href="{{ routes.root_url }}" class="Breadcrumbs__Link">Home</a>
+
+  {%- if template contains 'collection' and collection -%}
+    <span class="Breadcrumbs__Separator">›</span>
+    <span class="Breadcrumbs__Current">{{ collection.title }}</span>
+  {%- endif -%}
+
+  {%- if template contains 'product' and product -%}
+    {%- if collection -%}
+      <span class="Breadcrumbs__Separator">›</span>
+      <a href="{{ collection.url }}" class="Breadcrumbs__Link">{{ collection.title }}</a>
+    {%- endif -%}
+
+    <span class="Breadcrumbs__Separator">›</span>
+    <span class="Breadcrumbs__Current">{{ product.title }}</span>
+  {%- endif -%}
+</nav> {% endcomment %}
+{%- assign menu = linklists['dev-mega-menu-ac-new-uniform'] -%}
+
+<nav class="Breadcrumbs" aria-label="Breadcrumb">
+  <a  class="Breadcrumbs__Link" href="{{ routes.root_url }}">Home</a>
+{%- if template contains 'product' and product -%}
+ <span class="Breadcrumbs__Separator">›</span>
+    <span class="Breadcrumbs__Current">{{ product.title }}</span>
+{% endif %}
+  {% if collection %}
+    {% assign found = false %}
+
+    {% for level1 in menu.links %}
+      {% if found %}{% break %}{% endif %}
+
+      {% if level1.url == collection.url %}
+        <span> › </span>
+        <span>{{ level1.title}}</span>
+        {% assign found = true %}
+        {% break %}
+      {% endif %}
+
+      {% for level2 in level1.links %}
+        {% if found %}{% break %}{% endif %}
+        {% if level2.url == collection.url %}
+          <span> › </span>
+          <a  class="Breadcrumbs__Link" href="{{ level1.url }}">{{ level1.title }}</a>
+          <span> › </span>
+          <span class="Breadcrumbs__Current" >{{ level2.title }}</span>
+          {% assign found = true %}
+          {% break %}
+        {% endif %}
+ {% for level3 in level2.links %}
+          {% if level3.url == collection.url %}
+            <span> › </span>
+            <a class="Breadcrumbs__Link" href="{{ level1.url }}">{{ level1.title }}</a>
+            <span> › </span>
+            <a class="Breadcrumbs__Link"   href="{{ level2.url }}">{{ level2.title }}</a>
+            <span> › </span>
+            <span>{{ level3.title}}</span>
+            {% assign found = true %}
+            {% break %}
+          {% endif %}
+        {% endfor %}
+
+      {% endfor %}
+    {% endfor %}
+  {% endif %}
+</nav>
+

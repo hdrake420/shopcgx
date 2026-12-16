@@ -1,0 +1,88 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "1656013111c524fe09": {
+      "type": "slideshow",
+      "blocks": {
+        "1656013111d9878e16-0": {
+          "type": "image",
+          "settings": {
+            "apply_overlay": true,
+            "content_position": "bottomLeft",
+            "subheading": "",
+            "title": "",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "slideBorder": false,
+            "slide_border": "#21304d",
+            "slider_pic_border_thinkness": 5,
+            "slideshow_border_type": "solid",
+            "banner_radius": 0,
+            "slideshow_BG": false,
+            "slideshow_BG_type": "solid",
+            "slideshow_BG_solid": "#ffffff",
+            "slideshow_BG_gradient": "linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(0, 0, 0, 1) 100%)"
+          }
+        },
+        "1656013111d9878e16-1": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "apply_overlay": true,
+            "content_position": "bottomLeft",
+            "subheading": "Slide title",
+            "title": "Tell your story",
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_2_text": "",
+            "button_2_link": "",
+            "slideBorder": false,
+            "slide_border": "#21304d",
+            "slider_pic_border_thinkness": 5,
+            "slideshow_border_type": "solid",
+            "banner_radius": 0,
+            "slideshow_BG": false,
+            "slideshow_BG_type": "solid",
+            "slideshow_BG_solid": "#ffffff",
+            "slideshow_BG_gradient": "linear-gradient(#ffffff, #000000)"
+          }
+        }
+      },
+      "block_order": [
+        "1656013111d9878e16-0",
+        "1656013111d9878e16-1"
+      ],
+      "disabled": true,
+      "settings": {
+        "show_fullscreen": false,
+        "show_arrow": false,
+        "autoplay": true,
+        "cycle_speed": 5,
+        "text_color": "#ffffff",
+        "button_color": "#363636",
+        "button_background": "#ffffff"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "show_large": false,
+        "show_title": true
+      }
+    }
+  },
+  "order": [
+    "1656013111c524fe09",
+    "main"
+  ]
+}

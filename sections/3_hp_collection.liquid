@@ -1,0 +1,990 @@
+{{ 'promo-cards.css' | asset_url | stylesheet_tag }}
+
+<section id="section-{{ section.id }}" class="promo-card-section carousel_bg w-full px-4">
+  <div class="inner-grid-container w-full" style="--desktop-cols: {{ section.blocks.size }};">
+    {% for block in section.blocks %}
+      {% if block.type == 'promo_card' %}
+        
+        {%- comment -%} BLOCK-LEVEL BACKGROUND OVERRIDE {%- endcomment -%}
+        {% if block.settings.bg_replace and block.settings.main_image_replacement != blank %}
+          <style>
+            #block-{{ block.id }} {
+              background: url('{{ block.settings.main_image_replacement | image_url: width: 1200 }}') center / cover no-repeat !important;
+            }
+          </style>
+        {% endif %}
+
+        {%- comment -%} ROOT CARD WRAPPER {%- endcomment -%}
+        {% if block.settings.link != blank %}
+          <a href="{{ block.settings.link }}" id="block-{{ block.id }}" class="group relative overflow-hidden background style-wrapper allbirds-card block cursor-pointer" style="text-decoration: none;" {{ block.shopify_attributes }}>
+        {% else %}
+          <div id="block-{{ block.id }}" class="group relative overflow-hidden background style-wrapper allbirds-card" {{ block.shopify_attributes }}>
+        {% endif %}
+          
+        {%- comment -%} MAIN PRODUCT IMAGE ELEMENT BLOCK {%- endcomment -%}
+          {% if block.settings.main_image != blank or block.settings.selected_product != blank %}
+            <div class="img-alignment-wrapper" style="z-index: 1; --img-row: {{ block.settings.main_img_level | default: '2' }}; --img-col-start: 1; --img-col-span: 6;">
+              <div class="main-img-box w-full flex {% if block.settings.main_img_align == 'left' %}para_left{% elsif block.settings.main_img_align == 'right' %}para_right{% else %}para_cntr{% endif %} items-center">
+
+                {% assign main_width = block.settings.main_img_size | default: '1200' | plus: 0 %}
+                
+                {%- comment -%} UNIFIED ALT TEXT LOGIC {%- endcomment -%}
+                {%- if block.settings.main_img_alt != blank -%}
+                  {%- assign img_alt = block.settings.main_img_alt | escape -%}
+                {%- elsif block.settings.selected_product != blank -%}
+                  {%- assign img_alt = block.settings.selected_product.title | split: '-' | first | strip | escape -%}
+                {%- elsif block.settings.main_image != blank -%}
+                  {%- assign img_alt = block.settings.main_image.alt | escape -%}
+                {%- else -%}
+                  {%- assign img_alt = "" -%}
+                {%- endif -%}
+                
+                {%- comment -%} DYNAMIC IMAGE OVERRIDE {%- endcomment -%}
+                {% if block.settings.main_image != blank %}
+                  <img 
+                    src="{{ block.settings.main_image | image_url: width: main_width }}" 
+                    alt="{{ img_alt }}"
+                    class="max-w-full h-auto object-contain card-zoom-target block"
+                    style="width: {{ main_width }}px;"
+                  >
+                {% elsif block.settings.selected_product != blank and block.settings.selected_product.featured_image != blank %}
+                  <img 
+                    src="{{ block.settings.selected_product.featured_image | image_url: width: main_width }}" 
+                    alt="{{ img_alt }}"
+                    class="max-w-full h-auto object-contain card-zoom-target block"
+                    style="width: {{ main_width }}px;"
+                  >
+                {% else %}
+                  {{ 'product-1' | placeholder_svg_tag: 'w-full h-auto object-cover bg-gray-200 card-zoom-target' }}
+                {% endif %}
+
+              </div>
+            </div>
+          {% endif %}
+          
+         {%- comment -%} LOGO ELEMENT BLOCK {%- endcomment -%}
+          {% if block.settings.logo_image != blank %}
+            <div class="logo-alignment-wrapper {% if block.settings.logo_img_align == 'left' %}para_left{% elsif block.settings.logo_img_align == 'right' %}para_right{% else %}para_cntr{% endif %}" style="z-index: 3; --logo-row: {{ block.settings.logo_level | default: '1' }}; --logo-col-start: {{ block.settings.logo_col_start | default: '1' }}; --logo-col-span: {{ block.settings.logo_col_span | default: '6' }};">
+            <div class="logo-box mobile_nudge" style="--nudge-val: {{ block.settings.logo_offset | default: 0 }}px; transform: translateY(var(--nudge-val));">
+              {% assign logo_w = block.settings.logo_width | default: '350' | plus: 0 %}
+
+              {%- comment -%} UNIFIED LOGO ALT TEXT LOGIC {%- endcomment -%}
+              {%- if block.settings.logo_alt != blank -%}
+                {%- assign logo_alt_text = block.settings.logo_alt | escape -%}
+              {%- elsif block.settings.selected_product != blank -%}
+                {%- assign logo_alt_text = block.settings.selected_product.vendor | escape -%}
+              {%- else -%}
+                {%- assign logo_alt_text = block.settings.logo_image.alt | escape -%}
+              {%- endif -%}
+
+              <img 
+                src="{{ block.settings.logo_image | image_url: width: logo_w }}" 
+                style="width: {{ logo_w }}px; height: auto; max-width:unset" 
+                alt="{{ logo_alt_text }}"
+              >
+            </div>
+            </div>
+          {% endif %}
+          
+          {%- comment -%} DISCOUNT ELEMENT BLOCK {%- endcomment -%}
+         {% if block.settings.discount_val != blank or block.settings.discount_image != blank %}
+            <div class="text-alignment-wrapper pointer-events-none" style="z-index: 2; --row-pos: {{ block.settings.discount_level | default: '1' }}; --col-start: {{ block.settings.discount_col_start | default: '1' }}; --col-span: {{ block.settings.discount_col_span | default: '6' }};">
+              <div class="content-box p-6 flex w-full items-center 
+                {% if block.settings.discount_align == 'left' %} justify-start para_left
+                {% elsif block.settings.discount_align == 'right' %} justify-end para_right
+                {% else %} justify-center para_center {% endif %}img_width">
+                  
+                {% if block.settings.discount_image != blank %}
+                  
+                  <!-- Render the uploaded image -->
+                 {{ block.settings.discount_image | image_url: width: 308 | image_tag: class: 'inline-block max-w-full h-auto', loading: 'lazy', alt: block.settings.discount_image_alt }}
+                  
+                {% else %}
+                  
+                  <!-- Fallback to the text-based % OFF -->
+                  <div class="discount-header-{{ block.id }} font-galyon" style="display: inline-flex; align-items: center; color: {{ block.settings.discount_color | default: '#FFFFFF' }}; font-size: {{ block.settings.discount_size | default: '48' }}px; line-height: 1;">
+                    <!-- Discount Number -->
+                    <span class="font-galyon" style="font-weight: bold; line-height: 1;">
+                      {{ block.settings.discount_val }}
+                    </span>
+
+                    <!-- Stacked % OFF Container -->
+                    <span class="font-galyon" style="display: inline-flex; flex-direction: column; justify-content: center; align-items: flex-start; margin-left: 0.15em; font-size: 0.4em; font-weight: bold; line-height: 0.95; text-transform: uppercase; user-select: none;">
+                      <span>%</span>
+                      <span>OFF</span>
+                    </span>
+                  </div>
+                  
+                {% endif %}
+
+              </div>
+            </div>
+          {% endif %}
+
+          {%- comment -%} HEADER ELEMENT BLOCK {%- endcomment -%}
+          {% if block.settings.item_hdr != blank %}
+            <div class="text-alignment-wrapper" style="z-index: 2; --row-pos: {{ block.settings.hdr_level | default: '1' }}; --col-start: {{ block.settings.hdr_col_start | default: '1' }}; --col-span: {{ block.settings.hdr_col_span | default: '6' }};">
+              <div class="content-box p-6
+                {% if block.settings.hdr_align == 'left' %} text-left 
+                {% elsif block.settings.hdr_align == 'right' %} text-right 
+                {% else %} text-center {% endif %}"
+                style="transform: translateY({{ block.settings.hdr_offset | default: 0 }}px);">
+                <h1 class="text-lg md:text-xl leading-tight hdr font-galyon" style="color: {{ block.settings.hdr_color | default: '#FF0000' }}; font-size: {{ block.settings.hdr_size | default: '24' }}px; font-weight: {% if block.settings.bold_header %}700{% else %}400{% endif %};">
+                  {{ block.settings.item_hdr }}
+                </h1>
+              </div>
+            </div>
+          {% endif %}
+          
+          {%- comment -%} DESCRIPTION & PRICING ELEMENT BLOCK {%- endcomment -%}
+          <div class="text-alignment-wrapper" style="z-index: 2; --row-pos: {{ block.settings.content_level | default: '3' }}; --col-start: {{ block.settings.content_col_start | default: '1' }}; --col-span: {{ block.settings.content_col_span | default: '6' }};">
+            <div class="content-box p-6 
+              {% if block.settings.desc_align == 'left' %}text-left 
+              {% elsif block.settings.desc_align == 'right' %}text-right 
+              {% else %} text-center {% endif %} {% if block.settings.desc_width == true %}para_wdth {% endif %} {% if block.settings.desc_pos == "left" %}para_left {% elsif block.settings.desc_pos == "center"  %}para_cntr {% else %}para_right {% endif %}
+               {% if block.settings.desc_BG %}bg_color{% endif %}"
+              style="align-self: {{ block.settings.content_v_align | default: 'end' }}; transform: translateY({{ block.settings.content_offset | default: 0 }}px);">
+               
+             <h3 class="text-[1.875rem] md:text-[2.2rem] leading-tight price-tracker-text font-galyon {% if block.settings.hide_price == true %} hide  {% endif %}" style="color: {{ block.settings.price_color | default: '#FF0000' }}; font-size: {{ block.settings.price_size | default: 32 }}px; font-weight: {% if block.settings.bold_price %}700{% else %}400{% endif %};">
+  
+                {%- comment -%} DYNAMIC MAIN PRICE {%- endcomment -%}
+                {% if block.settings.price != blank %}
+                  {{ block.settings.price }}
+                {% elsif block.settings.selected_product != blank %}
+                  {{ block.settings.selected_product.price | money }}
+                {% else %}
+                  $0.00
+                {% endif %}
+            
+                
+                {%- comment -%} DYNAMIC REGULAR (COMPARE AT) PRICE {%- endcomment -%}
+
+                 
+                <p class="text-base font-sans block mt-1 prcnt_off font-galyon {% if block.settings.hide_price == true %} hide  {% endif %}" style="color: {{ block.settings.reg_pricet_color | default: '#FF0000' }}; min-height: 1.5rem;">
+                  {% if block.settings.reg_price != blank %} 
+                    {{ block.settings.reg_price }} 
+                  {% elsif block.settings.selected_product != blank and block.settings.selected_product.compare_at_price > block.settings.selected_product.price %}
+                     {{ block.settings.selected_product.compare_at_price | money }}
+                  {% else %}
+                    &nbsp;
+                  {% endif %}
+                </p>
+               
+                
+              </h3>
+           
+           <p class="text-sm mt-3 font-sans max-w-[90%] mx-auto font-galyon {% if block.settings.bold_desc %}boldDesc{% else %}{% endif %} {% if block.settings.caps_desc %}caps_desc{% else %}{% endif %}" style="color: {{ block.settings.sect_1_desc_color | default: '#000' }};"> 
+                {% if block.settings.desc != blank %}
+                  {{ block.settings.desc }}
+                {% elsif block.settings.selected_product != blank %}
+                  {{ block.settings.selected_product.title | split: '-' | first | strip }}
+                {% endif %}
+              </p>
+                {%- comment -%} DISCLAIMER ELEMENT BLOCK {%- endcomment -%}
+          {% if block.settings.disclaimer != blank %}
+            <div>
+              <p class="font-sans text-white text-center opacity-70 px-4 disc" style="color: {{ block.settings.sect_1_desc_color | default: '#000' }};">
+                {{ block.settings.disclaimer }} 
+              </p>
+            </div>
+          {% endif %}  
+            </div>
+          </div>
+
+        {%- comment -%} CLOSE ROOT CARD WRAPPER {%- endcomment -%}
+        {% if block.settings.link != blank %}
+          </a>
+        {% else %}
+          </div>
+        {% endif %}
+
+      {% endif %}
+
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+  /* Dynamic Section Background */
+  #shopify-section-{{ section.id }} {
+    padding: 10px;
+    {% if section.settings.BG_type == 'image' and section.settings.BG_image != blank %}
+      background-image: url('{{ section.settings.BG_image | image_url: width: 2000 }}');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    {% elsif section.settings.BG_type == 'solid' %}
+      background-color: {{ section.settings.BG_solid }};
+    {% else %}
+      background: {{ section.settings.BG_gradient }};
+    {% endif %}
+  }
+
+  /* Dynamic Style Wrapper Background & Borders */
+  #section-{{ section.id }} .style-wrapper {
+    border: {{ section.settings.all_border_thickness_btn | default: 2 }}px solid {{ section.settings.all_border_color | default: '#FF0000' }};
+    border-radius: {{ section.settings.all_border_radius_Btn | default: 16 }}px; 
+    
+    {% if section.settings.all_BG_type == 'image' and section.settings.all_BG_image != blank %}
+      background-image: url('{{ section.settings.all_BG_image | image_url: width: 800 }}');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    {% elsif section.settings.all_BG_type == 'solid' %}
+      background-color: {{ section.settings.all_BG_solid }};
+    {% else %}
+      background: {{ section.settings.all_BG_gradient }};
+    {% endif %}
+  }
+
+  /* Dynamic Drop Shadows */
+  #section-{{ section.id }} .text-lg, 
+  #section-{{ section.id }} .text-sm,
+  #section-{{ section.id }} .price-tracker-text {
+    text-shadow: {{ section.settings.drop_shadow1 | default: 0 }}px 
+                 {{ section.settings.drop_shadow2 | default: 2 }}px 
+                 {{ section.settings.drop_shadow3 | default: 4 }}px 
+                 {{ section.settings.drop_shadow_color_rgba | default: 'rgba(0,0,0,0.5)' }};
+  }
+
+  #section-{{ section.id }} .price-tracker-text span {
+    font-size: {{ section.settings.sc1_reg_price_size | default: 16 }}px;
+    font-weight: {{ section.settings.sc1_reg_price_wt | default: 400 }};
+  }
+
+  #section-{{ section.id }} .text-lg span {
+    font-size: {{ section.settings.sc1_reg_price_size | default: 16 }}px;
+    font-weight: {{ section.settings.sc1_reg_price_wt | default: 400 }};
+  }
+
+  #section-{{ section.id }} .text-sm {
+    font-size: {{ section.settings.sc1_desc_size | default: 14 }}px;
+    font-weight: {{ section.settings.sc1_desc_wt | default: 400 }};
+  }
+
+  /* Block-Specific Dynamic Calculations */
+  {% for block in section.blocks %}
+    {% if block.type == 'promo_card' %}
+      #block-{{ block.id }} .prcnt_off {
+        line-height: 1.4em;
+        font-size: calc({{ block.settings.discount_size | default: 48 }}px * 0.35) !important;
+        font-weight: 200;
+      }
+
+       #shopify-section-{{ section.id }} .para_center{
+      margin: 0 auto;
+      text-align: center;
+      width: 50%;
+      }
+
+      @media (max-width: 1200px) {
+        {% assign discount_reduction = block.settings.discount_size | default: 48 | divided_by: 3 %}
+        {% assign mobile_discount_base = block.settings.discount_size | default: 48 | minus: discount_reduction | round %}
+        
+        #block-{{ block.id }} .discount-header-{{ block.id }} {
+          font-size: {{ mobile_discount_base }}px !important;
+        }
+
+        #block-{{ block.id }} .prcnt_off {
+          font-size: calc({{ mobile_discount_base }}px * 0.45) !important;
+        }
+
+        #block-{{ block.id }} .bg_color {
+          background-color: {{ block.settings.desc_BG_color | default: '#FFF' }};
+        }
+      }
+    {% endif %}
+  {% endfor %}
+
+  /* Mathematical Scaling Media Queries */
+  @media (max-width: 1370px) {
+    #section-{{ section.id }} .hdr {
+      {% assign reduction_ipad = section.settings.sc1_price_size | default: 32 | divided_by: 4 %}
+      {% assign ipad_size = section.settings.sc1_price_size | default: 32 | minus: reduction_ipad %}
+      font-size: {{ ipad_size | round }}px;
+    }
+    
+    #section-{{ section.id }} .price-tracker-text {
+      {% assign reduction = section.settings.sc1_price_size | default: 32 | divided_by: 3 %}
+      {% assign mobile_size = section.settings.sc1_price_size | default: 32 | minus: reduction %}
+      font-size: {{ mobile_size | round }}px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Promo Cards (Dynamic)",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "header",
+      "content": "All Sections"
+    },
+    {
+      "type": "paragraph",
+      "content": "* Background Elements *"
+    },
+    {
+      "type": "select",
+      "id": "all_BG_type",
+      "label": "Background Type",
+      "options": [
+        { "value": "image", "label": "Image" },
+        { "value": "solid", "label": "Solid" },
+        { "value": "gradient", "label": "Gradient" }
+      ],
+      "default": "solid"
+    },
+    {
+      "type": "image_picker",
+      "id": "all_BG_image",
+      "label": "Background Image",
+      "info": "Used if Background Type is set to 'Image'"
+    },
+    {
+      "type": "color",
+      "id": "all_BG_solid",
+      "label": "Solid BG Color",
+      "default": "#0078AD"
+    },
+    {
+      "type": "color_background",
+      "id": "all_BG_gradient",
+      "label": "Gradient Background",
+      "default": "linear-gradient(#0078AD, #FFFFFF)"
+    },
+    {
+      "type": "paragraph",
+      "content": "* Main Background Color *"
+    },
+    {
+      "type": "select",
+      "id": "BG_type",
+      "label": "Background Type",
+      "options": [
+        { "value": "image", "label": "Image" },
+        { "value": "solid", "label": "Solid" },
+        { "value": "gradient", "label": "Gradient" }
+      ],
+      "default": "solid"
+    },
+    {
+      "type": "image_picker",
+      "id": "BG_image",
+      "label": "Background Image",
+      "info": "Used if Background Type is set to 'Image'"
+    },
+    {
+      "type": "color",
+      "id": "BG_solid",
+      "label": "Solid BG Color",
+      "default": "#1e1e1e"
+    },
+    {
+      "type": "color_background",
+      "id": "BG_gradient",
+      "label": "Gradient Background",
+      "default": "linear-gradient(#1e1e1e, #121212)"
+    },
+    {
+      "type": "paragraph",
+      "content": "* Border Elements *"
+    },
+    {
+      "type": "range",
+      "id": "all_border_thickness_btn",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "label": "Border thickness",
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "all_border_radius_Btn",
+      "min": 0,
+      "max": 25,
+      "step": 1,
+      "unit": "px",
+      "label": "Card border radius",
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "all_border_color",
+      "label": "Border Line Color",
+      "default": "#FF0000"
+    },
+    {
+      "type": "header",
+      "content": "All Content (Global Styling)"
+    },
+    {
+      "type": "paragraph",
+      "content": "* Description Elements *"
+    },
+    {
+      "type": "range",
+      "id": "sc1_desc_size",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Description text size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "sc1_desc_wt",
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "label": "Description Weight",
+      "default": 400
+    },
+    {
+      "type": "paragraph",
+      "content": "* Drop Shadow *"
+    },
+    {
+      "type": "range",
+      "id": "drop_shadow1",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "label": "X-axis Offset",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "drop_shadow2",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "label": "Y-axis Offset",
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "drop_shadow3",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "label": "Blur Radius",
+      "default": 4
+    },
+    {
+      "type": "color_background",
+      "id": "drop_shadow_color_rgba",
+      "label": "Text Shadow Color & Opacity",
+      "default": "rgba(0, 0, 0, 0.5)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "promo_card",
+      "name": "Promo Card",
+      "settings": [
+        { "type": "header", "content": "Data Source & Link" },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Card Link",
+          "info": "If none is set, card will remain non-clickable."
+        },
+        {
+          "type": "product",
+          "id": "selected_product",
+          "label": "Select Product (Dynamic Data)",
+          "info": "Automatically pulls price, title, and image. Manual overrides below will take priority."
+        },
+        { "type": "header", "content": "Main Product Image" },
+        {
+          "type": "image_picker",
+          "id": "main_image",
+          "label": "Manual Image Override",
+          "info": "Leave blank to automatically use the selected product's featured image."
+        },
+        {
+          "type": "text",
+          "id": "main_img_size",
+          "label": "Main image size (px)",
+          "info": "Enter the render width in pixels (e.g., 1200).",
+          "default": "400"
+        },
+        {
+          "type": "text",
+          "id": "main_img_alt",
+          "label": "Main image alt tag",
+          "info": "Add alt tag for main image."
+        },
+        {
+          "type": "select",
+          "id": "main_img_align",
+          "label": "Main Image Alignment",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "select",
+          "id": "main_img_level",
+          "label": "Main Image Row Position",
+          "options": [
+            { "value": "1", "label": "Row 1 (Top)" },
+            { "value": "2", "label": "Row 2 (Middle)" },
+            { "value": "3", "label": "Row 3 (Bottom)" }
+          ],
+          "default": "2"
+        },
+        { "type": "header", "content": "Background Replacement" },
+        {
+          "type": "checkbox",
+          "id": "bg_replace",
+          "label": "Replace main BG image",
+          "default": false
+        },
+        {
+          "type": "image_picker",
+          "id": "main_image_replacement",
+          "label": "Replace BG image",
+          "info": "Overrides background image for this card."
+        },
+        { "type": "header", "content": "Headline" },
+        {
+          "type": "text",
+          "id": "item_hdr",
+          "label": "Headline",
+          "info": "you can leave blank or add content"
+        }, 
+        {
+          "type": "select",
+          "id": "hdr_align",
+          "label": "Header Alignment",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "select",
+          "id": "hdr_level",
+          "label": "Header Row Position",
+          "options": [
+            { "value": "1", "label": "Row 1 (Top)" },
+            { "value": "2", "label": "Row 2 (Middle)" },
+            { "value": "3", "label": "Row 3 (Bottom)" }
+          ],
+          "default": "1"
+        },
+        {
+          "type": "select",
+          "id": "hdr_col_start",
+          "label": "Header Column Start",
+          "options": [
+            { "value": "1", "label": "Column 1" },
+            { "value": "2", "label": "Column 2" },
+            { "value": "3", "label": "Column 3" },
+            { "value": "4", "label": "Column 4" },
+            { "value": "5", "label": "Column 5" },
+            { "value": "6", "label": "Column 6" }
+          ],
+          "default": "1"
+        },
+        {
+          "type": "select",
+          "id": "hdr_col_span",
+          "label": "Header Column Span",
+          "options": [
+            { "value": "1", "label": "1 Column Wide" },
+            { "value": "2", "label": "2 Columns Wide" },
+            { "value": "3", "label": "3 Columns Wide" },
+            { "value": "4", "label": "4 Columns Wide" },
+            { "value": "5", "label": "5 Columns Wide" },
+            { "value": "6", "label": "6 Columns Wide (Full Width)" }
+          ],
+          "default": "6"
+        },
+        {
+          "type": "color",
+          "id": "hdr_color",
+          "label": "Header Color",
+          "default": "#000"
+        },
+        {
+          "type": "range",
+          "id": "hdr_size",
+          "min": 20,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Header text size",
+          "default": 24
+        },
+        {
+          "type": "checkbox",
+          "id": "bold_header",
+          "label": "Bold",
+          "default": false
+        },
+        {
+          "type": "range",
+          "id": "hdr_offset",
+          "min": -150,
+          "max": 150,
+          "step": 5,
+          "unit": "px",
+          "label": "Vertical Fine-tuning (Nudge)",
+          "info": "Use negative numbers to move it up, positive to move it down.",
+          "default": 0
+        },
+        { "type": "header", "content": "Logo" },
+        {
+          "type": "image_picker",
+          "id": "logo_image",
+          "label": "Logo Image",
+          "info": "651px x 151px .png recommended (Double size for Retina clarity)"
+        },
+        {
+          "type": "text",
+          "id": "logo_width",
+          "label": "Logo width change",
+          "info": "you can resize with this",
+          "default": "350"
+        },
+        {
+          "type": "text",
+          "id": "logo_alt",
+          "label": "Manual Logo Alt Override",
+          "info": "Leave blank to automatically use the selected product's vendor name."
+        },
+        {
+          "type": "select",
+          "id": "logo_level",
+          "label": "Logo Row Position",
+          "options": [
+            { "value": "1", "label": "Row 1 (Top)" },
+            { "value": "2", "label": "Row 2 (Middle)" },
+            { "value": "3", "label": "Row 3 (Bottom)" }
+          ],
+          "default": "1"
+        },
+        {
+          "type": "select",
+          "id": "logo_col_start",
+          "label": "Logo Column Start",
+          "options": [
+            { "value": "1", "label": "Column 1" },
+            { "value": "2", "label": "Column 2" },
+            { "value": "3", "label": "Column 3" },
+            { "value": "4", "label": "Column 4" },
+            { "value": "5", "label": "Column 5" },
+            { "value": "6", "label": "Column 6" }
+          ],
+          "default": "1"
+        },
+        {
+          "type": "select",
+          "id": "logo_col_span",
+          "label": "Logo Column Span",
+          "options": [
+            { "value": "1", "label": "1 Column Wide" },
+            { "value": "2", "label": "2 Columns Wide" },
+            { "value": "3", "label": "3 Columns Wide" },
+            { "value": "4", "label": "4 Columns Wide" },
+            { "value": "5", "label": "5 Columns Wide" },
+            { "value": "6", "label": "6 Columns Wide (Full Width)" }
+          ],
+          "default": "6"
+        },
+        {
+          "type": "range",
+          "id": "logo_offset",
+          "min": -150,
+          "max": 150,
+          "step": 5,
+          "unit": "px",
+          "label": "Vertical Fine-tuning (Nudge)",
+          "info": "Use negative numbers to move it up, positive to move it down.",
+          "default": 0
+        },
+        { "type": "header", "content": "Pricing" },
+         {
+          "type": "checkbox",
+          "id": "hide_price",
+          "label": "Hide Price",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Manual Price Override",
+          "info": "Leave blank to use dynamic product price."
+        },
+        {
+          "type": "text",
+          "id": "reg_price",
+          "label": "Manual Regular Price Override",
+          "info": "Leave blank to use dynamic product 'Compare at' price."
+        },
+        {
+          "type": "checkbox",
+          "id": "bold_price",
+          "label": "Bold Price",
+          "default": false
+        },
+        {
+          "type": "color",
+          "id": "price_color",
+          "label": "Price Color",
+          "default": "#000"
+        },
+        {
+          "type": "color",
+          "id": "reg_pricet_color",
+          "label": "Regular Price Color",
+          "default": "#000"
+        },
+        {
+          "type": "range",
+          "id": "price_size",
+          "min": 15,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Price Text Size",
+          "default": 32
+        },
+        { "type": "header", "content": "Content" },
+        {
+          "type": "text",
+          "id": "desc",
+          "label": "Manual Content Override",
+          "info": "Leave blank to automatically use the selected product's title."
+        },
+        {
+          "type": "checkbox",
+          "id": "bold_desc",
+          "label": "Bold description",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "caps_desc",
+          "label": "All Caps",
+          "default": false
+        },
+        {
+          "type": "color",
+          "id": "sect_1_desc_color",
+          "label": "Description Color",
+          "default": "#000"
+        },
+        {
+          "type": "checkbox",
+          "id": "desc_width",
+          "label": "50% Width",
+          "default": false
+        },
+                {
+          "type": "select",
+          "id": "desc_align",
+          "label": "Description Alignment",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ],
+          "default": "center"
+        },
+ 
+        {
+          "type": "select",
+          "id": "content_level",
+          "label": "Content Row Position",
+          "options": [
+            { "value": "1", "label": "Row 1 (Top)" },
+            { "value": "2", "label": "Row 2 (Middle)" },
+            { "value": "3", "label": "Row 3 (Bottom)" }
+          ],
+          "default": "3"
+        },
+        {
+          "type": "select",
+          "id": "content_v_align",
+          "label": "Vertical Alignment (Within Row)",
+          "options": [
+            { "value": "start", "label": "Top" },
+            { "value": "center", "label": "Middle" },
+            { "value": "end", "label": "Bottom" }
+          ],
+          "default": "end"
+        },
+        {
+          "type": "select",
+          "id": "content_col_start",
+          "label": "Content Column Start",
+          "options": [
+            { "value": "1", "label": "Column 1" },
+            { "value": "2", "label": "Column 2" },
+            { "value": "3", "label": "Column 3" },
+            { "value": "4", "label": "Column 4" },
+            { "value": "5", "label": "Column 5" },
+            { "value": "6", "label": "Column 6" }
+          ],
+          "default": "1"
+        },
+        {
+          "type": "select",
+          "id": "content_col_span",
+          "label": "Content Column Span",
+          "options": [
+            { "value": "1", "label": "1 Column Wide" },
+            { "value": "2", "label": "2 Columns Wide" },
+            { "value": "3", "label": "3 Columns Wide" },
+            { "value": "4", "label": "4 Columns Wide" },
+            { "value": "5", "label": "5 Columns Wide" },
+            { "value": "6", "label": "6 Columns Wide (Full Width)" }
+          ],
+          "default": "6"
+        },
+
+        {
+          "type": "range",
+          "id": "content_offset",
+          "min": -150,
+          "max": 150,
+          "step": 5,
+          "unit": "px",
+          "label": "Vertical Fine-tuning (Nudge)",
+          "info": "Use negative numbers to move it up, positive to move it down.",
+          "default": 0
+        },
+        {
+          "type": "checkbox",
+          "id": "desc_BG",
+          "label": "Add background color to description area",
+          "default": false
+        },
+        {
+          "type": "color",
+          "id": "desc_BG_color",
+          "label": "Background Color",
+          "default": "#fff"
+        },
+        { "type": "header", "content": "Discount" },
+        {
+          "type": "text",
+          "id": "discount_val",
+          "label": "Discount Number (e.g., 40)",
+          "info": "The '% OFF' label is stacked and scaled automatically.",
+          "default": "40"
+        },
+        {
+          "type": "range",
+          "id": "discount_size",
+          "min": 20,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "label": "Discount Number Size",
+          "default": 48
+        },
+        {
+          "type": "color",
+          "id": "discount_color",
+          "label": "Discount Color",
+          "default": "#000"
+        },
+        {
+          "type": "image_picker",
+          "id": "discount_image",
+          "label": "Discount Image",
+          "info": "Replaces the percentage off element"
+        },
+        {
+          "type": "text",
+          "id": "discount_image_alt",
+          "label": "Discount Image alt tag",
+          "info": "Alt tag for Image"
+        },
+        {
+          "type": "select",
+          "id": "discount_align",
+          "label": "Discount Alignment",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "select",
+          "id": "discount_level",
+          "label": "Discount Row Position",
+          "options": [
+            { "value": "1", "label": "Row 1 (Top)" },
+            { "value": "2", "label": "Row 2 (Middle)" },
+            { "value": "3", "label": "Row 3 (Bottom)" }
+          ],
+          "default": "2"
+        },
+        {
+          "type": "select",
+          "id": "discount_col_start",
+          "label": "Discount Column Start",
+          "options": [
+            { "value": "1", "label": "Column 1" },
+            { "value": "2", "label": "Column 2" },
+            { "value": "3", "label": "Column 3" },
+            { "value": "4", "label": "Column 4" },
+            { "value": "5", "label": "Column 5" },
+            { "value": "6", "label": "Column 6" }
+          ],
+          "default": "1"
+        },
+        {
+          "type": "select",
+          "id": "discount_col_span",
+          "label": "Discount Column Span",
+          "options": [
+            { "value": "1", "label": "1 Column Wide" },
+            { "value": "2", "label": "2 Columns Wide" },
+            { "value": "3", "label": "3 Columns Wide" },
+            { "value": "4", "label": "4 Columns Wide" },
+            { "value": "5", "label": "5 Columns Wide" },
+            { "value": "6", "label": "6 Columns Wide (Full Width)" }
+          ],
+          "default": "6"
+        },
+        { "type": "header", "content": "Disclaimer" },
+        {
+          "type": "text",
+          "id": "disclaimer",
+          "label": "Bottom Disclaimer (Optional)",
+          "info": "Leave blank if this card does not require disclaimer text."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "category": "_CGX Blocks",
+      "name": "Promo Cards",
+      "blocks": [
+        { "type": "promo_card" },
+        { "type": "promo_card" },
+        { "type": "promo_card" }
+      ]
+    }
+  ]
+}
+{% endschema %}

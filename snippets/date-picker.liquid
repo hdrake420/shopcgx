@@ -1,0 +1,6 @@
+<div>
+  <div class="Form__Item {% if datePickerId == 'PatronValidationForm-PivExpiryDate' %}piv__date{% endif %}">
+    <input class="Form__Input" id="{{ datePickerId }}" type="date" name="{{ datePickerName }}" />
+    <label id="{{ datePickerFor | append: "Label" }}" for="{{ datePickerFor }}" class="Form__FloatingLabel">{{ datePickerLabel }}</label>
+  </div>
+</div>

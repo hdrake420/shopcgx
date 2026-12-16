@@ -1,0 +1,15 @@
+{% assign no_answer = "no" %}
+{% assign yes_answer = "yes" %}
+{% assign inconclusive_answer = "inconclusive" %}
+
+{% assign answer = yes_answer %}
+
+{% if collection %}
+  {% if collection.all_vendors.size != 1 %}
+    {% assign answer = no_answer %}
+  {% endif %}
+{% else %}
+  {% assign answer = inconclusive_answer %}
+{% endif %}
+
+{{ answer }}

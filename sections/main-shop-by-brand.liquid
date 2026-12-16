@@ -1,0 +1,149 @@
+<section data-section-id="shop-by-brand" data-section-type="shop-by-brand">
+  <div class="Container">
+    <div class="PageContent PageContent--fitScreen PageContent--narrow">
+        <div class="form-vertical Form">
+          <header class="Form__Header">
+            <h1 class="Form__Title Heading u-h1">{{ page.title }}</h1>
+          </header>
+
+          {% assign brands_render_point_id = "brands-render-point" %}
+          {% assign navigation_render_point_id = "navigation-render-point" %}
+          {% assign sorted_collections = collections | sort_natural: "title" %}
+
+          <div id="{{ navigation_render_point_id }}" class="TableWrapper"></div>
+          
+          <div id="{{ brands_render_point_id }}" class="TableWrapper">
+            <h1 class="Form__Title Heading u-h1">Loading...</h1>
+          </div>
+          
+          <script>
+            (function () {
+              const topFunction = function () {
+                document.body.scrollTop = 0;
+                document.documentElement.scrollTop = 0;
+                return false;
+              };
+              const collectionObjects = {{ sorted_collections | json }};
+              const fadingAnimationStyle = "visibility: hidden; " + "-webkit-animation: testimonialOpening 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.8s forwards; " + "animation: testimonialOpening 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.8s forwards;";
+              const brandCellsPerRow = 3;
+              const createBrandAlphabetRow = function (letter) {
+                var row = document.createElement("tr");
+                row.setAttribute("id", "brands_" + letter.toUpperCase());
+                row.setAttribute("class", "BrandLetterRow");
+                var letterCell = document.createElement("td");
+                letterCell.setAttribute("colspan", brandCellsPerRow - 1);
+                var letterHeader = document.createElement("h1");
+                letterHeader.setAttribute("class", "Form__Title Heading u-h1");
+                letterHeader.innerText = letter.toUpperCase();
+                letterCell.appendChild(letterHeader);
+                row.appendChild(letterCell);
+                var goToTopCell = document.createElement("td");
+                goToTopCell.setAttribute("class", "TableCell--alignRight");
+                var goToTopLink = document.createElement("a");
+                goToTopLink.setAttribute("class", "Link Link--primary Link--underlineShort");
+                goToTopLink.setAttribute("onClick", "return topFunction();");
+                goToTopLink.setAttribute("href", "#");
+                goToTopLink.innerHTML = "TOP";
+                goToTopCell.appendChild(goToTopLink);
+                row.appendChild(goToTopCell);
+                return row;
+              };
+              const createBrandRow = function () {
+                return document.createElement("tr");
+              };
+              const createBrandCell = function (title, url) {
+                var cell = document.createElement("td");
+                var brandLink = document.createElement("a");
+                brandLink.setAttribute("class", "Link Link--primary Link--underlineShort");
+                brandLink.setAttribute("href", url);
+                brandLink.innerText = title;
+                cell.appendChild(brandLink);
+                return cell;
+              };
+              const createBrandTableElements = function () {
+                var table = document.createElement("table");
+                table.setAttribute("class", "Table");
+                table.setAttribute("style", fadingAnimationStyle);
+                return table;
+              };
+              const renderShopByBrandMenu = function () {
+                var table = createBrandTableElements();
+                var currentBrandLetter = "";
+                var currentRow = createBrandRow();
+                const brandCollections = collectionObjects.filter(function (collection) {
+                  return collection.rules && collection.rules.length == 1 && collection.rules[0].column === "vendor";
+                });
+                var currentRowColumn = 0;
+                brandCollections.forEach(function (collection, index) {
+                  var newBrandLetter = collection.title.substr(0, 1).toUpperCase();
+                  if (!isNaN(parseInt(newBrandLetter))) {
+                    newBrandLetter = "0-9";
+                  }
+                  if (newBrandLetter !== currentBrandLetter) {
+                    if (currentRow.childElementCount > 0) {
+                      table.appendChild(currentRow);
+                      currentRow = createBrandRow();
+                    }
+                    currentBrandLetter = newBrandLetter;
+                    table.appendChild(createBrandAlphabetRow(currentBrandLetter));
+                    currentRowColumn = 0;
+                  }
+                  if (index > 0 && currentRowColumn % brandCellsPerRow === 0) {
+                    table.appendChild(currentRow);
+                    currentRow = createBrandRow();
+                  }
+
+                  var collectionUrl = "/collections/" + collection.handle;
+                  currentRow.appendChild(createBrandCell(collection.title, collectionUrl));
+                  ++currentRowColumn;
+                });
+                return table;
+              };
+              const renderBrandAlphabetNavigationBar = function () {
+                var table = document.createElement("table");
+                table.setAttribute("class", "Table Table--navigationBar");
+                table.setAttribute("style", fadingAnimationStyle);
+                var tableBody = document.createElement("tbody");
+                var tableRow = document.createElement("tr");
+                var brandLetterRows = document.getElementsByClassName("BrandLetterRow");
+                for (var i = 0; i < brandLetterRows.length; ++i) {
+                  var brandLetterRow = brandLetterRows.item(i);
+                  var brandLetter = brandLetterRow.firstElementChild.firstElementChild.innerHTML;
+                  var letterCell = document.createElement("td");
+                  var letterLink = document.createElement("a");
+                  letterLink.setAttribute("class", "Link--noWrap");
+                  letterLink.setAttribute("href", "#" + brandLetterRow.id);
+                  letterLink.innerHTML = brandLetter;
+                  letterCell.appendChild(letterLink);
+                  tableRow.appendChild(letterCell);
+                }
+                tableBody.appendChild(tableRow);
+                table.appendChild(tableBody);
+                return table;
+              };
+              const brandsRenderPoint = document.getElementById("{{ brands_render_point_id }}");
+              brandsRenderPoint.innerHTML = "";
+              brandsRenderPoint.appendChild(renderShopByBrandMenu());
+              const navigationRenderPoint = document.getElementById("{{ navigation_render_point_id }}");
+              navigationRenderPoint.innerHTML = "";
+              navigationRenderPoint.appendChild(renderBrandAlphabetNavigationBar());
+            })();
+          </script>
+            
+      </div>
+    </div>
+  </div>
+</section>
+  
+{% schema %}
+  {
+    "name": "Shop by Brand",
+    "settings": []
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

@@ -1,0 +1,64 @@
+/********************Veterans benefit page *************************************/
+
+.figcaption {
+	text-align: center;
+	margin-top: -20px;
+}
+
+.firstStep {
+	position: absolute;
+
+}
+
+.vetWrap {
+	width: 70%;
+	margin: 0 auto;
+	text-align: center;
+}
+
+.vetWrap p,
+.starBody p {
+	font-size: 15px
+}
+
+.vetHead {
+	display: inline-flex;
+	width: auto;
+	text-align: left;
+	position: relative;
+}
+
+.vetAccordions {
+	display: block;
+}
+
+.vetPic {
+	float: left;
+	margin: 30px 20px 30px 40px;
+}
+
+.vetPic picture {
+	display: block;
+}
+
+.firstPara {
+	margin: 25px 0;
+}
+
+.u-h2 {
+	font-size: 13px !important;
+	font-weight: 700;
+}
+
+@media screen and (max-width: 850px) {
+	.vetPic {
+		float: unset;
+		margin: 10px;
+	}
+
+	.firstStep {
+		position: unset;
+	}
+}
+
+/*****************end vets benefits ****************************************/

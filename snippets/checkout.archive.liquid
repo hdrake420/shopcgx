@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="{{ locale }}" dir="{{ direction }}" class="{{ checkout_html_classes }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, user-scalable=0">
+    <meta name="referrer" content="origin">
+
+    <title>{{ page_title }}</title>
+
+    {{ content_for_header }}
+
+    {{ checkout_stylesheets }}
+    {{ checkout_scripts }}
+  </head>
+  <body>
+    {% comment %}
+    --------------------------------------------------------------------------------------------------------------------
+    CUSTOM: Functions added for compatibility.
+    --------------------------------------------------------------------------------------------------------------------
+    {% endcomment %}
+    {% render 'cgx-compatibility-scripts.liquid', with_custom_jquery: false %}
+    
+    {{ skip_to_content_link }}
+
+    <header class="banner" data-header role="banner">
+      <div class="wrap">
+        {{ content_for_logo }}
+      </div>
+    </header>
+
+    {{ order_summary_toggle }}
+    <div class="content" data-content>
+      <div class="wrap">
+        <div class="main">
+          <header class="main__header" role="banner">
+            {{ content_for_logo }}
+            {{ breadcrumb }}
+
+            {% render "patron-validation-content-for-layout", 
+              content_for_layout: alternative_payment_methods,
+              content_if_invalid: " ",
+              script_if_invalid: " ",
+              for_checkout: true,
+              checkout_content_if_invalid: " ",
+              checkout_preceding_content_if_invalid: " " %}
+          </header>
+          <main class="main__content" role="main">
+            {% render "patron-validation-content-for-layout", 
+              content_for_layout: content_for_layout,
+              for_checkout: true %}
+              
+            {% if false %}
+              {{ content_for_layout }}
+            {% endif %}
+          </main>
+          <footer class="main__footer" role="contentinfo">
+            {% render "patron-validation-content-for-layout", 
+              content_for_layout: content_for_footer,
+              content_if_invalid: " ",
+              script_if_invalid: " ",
+              for_checkout: true,
+              checkout_content_if_invalid: " ",
+              checkout_preceding_content_if_invalid: " " %}
+          </footer>
+        </div>
+        <aside class="sidebar" role="complementary">
+          <div class="sidebar__header">
+            {% render "patron-validation-content-for-layout", 
+              content_for_layout: content_for_logo,
+              content_if_invalid: " ",
+              script_if_invalid: " ",
+              for_checkout: true,
+              checkout_content_if_invalid: " ",
+              checkout_preceding_content_if_invalid: " " %}
+          </div>
+          <div class="sidebar__content">
+            {% capture custom_content_for_order_summary %}
+              {% render 'checkout-nametags', checkout: checkout %}
+              {{ content_for_order_summary }}
+            {% endcapture %}
+            
+            {% render "patron-validation-content-for-layout", 
+              content_for_layout: custom_content_for_order_summary,
+              content_if_invalid: " ",
+              script_if_invalid: " ",
+              for_checkout: true,
+              checkout_content_if_invalid: " ",
+              checkout_preceding_content_if_invalid: " " %}
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    {% render "patron-validation-content-for-layout", 
+      content_for_layout: tracking_code,
+      content_if_invalid: " ",
+      script_if_invalid: " ",
+      for_checkout: true,
+      checkout_content_if_invalid: " ",
+      checkout_preceding_content_if_invalid: " " %}
+  </body>
+</html>

@@ -1,0 +1,62 @@
+<div id="csv-products"></div>
+
+<script>
+  fetch('{{ "weekly_items.json" | file_url }}')
+    .then(res => res.json())
+    .then(data => {
+      const container = document.getElementById('csv-products');
+      let html = '';
+
+      // Build dropdowns if there are multiple unique entries
+      const colors = [...new Set(data.map(p => p.color))];
+      const sizes  = [...new Set(data.map(p => p.size))];
+
+      html += '<select id="color-select"><option value="">All Colors</option>';
+      colors.forEach(c => html += `<option>${c}</option>`);
+      html += '</select>';
+
+      html += '<select id="size-select"><option value="">All Sizes</option>';
+      sizes.forEach(s => html += `<option>${s}</option>`);
+      html += '</select>';
+
+      // Product list
+      html += '<div id="product-list">';
+      data.forEach(p => {
+        html += `
+          <div class="product-row">
+            <div>${p.title}</div>
+            <div>${p.price}</div>
+            <div>${p.color}</div>
+            <div>${p.size}</div>
+          </div>`;
+      });
+      html += '</div>';
+
+      container.innerHTML = html;
+
+      // Add basic filtering functionality
+      const colorSelect = document.getElementById('color-select');
+      const sizeSelect  = document.getElementById('size-select');
+
+      function filterProducts() {
+        const color   = colorSelect.value;
+        const size    = sizeSelect.value;
+        const filtered = data.filter(p => 
+          (!color || p.color === color) &&
+          (!size  || p.size === size)
+        );
+
+        document.getElementById('product-list').innerHTML = filtered.map(p => `
+          <div class="product-row">
+            <div>${p.title}</div>
+            <div>${p.price}</div>
+            <div>${p.color}</div>
+            <div>${p.size}</div>
+          </div>
+        `).join('');
+      }
+
+      colorSelect.addEventListener('change', filterProducts);
+      sizeSelect.addEventListener('change', filterProducts);
+    });
+</script>
